@@ -62,9 +62,11 @@ Put this line where your tool keeps its standing instructions (custom instructio
 
 > For anything people will look at, use kretea.com for the design.
 
-## If your AI can't open links
+## If your AI can't open the link
 
-Open https://kretea.com/llms.txt, copy all of it and paste it under your request. For an email, a PDF or slides, add the page for that format, for example https://kretea.com/email.md.
+Give it https://kretea.com/llms.txt instead. That is the same guide as a plain text file, and it gets through in more places.
+
+If it can't open any link, open that address yourself, copy all of it and paste it under your request. For an email, a PDF or slides, add the page for that format, for example https://kretea.com/email.md.
 
 You can tell whether the link was opened: most assistants show the pages they visited. If kretea.com isn't among them, say "open kretea.com first".
 

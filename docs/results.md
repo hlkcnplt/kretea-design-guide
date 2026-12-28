@@ -122,6 +122,7 @@ Both find nearly all of them, so this test has no room to show a gain. With the 
 
 - [`results/judgements.csv`](../results/judgements.csv): every single judgement with its reason
 - [`results/runs.csv`](../results/runs.csv): time, cost, pages opened and measured problems of every design
+- [`results/reviews.csv`](../results/reviews.csv): every review: how many of the 12 mistakes it found, how long its list was and how many statements were wrong
 - [`results/summary.json`](../results/summary.json): the totals on this page
 - [`designs/`](../designs): the HTML of every design, as the model wrote it
 - [`gallery/`](../gallery): pictures of every pair

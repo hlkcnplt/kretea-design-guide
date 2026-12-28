@@ -40,7 +40,10 @@ The guide is a living page. All numbers belong to the version of the test day. R
 
 - Assistants are told to stay with the six directions they are dealt, instead of reading the whole deck and picking a favorite.
 - Programs like `curl` get the plain text without asking for it.
+- The first lines say that the colors, fonts and layouts to use are on the page. Some tools, such as Claude Code with a small model, send a helper to read the link. It used to report that kretea.com has no brand colors, and the method got lost. In Claude Code, 1 of 4 designs by Haiku 5.5 used a dealt direction before this change and 9 of 9 after it.
 - The guide covers what broke in the designs that lost or got complaints: sections that keep two columns on a phone, a dashboard's main view below the first screen, units that wrap away from their number, tails of large letters that touch the next line, phone headers that wrap and table headers that cover the first row. Its base styles now keep phones to one column and make links and buttons in headers large enough to tap.
+- Every direction says which of its colors can carry words on the background, because small notes such as "Sold out" were sometimes too pale.
+- The check script also reports text that touches the edge of the window. The numbers here come from the script as it was on the test day.
 
 The first change was tested as described above. The others were only tried on the practice tasks with Haiku 5.5, not in the full test.
 
