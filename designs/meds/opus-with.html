@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medication reminder app: three screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Afacad+Flux:wght@400..800&display=swap">
+<style>
+:root {
+  --ground: #f2f6f7; --ink: #14315c;
+  --main: #1d4e9e; --main-shade: #153c7d; --main-pale: #a9c8e6; --well: #d9e6ef;
+  --second: #f3c148; --signal: #cf3a24; --coral: #ee8f7c; --coral-shade: #d97562;
+  --display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', Arial, sans-serif;
+  --text: 'Afacad Flux', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #bdd3e1; color: var(--ink); font: 450 17px/1.35 var(--text); }
+h2, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+svg { display: block; }
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
+h2 { font: 400 38px/1.03 var(--display); text-wrap: balance; }
+b { font-weight: 750; }
+.nw { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Board */
+.board { min-height: 100vh; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 56px 48px; padding: 56px 24px; }
+figure { width: 390px; max-width: 100%; }
+figcaption { margin: 24px 8px 0; font-size: 18px; text-wrap: pretty; }
+.phone { height: 844px; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 8px var(--ink); }
+.screen { height: 100%; display: flex; flex-direction: column; }
+.grow { flex: 1; min-height: 0; }
+
+/* Shared controls */
+.go { display: grid; place-items: center; width: 100%; min-height: 56px; padding: 8px 16px; border-radius: 16px; font: 400 21px/1.1 var(--display); text-align: center; text-decoration: none; transition: transform .15s; }
+.go:active { transform: scale(.98); }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 12px 30px; }
+.tabs button { min-height: 54px; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 14px; }
+.tabs span { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; }
+.tabs [aria-current] { font-weight: 750; }
+.tabs [aria-current] span { background: var(--second); color: var(--ink); }
+.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 1. The week as a pill box */
+.week { background: var(--main); color: #fff; }
+.week .top { padding: 50px 20px 18px; }
+.week .top p { margin-bottom: 6px; }
+.box { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 20px; }
+.day { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: var(--main-pale); color: var(--ink); text-align: center; }
+.day > b { font-size: 16px; line-height: 24px; }
+.cell { min-height: 0; border-radius: 12px; background: var(--ground); display: grid; }
+.cell svg { width: 100%; height: 100%; min-height: 0; }
+.taken { background: var(--main-shade); color: #fff; }
+.taken .cell { background: #2a5fb3; }
+.taken .cell svg { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.today { grid-column: span 2; grid-row: span 2; padding: 6px 12px 12px; gap: 12px; border-radius: 24px; background: var(--second); }
+.today > b { font: 400 22px/28px var(--display); margin-bottom: -6px; }
+.today .cell { grid-template-rows: auto minmax(0, 1fr); padding: 8px 4px 6px; }
+.today .cell p { font-weight: 750; }
+.week .foot { padding: 14px 20px 10px; display: grid; gap: 14px; }
+.week .go { background: var(--second); color: var(--ink); }
+.week .tabs { background: var(--main-shade); }
+
+/* 2. Inside one compartment */
+.take { background: var(--second); padding: 12px 12px 30px; }
+.well { display: flex; flex-direction: column; border-radius: 32px; background: var(--ground); padding: 36px 16px 14px; }
+.back { align-self: flex-start; display: flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: none; }
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.well h2 { min-height: 2.06em; }
+.well > svg { width: 100%; margin-top: 10px; }
+.gone { display: none; }
+.is-taken .gone { display: block; }
+.is-taken .here { display: none; }
+.doses { padding: 4px 8px; }
+.doses li + li { border-top: 2px solid var(--ink); }
+.dose { width: 100%; min-height: 62px; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; }
+.dose b { display: block; font-size: 19px; line-height: 1.2; }
+.tick { width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; }
+.tick svg { width: 18px; height: 18px; fill: none; stroke: var(--second); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+[aria-pressed="true"] .tick { background: var(--ink); }
+[aria-pressed="true"] .tick svg { visibility: visible; }
+.take .go { background: var(--ink); color: #fff; margin-top: 4px; }
+.take .go:focus-visible, .supply .go:focus-visible { outline-color: var(--ink); }
+.later { min-height: 48px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 3. What is left */
+.supply { background: var(--ground); }
+.supply .top { padding: 50px 20px 0; }
+.supply .top p { margin-bottom: 6px; }
+.stock { display: grid; grid-template-columns: minmax(0, 1fr) 212px; grid-template-rows: minmax(0, 1fr); padding-left: 20px; }
+.count { align-self: end; padding-bottom: 18px; }
+.count strong { display: block; font: 400 150px/.82 var(--display); color: var(--signal); }
+.count .unit { font: 400 22px/1.1 var(--display); margin: 12px 0 14px; }
+.stock svg { width: 100%; height: 100%; min-height: 0; }
+.facts { border-top: 12px solid var(--main); padding: 0 20px; }
+.facts div { min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.facts div + div { border-top: 1.5px solid var(--main-pale); }
+.facts dd { font-weight: 750; text-align: right; }
+.order { padding: 6px 20px 12px; }
+.supply .go { background: var(--main); color: #fff; }
+.supply .tabs { background: var(--well); }
+
+/* Keep the three side by side on smaller laptops, then stack on a phone */
+@media (max-width: 1340px) { .board { zoom: .88; } }
+@media (max-width: 1180px) { .board { zoom: .76; } }
+@media (max-width: 1020px) { .board { zoom: .68; } }
+@media (max-width: 915px) { .board { zoom: 1; } }
+@media (max-width: 480px) { .board { padding: 24px 12px; } h2 { font-size: 35px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lis" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="var(--coral-shade)" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="47" cy="47" r="39" fill="var(--coral)"/>
+      <path d="M17 45A31 31 0 0 1 40 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="met" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="var(--main-pale)" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="47.500" cy="47.500" r="41" fill="#fff"/>
+      <path d="M50 14V86" stroke="var(--main-pale)" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ato" viewBox="0 0 100 56">
+      <rect x="2" y="2" width="96" height="52" rx="26" fill="var(--main-pale)" stroke="var(--ink)" stroke-width="3"/>
+      <rect x="6" y="6" width="84" height="41" rx="20.500" fill="#fff"/>
+    </symbol>
+    <symbol id="am" viewBox="0 0 52 72"><use href="#lis" x="7" y="9" width="20" height="20"/><use href="#met" x="17" y="33" width="29" height="29"/></symbol>
+    <symbol id="pm" viewBox="0 0 52 72"><use href="#met" x="6" y="8" width="29" height="29"/><use href="#ato" x="18" y="44" width="29" height="16"/></symbol>
+    <symbol id="ok" viewBox="0 0 52 72"><path d="M18 37l6 6 11-13"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 4v16M3 12h18"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M7 3h10v4H7zM8 7v2L6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8l-2-2V7M6 13h12M6 17h12"/></symbol>
+    <symbol id="i-past" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+  </defs>
+</svg>
+
+<h1 class="sr">Medication reminder app, three screens</h1>
+<main class="board">
+
+  <figure id="today">
+    <div class="phone"><div class="screen week">
+      <header class="top">
+        <p>Thursday, 7:58 a.m.</p>
+        <h2>Two pills with breakfast at <span class="nw">8:00</span></h2>
+      </header>
+      <ul class="box grow" aria-label="This week's pill box">
+        <li class="day taken"><b>Sun</b><div class="cell"><svg role="img" aria-label="Morning taken"><use href="#ok"/></svg></div><div class="cell"><svg role="img" aria-label="Evening taken"><use href="#ok"/></svg></div></li>
+        <li class="day taken"><b>Mon</b><div class="cell"><svg role="img" aria-label="Morning taken"><use href="#ok"/></svg></div><div class="cell"><svg role="img" aria-label="Evening taken"><use href="#ok"/></svg></div></li>
+        <li class="day today"><b>Today</b>
+          <div class="cell"><p>8:00 a.m.</p><svg viewBox="0 0 110 112" role="img" aria-label="Lisinopril and metformin"><use href="#lis" x="8" y="6" width="42" height="42"/><use href="#met" x="40" y="44" width="62" height="62"/></svg></div>
+          <div class="cell"><p>8:00 p.m.</p><svg viewBox="0 0 110 112" role="img" aria-label="Metformin and atorvastatin"><use href="#met" x="8" y="6" width="62" height="62"/><use href="#ato" x="42" y="72" width="62" height="35"/></svg></div>
+        </li>
+        <li class="day" style="grid-area: 1 / 5"><b>Fri</b><div class="cell"><svg role="img" aria-label="Morning, 2 pills"><use href="#am"/></svg></div><div class="cell"><svg role="img" aria-label="Evening, 2 pills"><use href="#pm"/></svg></div></li>
+        <li class="day taken"><b>Tue</b><div class="cell"><svg role="img" aria-label="Morning taken"><use href="#ok"/></svg></div><div class="cell"><svg role="img" aria-label="Evening taken"><use href="#ok"/></svg></div></li>
+        <li class="day taken"><b>Wed</b><div class="cell"><svg role="img" aria-label="Morning taken"><use href="#ok"/></svg></div><div class="cell"><svg role="img" aria-label="Evening taken"><use href="#ok"/></svg></div></li>
+        <li class="day"><b>Sat</b><div class="cell"><svg role="img" aria-label="Morning, 2 pills"><use href="#am"/></svg></div><div class="cell"><svg role="img" aria-label="Evening, 2 pills"><use href="#pm"/></svg></div></li>
+      </ul>
+      <div class="foot">
+        <p><b>Tonight at 8:00</b><br>Metformin and atorvastatin</p>
+        <a class="go" href="#taking">Open this morning’s pills</a>
+      </div>
+      <nav class="tabs" aria-label="Main, on the Today screen">
+        <button type="button" aria-current="page"><span><svg aria-hidden="true"><use href="#i-box"/></svg></span>Today</button>
+        <button type="button"><span><svg aria-hidden="true"><use href="#i-bottle"/></svg></span>Medicines</button>
+        <button type="button"><span><svg aria-hidden="true"><use href="#i-past"/></svg></span>History</button>
+      </nav>
+    </div></div>
+    <figcaption><b>Before breakfast.</b> The week is a pill box, and today is the open compartment.</figcaption>
+  </figure>
+
+  <figure id="taking">
+    <div class="phone"><div class="screen take">
+      <div class="well grow">
+        <a class="back" href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Thursday morning</a>
+        <h2 id="say" aria-live="polite">Metformin is next, with food</h2>
+        <svg class="grow" viewBox="0 0 342 280" role="img" aria-label="The two morning pills, drawn large">
+          <g id="pic-lis" class="is-taken">
+            <use class="here" href="#lis" x="8" y="4" width="144" height="144"/>
+            <g class="gone" fill="none" stroke="var(--main)" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="76" r="68" stroke-width="3" stroke-dasharray="3 10"/><path d="M58 78l16 16 30-36" stroke-width="8"/></g>
+          </g>
+          <g id="pic-met">
+            <use class="here" href="#met" x="126" y="64" width="212" height="212"/>
+            <g class="gone" fill="none" stroke="var(--main)" stroke-linecap="round" stroke-linejoin="round"><circle cx="232" cy="170" r="102" stroke-width="3" stroke-dasharray="3 10"/><path d="M200 172l24 24 44-54" stroke-width="10"/></g>
+          </g>
+        </svg>
+      </div>
+      <ul class="doses">
+        <li><button type="button" class="dose" id="lis-row" aria-pressed="true"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span><span><b>Lisinopril 10 mg</b>1 tablet</span><span class="when">Taken 8:02</span></button></li>
+        <li><button type="button" class="dose" id="met-row" aria-pressed="false"><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span><span><b>Metformin 500 mg</b>1 tablet, with food</span><span class="when">Not yet</span></button></li>
+      </ul>
+      <button type="button" class="go" id="mark">Mark metformin taken</button>
+      <button type="button" class="later" id="later">Remind me in 15 minutes</button>
+    </div></div>
+    <figcaption><b>At the table.</b> Each pill leaves the compartment as it is marked. Try the button.</figcaption>
+  </figure>
+
+  <figure id="supply">
+    <div class="phone"><div class="screen supply">
+      <header class="top">
+        <p>Metformin 500 mg, twice a day</p>
+        <h2>The last tablet is for Monday evening</h2>
+      </header>
+      <div class="stock grow">
+        <div class="count">
+          <strong>9</strong>
+          <p class="unit">tablets left</p>
+          <p>5 in the pill box<br>4 in the bottle</p>
+        </div>
+        <svg viewBox="0 0 212 330" preserveAspectRatio="xMaxYMax meet" role="img" aria-label="Pill bottle with four tablets at the bottom">
+          <defs><clipPath id="body"><path d="M44 78H212V330H34Q14 330 14 310V122Q14 104 28 96Q44 88 44 78Z"/></clipPath></defs>
+          <g clip-path="url(#body)">
+            <rect width="212" height="330" fill="var(--main)"/>
+            <path d="M14 312H212V330H14Z" fill="var(--main-shade)"/>
+            <rect x="14" y="124" width="198" height="104" fill="var(--ground)"/>
+            <rect x="14" y="124" width="198" height="12" fill="var(--second)"/>
+          </g>
+          <rect x="30" y="14" width="190" height="66" rx="10" fill="var(--ink)"/>
+          <path d="M48 28V66M66 28V66M84 28V66M102 28V66M120 28V66M138 28V66M156 28V66M174 28V66M192 28V66" stroke="var(--main)" stroke-width="5" stroke-linecap="round"/>
+          <g fill="var(--ink)"><text x="30" y="173" font-family="var(--display)" font-size="27">Metformin</text><text x="30" y="200" font-family="var(--text)" font-size="19" font-weight="600">500 mg tablets</text></g>
+          <use href="#met" x="26" y="268" width="44" height="44"/><use href="#met" x="71" y="268" width="44" height="44"/><use href="#met" x="118" y="268" width="44" height="44"/><use href="#met" x="94" y="231" width="44" height="44"/>
+        </svg>
+      </div>
+      <dl class="facts">
+        <div><dt>Refills left</dt><dd>2</dd></div>
+        <div><dt>Pharmacy</dt><dd>Harbor Street Pharmacy</dd></div>
+        <div><dt>Usually ready</dt><dd>The next day</dd></div>
+      </dl>
+      <div class="order"><button type="button" class="go" id="refill" aria-live="polite">Request 60 tablets</button></div>
+      <nav class="tabs" aria-label="Main, on the Medicines screen">
+        <button type="button"><span><svg aria-hidden="true"><use href="#i-box"/></svg></span>Today</button>
+        <button type="button" aria-current="page"><span><svg aria-hidden="true"><use href="#i-bottle"/></svg></span>Medicines</button>
+        <button type="button"><span><svg aria-hidden="true"><use href="#i-past"/></svg></span>History</button>
+      </nav>
+    </div></div>
+    <figcaption><b>After breakfast.</b> Marked doses keep the count, so the refill comes up before the bottle is empty.</figcaption>
+  </figure>
+
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const taken = { lis: true, met: false };
+  const times = { lis: '8:02', met: '8:03' };
+  let snoozed = false;
+
+  function draw() {
+    for (const key of ['lis', 'met']) {
+      $(key + '-row').setAttribute('aria-pressed', taken[key]);
+      $(key + '-row').querySelector('.when').textContent = taken[key] ? 'Taken ' + times[key] : 'Not yet';
+      $('pic-' + key).classList.toggle('is-taken', taken[key]);
+    }
+    const done = taken.lis && taken.met;
+    $('say').textContent = done ? 'This morning’s pills are taken'
+      : taken.lis ? 'Metformin is next, with food'
+      : taken.met ? 'Lisinopril is still to take' : 'Take these two with breakfast';
+    $('mark').textContent = done ? 'Undo metformin'
+      : taken.lis ? 'Mark metformin taken'
+      : taken.met ? 'Mark lisinopril taken' : 'Mark both taken';
+    $('later').style.visibility = done ? 'hidden' : 'visible';
+    $('later').textContent = snoozed ? 'Reminder set for 8:17. Cancel' : 'Remind me in 15 minutes';
+  }
+  for (const key of ['lis', 'met']) $(key + '-row').onclick = () => { taken[key] = !taken[key]; draw(); };
+  $('mark').onclick = () => {
+    if (taken.lis && taken.met) taken.met = false;
+    else taken.lis = taken.met = true;
+    draw();
+  };
+  $('later').onclick = () => { snoozed = !snoozed; draw(); };
+  let asked = false;
+  $('refill').onclick = () => { asked = !asked; $('refill').textContent = asked ? '60 tablets requested. Undo' : 'Request 60 tablets'; };
+</script>
+</body>
+</html>

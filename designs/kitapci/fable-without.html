@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çınaraltı Kitabevi · Mahallenin kitapçısı</title>
+<meta name="description" content="Çınaraltı Kitabevi: özenle seçilmiş kitaplar, okuma kulübü, çocuklar için masal saati ve taze demlenmiş çay. Mahallenizin kitapçısı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root {
+    --kagit: #f5eede;
+    --kagit-koyu: #ebe0c9;
+    --murekkep: #221c16;
+    --soluk: #6b5f52;
+    --kiremit: #a8402c;
+    --cam: #2f4b3d;
+    --hardal: #c9962e;
+    --cizgi: #d8cab0;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--murekkep);
+    background: var(--kagit);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .kap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .ust-etiket {
+    font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--kiremit); margin-bottom: 12px;
+  }
+  :focus-visible { outline: 3px solid var(--hardal); outline-offset: 3px; border-radius: 4px; }
+  .atla { position: absolute; left: -9999px; }
+  .atla:focus { left: 16px; top: 16px; background: var(--murekkep); color: var(--kagit); padding: 8px 14px; z-index: 10; }
+
+  /* Üst bölüm */
+  header.ust {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(245, 238, 222, .93); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--cizgi);
+  }
+  .ust .kap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo svg { width: 28px; height: 28px; color: var(--cam); flex: none; }
+  nav ul { list-style: none; padding: 0; display: flex; gap: 26px; font-size: .95rem; font-weight: 500; }
+  nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-color: var(--kiremit); }
+
+  /* Karşılama */
+  .karsilama { padding: 72px 0 0; overflow: hidden; }
+  .karsilama .kap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end; }
+  .karsilama h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+  .karsilama h1 em { font-style: italic; font-weight: 400; color: var(--kiremit); }
+  .karsilama p.giris { font-size: 1.15rem; color: var(--soluk); max-width: 46ch; margin: 22px 0 30px; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-bottom: 64px; }
+  .dugme {
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: .98rem;
+    padding: 13px 22px; border-radius: 999px; border: 2px solid var(--murekkep);
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .dugme.dolu { background: var(--murekkep); color: var(--kagit); }
+  .dugme:hover { transform: translateY(-2px); }
+  .dugme.dolu:hover { background: var(--kiremit); border-color: var(--kiremit); }
+  .durum { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 500; margin-bottom: 22px;
+    background: #fff8ea; border: 1px solid var(--cizgi); padding: 6px 14px; border-radius: 999px; }
+  .durum i { width: 9px; height: 9px; border-radius: 50%; background: var(--soluk); }
+  .durum.acik i { background: #3d8b55; box-shadow: 0 0 0 4px rgba(61,139,85,.18); }
+  .durum.kapali i { background: var(--kiremit); }
+
+  /* Raf */
+  .raf { display: flex; align-items: flex-end; justify-content: center; gap: 5px; border-bottom: 14px solid #6e4a2d; padding: 0 10px; position: relative; }
+  .raf::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 8px; background: rgba(34,28,22,.12); filter: blur(5px); }
+  .sirt {
+    width: var(--w, 40px); height: var(--h, 240px); background: var(--c, var(--cam)); color: var(--y, #f5eede);
+    border-radius: 3px 3px 0 0; display: flex; align-items: center; justify-content: center;
+    box-shadow: inset -5px 0 0 rgba(0,0,0,.13), inset 3px 0 0 rgba(255,255,255,.1);
+    transition: transform .2s ease; flex: none;
+  }
+  .sirt span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif); font-size: .82rem; letter-spacing: .04em; white-space: nowrap; }
+  .sirt:hover { transform: translateY(-10px); }
+  .sirt.egik { transform: rotate(7deg); transform-origin: bottom right; margin-left: 12px; }
+  .sirt.egik:hover { transform: rotate(7deg) translateY(-10px); }
+
+  /* Şerit */
+  .serit { background: var(--cam); color: var(--kagit); }
+  .serit .kap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 28px; padding-bottom: 28px; }
+  .serit strong { font-family: var(--serif); font-size: 1.15rem; display: block; }
+  .serit span { font-size: .93rem; opacity: .85; }
+
+  section { padding: 88px 0; }
+  .bolum-basi { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .bolum-basi p { color: var(--soluk); max-width: 44ch; }
+
+  /* Seçkiler */
+  .kitaplar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; list-style: none; padding: 0; }
+  .kapak {
+    aspect-ratio: 2 / 3; border-radius: 3px 8px 8px 3px; padding: 20px 16px 16px 22px;
+    background: var(--c); color: var(--y, #f5eede); display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: inset 8px 0 0 rgba(0,0,0,.14), 0 14px 24px -14px rgba(34,28,22,.55);
+    transition: transform .2s ease;
+  }
+  .kitap:hover .kapak { transform: translateY(-6px) rotate(-1deg); }
+  .kapak b { font-family: var(--serif); font-size: 1.3rem; line-height: 1.15; font-weight: 600; }
+  .kapak small { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .kitap h3 { font-size: 1.1rem; margin-top: 16px; }
+  .kitap .yazar { font-size: .9rem; color: var(--soluk); }
+  .kitap .not { font-size: .93rem; margin-top: 8px; font-family: var(--serif); font-style: italic; }
+
+  /* Etkinlikler */
+  .etkinlikler { background: var(--kagit-koyu); }
+  .liste { list-style: none; padding: 0; border-top: 1px solid var(--murekkep); }
+  .liste li { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--cizgi); }
+  .tarih { font-family: var(--serif); line-height: 1; }
+  .tarih b { font-size: 2.4rem; display: block; }
+  .tarih span { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--kiremit); font-family: var(--sans); font-weight: 600; }
+  .liste h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .liste p { color: var(--soluk); font-size: .96rem; }
+  .saat { font-weight: 600; font-size: .92rem; white-space: nowrap; border: 1px solid var(--murekkep); border-radius: 999px; padding: 6px 14px; }
+
+  /* Hakkımızda */
+  .hakkimizda .kap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .alinti { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; font-style: italic; border-left: 4px solid var(--hardal); padding-left: 24px; }
+  .hakkimizda p + p { margin-top: 14px; }
+  .hakkimizda .metin p { color: #3d342b; }
+  .hakkimizda h2 { margin-bottom: 18px; }
+
+  /* Ziyaret */
+  .ziyaret { background: var(--murekkep); color: var(--kagit); }
+  .ziyaret .ust-etiket { color: var(--hardal); }
+  .ziyaret .kap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+  .ziyaret h2 { grid-column: 1 / -1; }
+  .ziyaret h3 { font-size: 1.15rem; margin-bottom: 12px; color: var(--hardal); }
+  .ziyaret address { font-style: normal; }
+  .ziyaret p, .ziyaret address, .ziyaret td, .ziyaret th { font-size: .98rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 5px 0; font-weight: 400; border-bottom: 1px solid rgba(245,238,222,.15); }
+  td { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.bugun th, tr.bugun td { font-weight: 600; color: var(--hardal); }
+  .ziyaret a { text-underline-offset: 3px; }
+  .ziyaret a:hover { color: var(--hardal); }
+
+  footer { background: var(--murekkep); color: rgba(245,238,222,.6); font-size: .85rem; border-top: 1px solid rgba(245,238,222,.15); }
+  footer .kap { padding-top: 22px; padding-bottom: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 880px) {
+    .karsilama .kap, .hakkimizda .kap { grid-template-columns: 1fr; }
+    .dugmeler { padding-bottom: 24px; }
+    .kitaplar { grid-template-columns: repeat(2, 1fr); }
+    .ziyaret .kap { grid-template-columns: 1fr; gap: 32px; }
+    .serit .kap { grid-template-columns: 1fr; gap: 14px; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 600px) {
+    nav ul { gap: 16px; font-size: .88rem; }
+    nav li.gizle { display: none; }
+    .liste li { grid-template-columns: 70px 1fr; }
+    .saat { grid-column: 2; justify-self: start; }
+    .sirt { --olcek: .8; width: calc(var(--w, 40px) * .78); height: calc(var(--h, 240px) * .78); }
+    .sirt span { font-size: .72rem; }
+    .kitaplar { gap: 20px 16px; }
+    .kapak b { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <div class="kap">
+    <a class="logo" href="#" aria-label="Çınaraltı Kitabevi ana sayfa">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 8c-3-2.5-7-3-11-2v18c4-1 8-.5 11 2 3-2.5 7-3 11-2V6c-4-1-8-.5-11 2z"/><path d="M16 8v18"/>
+      </svg>
+      Çınaraltı Kitabevi
+    </a>
+    <nav aria-label="Ana menü">
+      <ul>
+        <li><a href="#seckiler">Seçkiler</a></li>
+        <li><a href="#etkinlikler">Etkinlikler</a></li>
+        <li class="gizle"><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#ziyaret">Ziyaret</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+
+  <div class="karsilama">
+    <div class="kap">
+      <div>
+        <div class="durum" id="durum" aria-live="polite"><i></i><span>Pazartesi–Cumartesi 10.00–20.00</span></div>
+        <h1>Mahallenin <em>kitapçısı</em>, köşedeki çınarın altında.</h1>
+        <p class="giris">Raflarımız küçük ama her kitabı tek tek seçtik. Uğrayın, çayınızı koyalım; ne okuyacağınıza birlikte karar verelim.</p>
+        <div class="dugmeler">
+          <a class="dugme dolu" href="#seckiler">Bu ayın seçkisi</a>
+          <a class="dugme" href="#ziyaret">Yol tarifi ve saatler</a>
+        </div>
+      </div>
+
+      <div class="raf" aria-hidden="true">
+        <div class="sirt" style="--h:230px;--w:42px;--c:#2f4b3d"><span>Tutunamayanlar</span></div>
+        <div class="sirt" style="--h:200px;--w:34px;--c:#c9962e;--y:#221c16"><span>Aylak Adam</span></div>
+        <div class="sirt" style="--h:260px;--w:48px;--c:#a8402c"><span>Saatleri Ayarlama Enstitüsü</span></div>
+        <div class="sirt" style="--h:215px;--w:36px;--c:#e6d6b4;--y:#221c16"><span>Kürk Mantolu Madonna</span></div>
+        <div class="sirt" style="--h:245px;--w:44px;--c:#33415c"><span>Puslu Kıtalar Atlası</span></div>
+        <div class="sirt" style="--h:190px;--w:32px;--c:#7b5a3c"><span>İnce Memed</span></div>
+        <div class="sirt" style="--h:225px;--w:38px;--c:#221c16"><span>Huzur</span></div>
+        <div class="sirt egik" style="--h:205px;--w:36px;--c:#8a9a78;--y:#221c16"><span>Yaban</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="serit">
+    <div class="kap">
+      <div><strong>Sipariş üzerine getirtiyoruz</strong><span>Rafta yoksa söyleyin, birkaç gün içinde gelsin.</span></div>
+      <div><strong>İkinci el köşesi</strong><span>Okuduğunuzu getirin, yenisiyle takas edin.</span></div>
+      <div><strong>Çay bizden</strong><span>Pencere önündeki koltuk her zaman boş değil, ama çay hep taze.</span></div>
+    </div>
+  </div>
+
+  <section id="seckiler">
+    <div class="kap">
+      <div class="bolum-basi">
+        <div>
+          <p class="ust-etiket">Bu ayın seçkisi</p>
+          <h2>Kış akşamları için dört kitap</h2>
+        </div>
+        <p>Her ay tezgâhın önüne dört kitap koyuyoruz. Hepsini okuduk, hepsini seve seve öneriyoruz.</p>
+      </div>
+
+      <ul class="kitaplar">
+        <li class="kitap">
+          <div class="kapak" style="--c:#2f4b3d" aria-hidden="true"><b>Tutunamayanlar</b><small>Oğuz Atay</small></div>
+          <h3>Tutunamayanlar</h3>
+          <p class="yazar">Oğuz Atay</p>
+          <p class="not">“Uzun kış gecelerinin kitabı. Acele etmeyin, o sizi bekler.”</p>
+        </li>
+        <li class="kitap">
+          <div class="kapak" style="--c:#a8402c" aria-hidden="true"><b>Saatleri Ayarlama Enstitüsü</b><small>Ahmet Hamdi Tanpınar</small></div>
+          <h3>Saatleri Ayarlama Enstitüsü</h3>
+          <p class="yazar">Ahmet Hamdi Tanpınar</p>
+          <p class="not">“Hem güldürür hem düşündürür; yeni yıla girerken tam zamanı.”</p>
+        </li>
+        <li class="kitap">
+          <div class="kapak" style="--c:#c9962e;--y:#221c16" aria-hidden="true"><b>Aylak Adam</b><small>Yusuf Atılgan</small></div>
+          <h3>Aylak Adam</h3>
+          <p class="yazar">Yusuf Atılgan</p>
+          <p class="not">“İnce bir kitap, bir oturuşta biter; etkisi günlerce sürer.”</p>
+        </li>
+        <li class="kitap">
+          <div class="kapak" style="--c:#33415c" aria-hidden="true"><b>Puslu Kıtalar Atlası</b><small>İhsan Oktay Anar</small></div>
+          <h3>Puslu Kıtalar Atlası</h3>
+          <p class="yazar">İhsan Oktay Anar</p>
+          <p class="not">“Battaniyenin altında, eski İstanbul'da kaybolmak isteyenlere.”</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="etkinlikler" class="etkinlikler">
+    <div class="kap">
+      <div class="bolum-basi">
+        <div>
+          <p class="ust-etiket">Ocak 2027</p>
+          <h2>Kitabevinde bu ay</h2>
+        </div>
+        <p>Etkinliklerimiz ücretsizdir. Yerimiz dar olduğundan önceden haber verirseniz size sandalye ayırırız.</p>
+      </div>
+
+      <ul class="liste">
+        <li>
+          <div class="tarih"><b>2</b><span>Ocak · Cmt</span></div>
+          <div>
+            <h3>Çocuklar için masal saati</h3>
+            <p>4–8 yaş arası küçük okurlarla minderlerde buluşuyoruz. Büyükler çay içip bekleyebilir.</p>
+          </div>
+          <span class="saat">11.00</span>
+        </li>
+        <li>
+          <div class="tarih"><b>7</b><span>Ocak · Per</span></div>
+          <div>
+            <h3>Okuma kulübü: Aylak Adam</h3>
+            <p>Ayın kitabını birlikte konuşuyoruz. Kitabı bitirmemiş olanlar da davetli.</p>
+          </div>
+          <span class="saat">19.00</span>
+        </li>
+        <li>
+          <div class="tarih"><b>16</b><span>Ocak · Cmt</span></div>
+          <div>
+            <h3>Takas günü</h3>
+            <p>Okuduğunuz kitapları getirin, başkasının rafından yenisini seçin.</p>
+          </div>
+          <span class="saat">14.00–18.00</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hakkimizda" class="hakkimizda">
+    <div class="kap">
+      <blockquote class="alinti">“İyi bir kitapçı, aradığınız kitabı bulduğunuz değil; aramadığınız kitapla çıktığınız yerdir.”</blockquote>
+      <div class="metin">
+        <p class="ust-etiket">Hakkımızda</p>
+        <h2>Küçük bir dükkân, büyük bir sabır</h2>
+        <p>Çınaraltı, mahalledeki eski terzi dükkânının yerinde açıldı. Kırk metrekarelik bir yer; edebiyat, çocuk kitapları, şiir ve biraz da tarih var.</p>
+        <p>Çok satanlar listesine pek bakmayız. Komşularımızın ne okuduğunu, kimin hangi yazarı sevdiğini biliriz. Kitap sormak için de, sadece selam vermek için de kapımız açık.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ziyaret" class="ziyaret">
+    <div class="kap">
+      <div style="grid-column:1/-1">
+        <p class="ust-etiket">Ziyaret</p>
+        <h2>Bekleriz</h2>
+      </div>
+
+      <div>
+        <h3>Adres</h3>
+        <address>
+          Çınarlı Sokak No: 12<br>
+          Moda, Kadıköy / İstanbul
+        </address>
+        <p style="margin-top:12px;opacity:.8">Fırının tam karşısı, çınar ağacının altı. İskeleden yürüyerek on dakika.</p>
+      </div>
+
+      <div>
+        <h3>Çalışma saatleri</h3>
+        <table id="saatler">
+          <tr data-gun="1 2 3 4 5"><th scope="row">Pazartesi–Cuma</th><td>10.00–20.00</td></tr>
+          <tr data-gun="6"><th scope="row">Cumartesi</th><td>10.00–20.00</td></tr>
+          <tr data-gun="0"><th scope="row">Pazar</th><td>11.00–18.00</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <h3>İletişim</h3>
+        <p><a href="tel:+902160000000">0216 000 00 00</a></p>
+        <p><a href="mailto:merhaba@cinaraltikitabevi.example">merhaba@cinaraltikitabevi.example</a></p>
+        <p style="margin-top:12px;opacity:.8">Kitap ayırtmak ya da sipariş vermek için aramanız yeterli.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap">
+    <span>© 2026 Çınaraltı Kitabevi</span>
+    <span>Mahallenizde, sevgiyle.</span>
+  </div>
+</footer>
+
+<script>
+  // Açık/kapalı bilgisini İstanbul saatine göre gösterir.
+  (function () {
+    var saatler = { 0: [11, 18], 1: [10, 20], 2: [10, 20], 3: [10, 20], 4: [10, 20], 5: [10, 20], 6: [10, 20] };
+    var gunler = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      var gun = gunler[p.weekday], simdi = Number(p.hour) + Number(p.minute) / 60;
+      var bugun = saatler[gun], kutu = document.getElementById('durum'), yazi = kutu.querySelector('span');
+      var bicim = function (s) { return (s < 10 ? '0' : '') + s + '.00'; };
+
+      if (simdi >= bugun[0] && simdi < bugun[1]) {
+        kutu.classList.add('acik');
+        yazi.textContent = 'Şu an açığız · kapanış ' + bicim(bugun[1]);
+      } else {
+        kutu.classList.add('kapali');
+        var acilis = simdi < bugun[0] ? 'bugün ' + bicim(bugun[0]) : 'yarın ' + bicim(saatler[(gun + 1) % 7][0]);
+        yazi.textContent = 'Şu an kapalıyız · açılış ' + acilis;
+      }
+
+      document.querySelectorAll('#saatler tr').forEach(function (tr) {
+        if (tr.dataset.gun.split(' ').indexOf(String(gun)) > -1) tr.classList.add('bugun');
+      });
+    } catch (e) { /* Eski tarayıcılarda sabit metin kalır. */ }
+  })();
+</script>
+</body>
+</html>

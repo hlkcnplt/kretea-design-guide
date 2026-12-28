@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4 2026 Quarterly Results — Board of Directors</title>
+<style>
+  :root {
+    --navy: #0B2545;
+    --teal: #13807D;
+    --sky: #8DA9C4;
+    --sand: #F4F1EA;
+    --ink: #1D2430;
+    --muted: #6B7280;
+    --red: #B23A48;
+    --green: #2E7D4F;
+    --line: #D9DEE5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #5A6270;
+    font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+    color: var(--ink);
+    padding: 40px 0;
+  }
+  .slide {
+    width: 1600px;
+    height: 900px;
+    margin: 0 auto 40px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    padding: 90px 110px;
+    display: flex;
+    flex-direction: column;
+  }
+  .slide:last-child { margin-bottom: 0; }
+  .eyebrow {
+    font-size: 18px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); font-weight: 700;
+  }
+  h1 { font-size: 52px; line-height: 1.15; color: var(--navy); margin-top: 14px; font-weight: 700; }
+  h2 { font-size: 44px; line-height: 1.2; color: var(--navy); margin-top: 12px; font-weight: 700; }
+  .lede { font-size: 22px; color: var(--muted); margin-top: 16px; line-height: 1.45; }
+  .footer {
+    position: absolute; left: 110px; right: 110px; bottom: 36px;
+    display: flex; justify-content: space-between;
+    font-size: 14px; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 12px;
+  }
+  .pill {
+    display: inline-block; font-size: 15px; padding: 6px 14px; border-radius: 20px;
+    background: var(--sand); color: var(--navy); font-weight: 600;
+  }
+
+  /* Slide 1 */
+  .cover { background: var(--navy); color: #fff; justify-content: center; }
+  .cover .eyebrow { color: var(--sky); }
+  .cover h1 { color: #fff; font-size: 84px; margin-top: 24px; }
+  .cover .lede { color: #C9D6E3; font-size: 26px; margin-top: 24px; }
+  .cover .bar { width: 120px; height: 6px; background: var(--teal); margin-top: 48px; }
+  .cover .meta { margin-top: 36px; font-size: 20px; color: #C9D6E3; line-height: 1.7; }
+  .cover .footer { color: #8DA9C4; border-top-color: #22395E; }
+
+  /* Slide 2: KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 52px; }
+  .kpi {
+    background: var(--sand); border-radius: 12px; padding: 30px 28px; border-top: 5px solid var(--teal);
+  }
+  .kpi .label { font-size: 17px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .kpi .value { font-size: 58px; font-weight: 700; color: var(--navy); margin-top: 12px; }
+  .kpi .delta { font-size: 19px; margin-top: 10px; font-weight: 600; }
+  .up { color: var(--green); }
+  .down { color: var(--red); }
+  .takeaways { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+  .takeaways div { font-size: 22px; line-height: 1.5; padding-left: 24px; border-left: 4px solid var(--sky); }
+  .takeaways strong { color: var(--navy); }
+
+  /* Slide 3: Revenue chart */
+  .chart-wrap { display: grid; grid-template-columns: 1fr 360px; gap: 60px; margin-top: 40px; flex: 1; }
+  .chart { position: relative; height: 460px; border-bottom: 2px solid var(--ink); display: flex; align-items: flex-end; gap: 70px; padding: 0 40px; }
+  .group { flex: 1; display: flex; gap: 12px; align-items: flex-end; justify-content: center; height: 100%; }
+  .bar { width: 70px; border-radius: 6px 6px 0 0; position: relative; }
+  .bar.cy { background: var(--teal); }
+  .bar.py { background: var(--sky); }
+  .bar span {
+    position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+    font-size: 17px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  }
+  .xlabel { position: absolute; bottom: -40px; left: 0; right: 0; text-align: center; font-size: 18px; color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: 28px; font-size: 18px; color: var(--muted); margin-top: 56px; }
+  .legend i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+  .side h3 { font-size: 24px; color: var(--navy); margin-bottom: 18px; }
+  .side ul { list-style: none; font-size: 20px; line-height: 1.5; }
+  .side li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .side li b { color: var(--navy); }
+
+  /* Slide 4: Operations table */
+  table { width: 100%; border-collapse: collapse; margin-top: 40px; font-size: 21px; }
+  th, td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  th { font-size: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: var(--sand); font-weight: 700; color: var(--navy); }
+  .ops-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; margin-top: 8px; }
+  .note { font-size: 18px; color: var(--muted); margin-top: 20px; line-height: 1.5; }
+
+  /* Slide 5: P&L */
+  .pl-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; margin-top: 36px; }
+  .callout { background: var(--navy); color: #fff; border-radius: 12px; padding: 36px 40px; }
+  .callout .k { font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--sky); font-weight: 700; }
+  .callout .v { font-size: 64px; font-weight: 700; margin-top: 8px; }
+  .callout .s { font-size: 20px; color: #C9D6E3; margin-top: 6px; line-height: 1.5; }
+  .callout + .callout { margin-top: 24px; background: var(--sand); color: var(--ink); }
+  .callout + .callout .k { color: var(--teal); }
+  .callout + .callout .v { color: var(--navy); }
+  .callout + .callout .s { color: var(--muted); }
+
+  /* Slide 6: Outlook */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 32px 30px; }
+  .card h3 { font-size: 24px; color: var(--navy); margin-bottom: 16px; }
+  .card p, .card li { font-size: 19px; line-height: 1.55; color: var(--ink); }
+  .card ul { padding-left: 22px; }
+  .card li { margin-bottom: 10px; }
+  .asks { margin-top: 36px; background: var(--sand); border-radius: 12px; padding: 28px 36px; font-size: 21px; line-height: 1.6; }
+  .asks b { color: var(--navy); }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .slide { margin: 0; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1: COVER ============ -->
+<section class="slide cover">
+  <div class="eyebrow">Board of Directors · Quarterly Results</div>
+  <h1>Q4 and Full-Year 2026<br>Performance Review</h1>
+  <div class="bar"></div>
+  <div class="lede">Revenue growth ahead of plan, margin expansion, and our 2027 network decisions</div>
+  <div class="meta">
+    Presented by: Chief Executive Officer and Chief Financial Officer<br>
+    Status: Preliminary and unaudited
+  </div>
+  <div class="footer">
+    <span>[Airline name] · Confidential</span>
+    <span>Slide 1 of 6</span>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2: EXECUTIVE SUMMARY ============ -->
+<section class="slide">
+  <div class="eyebrow">Executive summary</div>
+  <h2>Q4 beat prior year on revenue, margin, and reliability</h2>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Q4 revenue</div>
+      <div class="value">$149m</div>
+      <div class="delta up">▲ 5.7% vs. Q4 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Operating margin</div>
+      <div class="value">11.7%</div>
+      <div class="delta up">▲ 2.3 pts vs. Q4 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Load factor</div>
+      <div class="value">82.4%</div>
+      <div class="delta up">▲ 1.9 pts vs. Q4 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">On-time performance</div>
+      <div class="value">86.1%</div>
+      <div class="delta down">▼ 1.2 pts vs. Q3 2026</div>
+    </div>
+  </div>
+
+  <div class="takeaways">
+    <div><strong>Revenue $3.0m above budget.</strong> Strongest yields were on business-heavy routes out of our hub.</div>
+    <div><strong>Operating income $17.5m,</strong> $1.5m above budget, with unit costs held in line with inflation.</div>
+    <div><strong>Full-year revenue $560m,</strong> up 7.3% on 2025, and full-year operating margin of 9.9%.</div>
+    <div><strong>Cash of $84m</strong> after fleet deliveries. Liquidity covenants are met with headroom.</div>
+  </div>
+
+  <div class="footer">
+    <span>Figures are illustrative placeholders; replace with final actuals before circulation.</span>
+    <span>Slide 2 of 6</span>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3: REVENUE TREND ============ -->
+<section class="slide">
+  <div class="eyebrow">Revenue performance</div>
+  <h2>Revenue rose every quarter, led by a strong Q3 peak season</h2>
+
+  <div class="chart-wrap">
+    <div>
+      <div class="chart">
+        <div class="group">
+          <div class="bar py" style="height:242px"><span>109</span></div>
+          <div class="bar cy" style="height:262px"><span>118</span></div>
+        </div>
+        <div class="group">
+          <div class="bar py" style="height:271px"><span>122</span></div>
+          <div class="bar cy" style="height:291px"><span>131</span></div>
+        </div>
+        <div class="group">
+          <div class="bar py" style="height:333px"><span>150</span></div>
+          <div class="bar cy" style="height:360px"><span>162</span></div>
+        </div>
+        <div class="group">
+          <div class="bar py" style="height:313px"><span>141</span></div>
+          <div class="bar cy" style="height:331px"><span>149</span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:70px;padding:0 40px;margin-top:12px;font-size:18px;font-weight:600;text-align:center;">
+        <div>Q1</div><div>Q2</div><div>Q3</div><div>Q4</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--teal)"></i>2026 revenue ($m)</span>
+        <span><i style="background:var(--sky)"></i>2025 revenue ($m)</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <h3>What drove the quarter</h3>
+      <ul>
+        <li><b>Yield:</b> Average fare up 4.1% year on year, with less discounting on business routes.</li>
+        <li><b>Ancillary:</b> Bags, seats, and loyalty partner income up 9% on the prior year.</li>
+        <li><b>Capacity:</b> Available seat-km up 3.5%, which is less than traffic growth.</li>
+        <li><b>Watch item:</b> Q1 2027 bookings are pacing 2% behind the prior year.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Revenue in USD millions. Prior-year comparatives are restated where applicable.</span>
+    <span>Slide 3 of 6</span>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: OPERATIONS ============ -->
+<section class="slide">
+  <div class="eyebrow">Network and operations</div>
+  <h2>Load factor and utilization improved; reliability needs attention</h2>
+
+  <div class="ops-grid">
+    <div>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th class="num">Q4 2026</th><th class="num">Q4 2025</th><th class="num">Change</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Passengers carried (000s)</td><td class="num">612</td><td class="num">581</td><td class="num up">+5.3%</td></tr>
+          <tr><td>Load factor</td><td class="num">82.4%</td><td class="num">80.5%</td><td class="num up">+1.9 pts</td></tr>
+          <tr><td>Aircraft utilization (block hrs/day)</td><td class="num">9.8</td><td class="num">9.4</td><td class="num up">+0.4</td></tr>
+          <tr><td>Cost per available seat-km (¢)</td><td class="num">7.9</td><td class="num">7.8</td><td class="num down">+1.3%</td></tr>
+          <tr><td>On-time performance (within 15 min)</td><td class="num">86.1%</td><td class="num">88.4%</td><td class="num down">−2.3 pts</td></tr>
+          <tr><td>Completion factor</td><td class="num">99.2%</td><td class="num">99.0%</td><td class="num up">+0.2 pts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <table>
+        <thead>
+          <tr><th>Fleet</th><th class="num">Aircraft</th><th class="num">Avg. age</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Embraer E175</td><td class="num">14</td><td class="num">7.2 yrs</td></tr>
+          <tr><td>Embraer E195-E2</td><td class="num">6</td><td class="num">1.1 yrs</td></tr>
+          <tr><td>ATR 72-600</td><td class="num">4</td><td class="num">9.5 yrs</td></tr>
+          <tr class="hl"><td>Total active fleet</td><td class="num">24</td><td class="num">6.4 yrs</td></tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Delay root causes: 41% ground handling and turnaround, 28% crew scheduling, 19% air traffic control, 12% technical. Crew scheduling is the focus of the Q1 2027 action plan (slide 6).
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Passengers and load factor are for scheduled services only.</span>
+    <span>Slide 4 of 6</span>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: FINANCIAL SUMMARY ============ -->
+<section class="slide">
+  <div class="eyebrow">Financial summary</div>
+  <h2>Operating income beat budget by $1.5m as revenue outpaced higher fuel costs</h2>
+
+  <div class="pl-grid">
+    <div>
+      <table>
+        <thead>
+          <tr><th>Q4 2026 (USD m)</th><th class="num">Actual</th><th class="num">Budget</th><th class="num">Q4 2025</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Passenger revenue</td><td class="num">138.6</td><td class="num">135.4</td><td class="num">131.2</td></tr>
+          <tr><td>Other revenue (ancillary, cargo)</td><td class="num">10.4</td><td class="num">10.6</td><td class="num">9.8</td></tr>
+          <tr class="hl"><td>Total revenue</td><td class="num">149.0</td><td class="num">146.0</td><td class="num">141.0</td></tr>
+          <tr><td>Fuel</td><td class="num">(34.2)</td><td class="num">(33.0)</td><td class="num">(35.1)</td></tr>
+          <tr><td>Staff costs</td><td class="num">(38.6)</td><td class="num">(38.2)</td><td class="num">(36.4)</td></tr>
+          <tr><td>Airport, navigation and handling</td><td class="num">(24.1)</td><td class="num">(24.4)</td><td class="num">(22.3)</td></tr>
+          <tr><td>Maintenance, leases and other</td><td class="num">(34.6)</td><td class="num">(34.4)</td><td class="num">(34.0)</td></tr>
+          <tr class="hl"><td>Operating income (EBIT)</td><td class="num">17.5</td><td class="num">16.0</td><td class="num">13.2</td></tr>
+          <tr><td>Operating margin</td><td class="num">11.7%</td><td class="num">11.0%</td><td class="num">9.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="callout">
+        <div class="k">Full-year operating income</div>
+        <div class="v">$55.4m</div>
+        <div class="s">9.9% margin, versus $44.0m (8.4%) in 2025 and $54.1m budget.</div>
+      </div>
+      <div class="callout">
+        <div class="k">Liquidity</div>
+        <div class="v">$84m</div>
+        <div class="s">Year-end cash and undrawn facilities. Net debt to EBITDAR is 2.6x against a 3.5x covenant.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Costs shown in brackets. Figures are preliminary and unaudited.</span>
+    <span>Slide 5 of 6</span>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6: OUTLOOK & BOARD ASKS ============ -->
+<section class="slide">
+  <div class="eyebrow">Outlook and decisions</div>
+  <h2>2027 plan: grow capacity where margins hold, and fix punctuality first</h2>
+
+  <div class="three">
+    <div class="card">
+      <h3>2027 guidance</h3>
+      <ul>
+        <li>Revenue of $610m to $630m (+9% to +12%)</li>
+        <li>Operating margin of 10% to 11%</li>
+        <li>Capacity growth of 6%, focused on the hub</li>
+        <li>Fuel hedged at 65% for H1</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Key risks</h3>
+      <ul>
+        <li><b>Fuel:</b> each $10/bbl move changes costs by about $4.5m</li>
+        <li><b>Demand:</b> early 2027 bookings are 2% behind</li>
+        <li><b>Labor:</b> pilot agreement expires in Q2 2027</li>
+        <li><b>Delivery:</b> one E2 delivery may slip one quarter</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Q1 2027 priorities</h3>
+      <ul>
+        <li>Crew scheduling rebuild to cut delay minutes by 25%</li>
+        <li>Turnaround standards at the top 5 stations</li>
+        <li>Launch two new routes from the hub, subject to the decisions below</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="asks">
+    <b>Decisions requested from the Board:</b>
+    (1) Approve the 2027 operating and capital budget of $612m. &nbsp;
+    (2) Approve the two new hub routes, with a 12-month review gate. &nbsp;
+    (3) Authorize management to negotiate the pilot agreement with a mandate up to 4.5% annual wage growth.
+  </div>
+
+  <div class="footer">
+    <span>Guidance assumes Brent at $78/bbl and current FX rates.</span>
+    <span>Slide 6 of 6</span>
+  </div>
+</section>
+
+</body>
+</html>

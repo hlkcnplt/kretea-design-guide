@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School energy use, Tamarack Valley School District</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<style>
+:root {
+  --ground: #f2f6f1; --ink: #14261f; --quiet: #4a5d53; --line: #cfdad1;
+  --main: #174a3a; --on-main: #f2f6f1; --on-main-quiet: #bcd3c7; --main-line: #3b6a59;
+  --second: #f7b21b; --tint: #789a87; --gas: #8fc0aa; --picked: #fde9b5; --signal: #b5330d;
+  --font: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 14px/1.4 var(--font); font-variant-numeric: tabular-nums; }
+svg { display: block; max-width: 100%; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.now { background: var(--second); padding: 20px 28px 28px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 24px; }
+.top b { font-weight: 800; font-size: 16px; }
+h1 { font-size: clamp(25px, 2.8vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; max-width: 48ch; text-wrap: balance; }
+h1 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.now .sum { font-size: 16px; line-height: 1.5; max-width: 76ch; margin-top: 14px; text-wrap: pretty; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr); }
+.view { min-width: 0; padding: 20px 28px 32px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 12px; }
+.tools h2 { font-size: 18px; font-weight: 800; margin-right: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.filters button { min-height: 36px; padding: 4px 12px; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.filters button:hover { background: var(--line); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--ground); font-weight: 700; }
+.sortpick { display: none; }
+
+.wide { overflow-x: auto; min-width: 0; }
+table { width: 100%; min-width: 840px; table-layout: fixed; border-collapse: collapse; }
+th, td { padding: 6px 10px; text-align: left; vertical-align: middle; }
+th { vertical-align: bottom; font-weight: 400; border-bottom: 2px solid var(--ink); }
+th:first-child, td:first-child { padding-left: 8px; }
+th button { min-height: 36px; padding: 0; border: 0; background: none; font-weight: 800; text-align: inherit; line-height: 1.2; cursor: pointer; }
+th button:hover { text-decoration: underline; text-underline-offset: 3px; }
+th[aria-sort] button::after { content: " \2193"; }
+th[aria-sort="ascending"] button::after { content: " \2191"; }
+th small { display: block; font-size: 12.5px; color: var(--quiet); line-height: 1.3; }
+.num { text-align: right; }
+.c1 { width: 23%; } .c2 { width: 20%; } .c3 { width: 17%; } .c4 { width: 20%; } .c5 { width: 10%; } .c6 { width: 10%; }
+tbody tr { height: 50px; border-bottom: 1px solid var(--line); cursor: pointer; }
+tbody tr:hover { background: #e4ece4; }
+tbody tr.on { background: var(--picked); }
+.name { display: block; width: 100%; padding: 2px 0; border: 0; background: none; text-align: left; font-weight: 700; line-height: 1.2; cursor: pointer; }
+td small { display: block; font-size: 12.5px; color: var(--quiet); line-height: 1.3; }
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 8px; align-items: center; }
+.meter b { text-align: right; font-weight: 700; }
+.bar { position: relative; height: 18px; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--main); }
+.total .bar i { background: var(--tint); }
+.total .meter b { font-weight: 400; }
+.bar u { position: absolute; top: -5px; bottom: -5px; left: calc(var(--m) * 1%); width: 2px; background: var(--ink); box-shadow: 0 0 0 1px var(--ground); }
+.day svg { width: 100%; height: 34px; }
+.ticks { display: flex; justify-content: space-between; }
+.high { color: var(--signal); font-weight: 800; }
+td .high small { color: var(--signal); font-weight: 400; }
+tfoot td { border-top: 3px solid var(--ink); padding-block: 12px; font-weight: 800; }
+tfoot small { font-weight: 400; }
+.notes { margin-top: 16px; font-size: 12.5px; color: var(--quiet); max-width: 92ch; }
+
+.detail { background: var(--main); color: var(--on-main); padding: 24px 28px 32px; min-width: 0; }
+.detail :focus-visible { outline-color: var(--second); }
+.detail h2 { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.detail .sub, .detail h3 + p { color: var(--on-main-quiet); }
+.detail .sub { margin-top: 6px; }
+.detail h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+.block { margin-top: 24px; }
+.block svg { width: 100%; height: auto; margin-top: 10px; }
+.block svg text { font-family: var(--font); font-size: 12.5px; fill: var(--on-main); }
+.key { color: var(--second); font-weight: 700; } .key.g { color: var(--gas); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+dd { text-align: right; font-weight: 700; }
+.act { width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 16px; border: 0; border-radius: 4px; background: var(--second); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; }
+.act:hover { background: #ffc848; } .act:active { background: #e5a20f; }
+.act[aria-pressed="true"] { background: none; color: var(--on-main); box-shadow: inset 0 0 0 2px var(--on-main-quiet); }
+
+@media (min-width: 1200px) {
+  .app { grid-template-columns: minmax(0, 1fr) clamp(350px, 28vw, 460px); }
+  .view { padding-right: 20px; }
+  .detail { padding-inline: 24px; }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .detail h2, .detail .sub { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .now, .view, .detail { padding-inline: 20px; }
+  .tools h2 { width: 100%; }
+  .filters button, th button { min-height: 44px; }
+  .sortpick { display: flex; align-items: center; gap: 8px; }
+  .sortpick select { min-height: 44px; padding: 0 8px; border: 1px solid var(--quiet); border-radius: 4px; background: var(--ground); }
+  .wide { overflow: visible; }
+  table { min-width: 0; }
+  table, tbody, tfoot { display: block; }
+  thead, tfoot td:empty { display: none; }
+  tbody tr, tfoot tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; height: auto; padding: 14px 8px; }
+  tfoot tr { border-top: 3px solid var(--ink); }
+  tfoot td { border: 0; }
+  td, td:first-child, tfoot td, td.num { padding: 0; text-align: left; }
+  td:first-child { grid-column: 1 / -1; }
+  .name { min-height: 44px; font-size: 17px; }
+  td[data-l]::before { content: attr(data-l); display: block; font-size: 12.5px; font-weight: 400; color: var(--quiet); margin-bottom: 4px; }
+  td.day { grid-column: 1 / -1; }
+  tfoot td.day { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { tbody tr, button { transition: background-color .14s; } }
+</style>
+</head>
+<body>
+<header class="now">
+  <div class="top"><b>Tamarack Valley School District</b><span>Energy use, December 1, 2025 to November 30, 2026. Sample data.</span></div>
+  <h1 id="headline">Energy use at each district school</h1>
+  <p class="sum" id="sum"></p>
+  <noscript><p class="sum">This dashboard needs JavaScript to draw its table and charts.</p></noscript>
+</header>
+
+<div class="app">
+  <main class="view">
+    <div class="tools">
+      <h2 id="count">Schools</h2>
+      <div class="filters" role="group" aria-label="Show schools by level">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="High" aria-pressed="false">High</button>
+        <button type="button" data-f="Middle" aria-pressed="false">Middle</button>
+        <button type="button" data-f="Elementary" aria-pressed="false">Elementary</button>
+      </div>
+      <label class="sortpick">Sort by
+        <select id="sortpick">
+          <option value="eui">Energy per sq ft</option><option value="mm">Total energy</option>
+          <option value="night">Night power</option><option value="cost">Cost</option><option value="name">School name</option>
+        </select>
+      </label>
+    </div>
+    <div class="wide">
+      <table>
+        <thead><tr>
+          <th class="c1" scope="col" data-k="name"><button type="button">School</button></th>
+          <th class="c2" scope="col" data-k="eui"><button type="button">Energy per sq ft</button><small>kBtu a year. Black line: US median, 48.5</small></th>
+          <th class="c3" scope="col" data-k="mm"><button type="button">Total energy</button><small>Million Btu a year</small></th>
+          <th class="c4" scope="col"><b>Power through a school day</b><small>Dark: first to last bell</small><small class="ticks"><span>12 a.m.</span><span>Noon</span><span>12 a.m.</span></small></th>
+          <th class="c5 num" scope="col" data-k="night"><button type="button">Night power</button><small>% of class-time power</small></th>
+          <th class="c6 num" scope="col" data-k="cost"><button type="button">Cost</button><small>Per year</small></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot id="foot"></tfoot>
+      </table>
+    </div>
+    <p class="notes">Energy combines electricity and natural gas, converted to Btu so they can be added together. The day charts show electricity only, and each is scaled to that school's own peak. Night power is marked high above 40%. Costs use $0.134 per kWh and $1.12 per therm.</p>
+  </main>
+  <aside class="detail" id="detail" aria-label="Selected school" tabindex="-1"></aside>
+</div>
+
+<script>
+/* SAMPLE DATA. Replace with the district's own meters and bills.
+   night, peak: electric demand in kW. on, off: hour the building starts up and shuts down.
+   A school without an hourly meter has kwh (from its bills) in place of night and peak. */
+const SCHOOLS = [
+  { name: 'Harlan Pike High', level: 'High', built: 1978, sqft: 238000, night: 175, peak: 540, on: 5, off: 21, bell: '7:25', end: '14:15', therms: 52000 },
+  { name: 'Eastgate High', level: 'High', built: 2004, sqft: 204000, night: 96, peak: 455, on: 5, off: 21, bell: '7:25', end: '14:15', therms: 41000 },
+  { name: 'Bell Street Learning Center', level: 'High', built: 1988, sqft: 18500, night: 6, peak: 34, on: 6, off: 17, bell: '8:30', end: '14:30', therms: 4300 },
+  { name: 'Dunmore Middle', level: 'Middle', built: 1969, sqft: 128000, night: 118, peak: 265, on: 5, off: 19, bell: '8:00', end: '14:45', therms: 39000 },
+  { name: 'Riverbend Middle', level: 'Middle', built: 2001, sqft: 116000, night: 48, peak: 232, on: 5, off: 19, bell: '8:00', end: '14:45', therms: 27000 },
+  { name: 'Josephine Baird Middle', level: 'Middle', built: 1992, sqft: 109000, night: 52, peak: 214, on: 5, off: 19, bell: '8:00', end: '14:45', therms: 29500 },
+  { name: 'Linden Street Elementary', level: 'Elementary', built: 1954, sqft: 58000, night: 57, peak: 128, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 20500 },
+  { name: 'Franklin Elementary', level: 'Elementary', built: 1961, sqft: 61500, night: 36, peak: 139, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 18900 },
+  { name: 'Northfield Elementary', level: 'Elementary', built: 1966, sqft: 49000, kwh: 338400, bell: '8:10', end: '14:40', therms: 14200 },
+  { name: 'Dr. Rosa Whitfield-Okafor Elementary', level: 'Elementary', built: 1997, sqft: 67500, night: 31, peak: 158, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 17100 },
+  { name: 'Mill Pond Elementary', level: 'Elementary', built: 1983, sqft: 52000, night: 19, peak: 112, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 13300 },
+  { name: 'Pine Hollow Elementary', level: 'Elementary', built: 2008, sqft: 64000, night: 22, peak: 141, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 14200 },
+  { name: 'Sandhill Elementary', level: 'Elementary', built: 2011, sqft: 73500, night: 27, peak: 163, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 15200 },
+  { name: 'Quarry Road Elementary', level: 'Elementary', built: 2019, sqft: 71000, night: 34, peak: 205, on: 6, off: 18, bell: '8:10', end: '14:40', therms: 0 }
+];
+const MEDIAN = 48.5, HIGH = 0.4, TARGET = 0.2, KWH = 0.134, THERM = 1.12, SCHOOL_DAYS = 180;
+const MONTHS = ['December', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November'];
+const E_MONTH = [.085, .09, .086, .088, .082, .084, .07, .055, .075, .098, .096, .091];
+const G_MONTH = [.17, .2, .17, .13, .075, .03, .01, .008, .008, .014, .06, .125];
+
+const $ = (id) => document.getElementById(id);
+const add = (list, f = (v) => v) => list.reduce((t, v) => t + f(v), 0);
+const n0 = (v) => Math.round(v).toLocaleString('en-US');
+const usd = (v) => '$' + n0(v);
+const hour = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
+const clock = (t) => { const [h, m] = t.split(':'); return ((+h + 11) % 12 + 1) + ':' + m; };
+const inClass = (s, h) => h + .5 > hour(s.bell) && h + .5 < hour(s.end);
+const spread = (total, weights, k) => {
+  const w = weights.map((v, i) => v * (1 + .07 * Math.sin(i * 2.3 + k * 1.7))), t = add(w);
+  return w.map((v) => total * v / t);
+};
+
+SCHOOLS.forEach((s, k) => {
+  s.id = s.name.toLowerCase().replace(/[^a-z]+/g, '-');
+  if (s.peak) {
+    const shape = [.9, .97, 1, 1, .98, .97, .93, .85], first = Math.floor(hour(s.bell));
+    s.hours = Array.from({ length: 24 }, (_, h) => {
+      let f = 0;
+      if (h >= s.on && h < first) f = .6;
+      else if (h >= first && h < hour(s.end)) f = shape[h - first];
+      else if (h >= first && h < s.off) f = .35;
+      return s.night + (s.peak - s.night) * f;
+    });
+    s.kwh = SCHOOL_DAYS * add(s.hours) + (365 - SCHOOL_DAYS) * 24 * s.night;
+    const cls = s.hours.filter((_, h) => inClass(s, h));
+    s.classKw = add(cls) / cls.length;
+    s.share = s.night / s.classKw;
+    s.high = s.share > HIGH;
+    s.save = Math.max(0, s.night - TARGET * s.classKw) * (8760 - SCHOOL_DAYS * (s.off - s.on)) * KWH;
+  }
+  s.mm = (s.kwh * 3.412 + s.therms * 100) / 1000;
+  s.eui = s.mm * 1000 / s.sqft;
+  s.cost = s.kwh * KWH + s.therms * THERM;
+  s.elec = spread(s.kwh * 3.412 / 1000, E_MONTH, k);
+  s.gas = spread(s.therms / 10, G_MONTH, k);
+});
+
+const state = { sort: 'eui', dir: -1, level: 'all', pick: null, asked: new Set() };
+const key = (s, k) => k === 'night' ? s.share : s[k];
+const maxMm = Math.max(...SCHOOLS.map((s) => s.mm)), EUI_MAX = 80;
+
+function miniDay(s) {
+  if (!s.hours) return '<small>No hourly meter installed</small>';
+  const top = Math.max(...s.hours);
+  return `<svg viewBox="0 0 240 34" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="Overnight ${n0(s.night)} kW, peak ${n0(s.peak)} kW">${s.hours.map((v, h) => {
+    const t = v / top * 34, c = inClass(s, h) ? '--main' : s.high ? '--signal' : '--tint';
+    return `<rect x="${h * 10}" y="${(34 - t).toFixed(1)}" width="10" height="${t.toFixed(1)}" fill="var(${c})"/>`;
+  }).join('')}</svg>`;
+}
+
+function shown() {
+  return SCHOOLS.filter((s) => state.level === 'all' || s.level === state.level).sort((a, b) => {
+    const x = key(a, state.sort), y = key(b, state.sort);
+    if (x === undefined) return 1;
+    if (y === undefined) return -1;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.dir;
+  });
+}
+
+function drawTable() {
+  const list = shown();
+  $('count').textContent = state.level === 'all' ? `All ${list.length} schools` : `${list.length} ${state.level.toLowerCase()} schools`;
+  $('rows').innerHTML = list.map((s) => `
+    <tr data-id="${s.id}" class="${s === state.pick ? 'on' : ''}">
+      <td><button type="button" class="name" ${s === state.pick ? 'aria-current="true"' : ''}>${s.name}<small style="font-weight:400">${n0(s.sqft)} sq ft</small></button></td>
+      <td data-l="kBtu per sq ft"><div class="meter"><div class="bar"><i style="--v:${s.eui / EUI_MAX * 100}"></i><u style="--m:${MEDIAN / EUI_MAX * 100}"></u></div><b>${s.eui.toFixed(1)}</b></div></td>
+      <td class="total" data-l="Total, million Btu"><div class="meter"><div class="bar"><i style="--v:${s.mm / maxMm * 100}"></i></div><b>${n0(s.mm)}</b></div></td>
+      <td class="day" data-l="Power through a school day, midnight to midnight">${miniDay(s)}</td>
+      <td class="num" data-l="Night power, % of class time">${s.share ? `<span class="${s.high ? 'high' : ''}">${Math.round(s.share * 100)}%${s.high && !state.asked.has(s.id) ? '<small>High</small>' : ''}</span>` : '<small>Not known</small>'}${state.asked.has(s.id) ? `<small>${s.hours ? 'On check list' : 'Meter requested'}</small>` : ''}</td>
+      <td class="num" data-l="Cost per year">${usd(s.cost)}</td>
+    </tr>`).join('');
+  const mm = add(list, (s) => s.mm), area = add(list, (s) => s.sqft);
+  $('foot').innerHTML = `<tr><td>${state.level === 'all' ? 'District' : 'These schools'}<small>${n0(area)} sq ft</small></td>
+    <td data-l="kBtu per sq ft"><div class="meter"><span></span><b>${(mm * 1000 / area).toFixed(1)}</b></div></td>
+    <td data-l="Total, million Btu"><div class="meter"><span></span><b style="font-weight:800">${n0(mm)}</b></div></td>
+    <td class="day"></td><td></td><td class="num" data-l="Cost per year">${usd(add(list, (s) => s.cost))}</td></tr>`;
+  document.querySelectorAll('th[data-k]').forEach((th) => {
+    if (th.dataset.k === state.sort) th.setAttribute('aria-sort', state.dir < 0 ? 'descending' : 'ascending');
+    else th.removeAttribute('aria-sort');
+  });
+  $('sortpick').value = state.sort;
+}
+
+function niceTop(v) {
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].map((m) => m * p).find((t) => t >= v);
+}
+function grid(top, L, R, y) {
+  return [0, top / 2, top].map((v) => `<path d="M${L} ${y(v)}H${R}" stroke="var(--main-line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString('en-US')}</text>`).join('');
+}
+
+function dayChart(s) {
+  if (!s.hours) return `<section class="block"><h3>Night use can't be seen here yet</h3><p>${s.name} has no hourly meter. Its yearly and monthly figures come from utility bills.</p></section>`;
+  const L = 36, R = 372, T = 34, B = 184, w = (R - L) / 24, top = niceTop(s.peak);
+  const y = (v) => B - v / top * (B - T), x = (h) => L + h * w;
+  return `<section class="block"><h3>${s.high ? `Power stays at ${n0(s.night)} kW all night` : `Power drops to ${n0(s.night)} kW at night`}</h3>
+    <p>Average school day, kW each hour. <span class="key">Yellow is class time.</span></p>
+    <svg viewBox="0 0 380 206" role="img" aria-label="${s.name}: ${n0(s.night)} kW overnight, ${n0(s.peak)} kW at the daytime peak">
+      ${grid(top, L, R, y)}
+      ${s.hours.map((v, h) => `<rect x="${(x(h) + .5).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(w - 1).toFixed(1)}" height="${(B - y(v)).toFixed(1)}" fill="var(${inClass(s, h) ? '--second' : '--gas'})"/>`).join('')}
+      <path d="M${x(hour(s.bell))} 6V${T - 6}M${x(hour(s.end))} 6V${T - 6}" stroke="var(--on-main)" stroke-width="2"/>
+      <text x="${x(hour(s.bell)) - 6}" y="17" text-anchor="end">First bell ${clock(s.bell)}</text>
+      <text x="${x(hour(s.end)) + 6}" y="17">Last bell ${clock(s.end)}</text>
+      <text x="${L}" y="202">12 a.m.</text><text x="${x(12)}" y="202" text-anchor="middle">Noon</text><text x="${R}" y="202" text-anchor="end">12 a.m.</text>
+    </svg></section>`;
+}
+
+function yearChart(s) {
+  const L = 44, R = 372, T = 10, B = 124, w = (R - L) / 12, sums = s.elec.map((v, i) => v + s.gas[i]);
+  const top = niceTop(Math.max(...sums)), y = (v) => B - v / top * (B - T), peak = sums.indexOf(Math.max(...sums));
+  return `<section class="block"><h3>${MONTHS[peak]} was the heaviest month, at ${n0(sums[peak])} million Btu</h3>
+    <p>Million Btu a month. <span class="key">Electricity</span>${s.therms ? ' and <span class="key g">natural gas</span>' : ' only, this school burns no gas'}.</p>
+    <svg viewBox="0 0 380 146" role="img" aria-label="Monthly energy, December 2025 to November 2026. ${MONTHS[peak]} is highest.">
+      ${grid(top, L, R, y)}
+      ${sums.map((v, i) => { const X = L + i * w + 3, W = w - 6; return `<rect x="${X.toFixed(1)}" y="${y(s.elec[i]).toFixed(1)}" width="${W.toFixed(1)}" height="${(B - y(s.elec[i])).toFixed(1)}" fill="var(--second)"/><rect x="${X.toFixed(1)}" y="${y(v).toFixed(1)}" width="${W.toFixed(1)}" height="${(y(s.elec[i]) - y(v)).toFixed(1)}" fill="var(--gas)"/><text x="${(X + W / 2).toFixed(1)}" y="142" text-anchor="middle">${MONTHS[i][0]}</text>`; }).join('')}
+    </svg></section>`;
+}
+
+function drawDetail() {
+  const s = state.pick, asked = state.asked.has(s.id);
+  const todo = s.hours ? 'Add to night check list' : 'Request an hourly meter';
+  const done = s.hours ? 'On the night check list. Undo' : 'Hourly meter requested. Undo';
+  $('detail').innerHTML = `<h2>${s.name}</h2><p class="sub">Built ${s.built}, ${n0(s.sqft)} sq ft</p>
+    ${dayChart(s)}${yearChart(s)}
+    <section class="block"><dl>
+      <dt>Electricity</dt><dd>${n0(s.kwh)} kWh</dd>
+      <dt>Natural gas</dt><dd>${s.therms ? n0(s.therms) + ' therms' : 'None'}</dd>
+      <dt>Cost for the year</dt><dd>${usd(s.cost)}</dd>
+      ${s.high ? `<dt>Saved if night power fell to 20%</dt><dd>${usd(Math.round(s.save / 1000) * 1000)}</dd>` : ''}
+    </dl><button type="button" class="act" aria-pressed="${asked}">${asked ? done : todo}</button></section>`;
+}
+
+function pick(id, go) {
+  state.pick = SCHOOLS.find((s) => s.id === id) || state.pick;
+  history.replaceState(null, '', '#' + state.pick.id);
+  document.querySelectorAll('#rows tr').forEach((tr) => {
+    const on = tr.dataset.id === state.pick.id;
+    tr.classList.toggle('on', on);
+    const b = tr.querySelector('.name');
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  drawDetail();
+  if (go && innerWidth < 1200) { $('detail').scrollIntoView(); $('detail').focus({ preventScroll: true }); }
+}
+
+/* The headline is worked out from the data, so it always matches the table. */
+const flagged = SCHOOLS.filter((s) => s.high).sort((a, b) => b.eui - a.eui);
+const others = SCHOOLS.filter((s) => s.share && !s.high).map((s) => Math.round(s.share * 100));
+const total = add(SCHOOLS, (s) => s.mm);
+const links = flagged.map((s) => `<a href="#${s.id}" data-go="${s.id}">${s.name}</a>`);
+const low = flagged.length ? Math.floor(Math.min(...flagged.map((s) => s.share)) * 100) : 0;
+$('headline').innerHTML = flagged.length
+  ? `${links.length > 1 ? links.slice(0, -1).join(', ') + ' and ' + links.at(-1) : links[0]} still ${links.length > 1 ? 'draw' : 'draws'} at least ${low}% of class-time power overnight`
+  : 'Every metered school powers down at night';
+$('sum').textContent = (flagged.length ? `The other schools with hourly meters fall to between ${Math.min(...others)}% and ${Math.max(...others)}%. Getting ${flagged.length > 1 ? 'these ' + flagged.length : 'this one'} down to 20% would save about ${usd(Math.round(add(flagged, (s) => s.save) / 1000) * 1000)} a year. ` : '')
+  + `All ${SCHOOLS.length} schools together used ${n0(total)} million Btu, at a cost of ${usd(add(SCHOOLS, (s) => s.cost))}.`;
+
+state.pick = SCHOOLS.find((s) => '#' + s.id === location.hash) || shown()[0];
+drawTable();
+drawDetail();
+
+$('rows').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) pick(tr.dataset.id, true); });
+$('rows').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const tr = e.target.closest('tr'), next = e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling;
+  if (!next) return;
+  e.preventDefault();
+  next.querySelector('.name').focus();
+  pick(next.dataset.id, false);
+});
+function setLevel(level) {
+  state.level = level;
+  document.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === level));
+  const list = shown();
+  if (!list.includes(state.pick)) state.pick = list[0];
+  drawTable();
+  pick(state.pick.id, false);
+}
+document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => setLevel(b.dataset.f)));
+document.querySelectorAll('th[data-k] button').forEach((b) => b.addEventListener('click', () => {
+  const k = b.parentNode.dataset.k;
+  state.dir = state.sort === k ? -state.dir : k === 'name' ? 1 : -1;
+  state.sort = k;
+  drawTable();
+}));
+$('sortpick').addEventListener('change', (e) => { state.sort = e.target.value; state.dir = state.sort === 'name' ? 1 : -1; drawTable(); });
+$('headline').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  if (state.level !== 'all') setLevel('all');
+  pick(a.dataset.go, true);
+});
+$('detail').addEventListener('click', (e) => {
+  if (!e.target.closest('.act')) return;
+  const id = state.pick.id;
+  if (state.asked.has(id)) state.asked.delete(id); else state.asked.add(id);
+  drawTable();
+  drawDetail();
+  $('detail').querySelector('.act').focus();
+});
+</script>
+</body>
+</html>

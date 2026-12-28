@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triplicate | Invoicing for freelancers</title>
+<meta name="description" content="Write one invoice. Your client gets a bill they can pay online, you get the record, and your tax set-aside is already figured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --carbon: #2336a0;
+  --ink: #18236b;
+  --white: #fff;
+  --canary: #ffe27a;
+  --pink: #f9bccb;
+  --serial: #c01030;
+  --rule: rgba(24, 35, 107, .28);
+  --typed: "Courier Prime", "Courier New", monospace;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 400 1.0625rem/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: .2em; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+section { scroll-margin-top: 16px; }
+
+h1, h2 {
+  font-stretch: 88%;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:hover { background: var(--carbon); }
+.on-carbon .btn { background: var(--canary); color: var(--ink); }
+.on-carbon .btn:hover { background: var(--white); }
+
+/* Header and hero */
+.on-carbon { background: var(--carbon); color: var(--white); }
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-block: 20px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font-weight: 750;
+  font-size: 1.2rem;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.logo svg { width: 28px; height: 28px; }
+.nav .link { text-decoration: none; }
+.nav .link:hover { text-decoration: underline; }
+.nav .btn { padding: 10px 16px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+  padding-block: clamp(36px, 6vw, 76px) clamp(64px, 8vw, 104px);
+}
+.hero p { max-width: 34em; margin-top: 24px; font-size: 1.15rem; }
+.hero .btn { margin-top: 32px; }
+.hero .fine { margin-top: 14px; font-size: .95rem; }
+
+/* The three-part form */
+.tabs { display: flex; gap: 6px; }
+.tabs button {
+  flex: 1;
+  min-height: 46px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--c);
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transform: translateY(8px);
+  transition: transform .2s;
+}
+.tabs button[aria-pressed="true"] { transform: none; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+.tabs button:focus-visible { outline-color: var(--ink); outline-offset: -5px; }
+.pad { display: grid; padding: 0 24px 24px 0; }
+.sheet {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 30px);
+  background: var(--c);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(24, 35, 107, .25), 0 8px 22px rgba(12, 18, 66, .22);
+  transition: transform .35s cubic-bezier(.2, .8, .3, 1);
+}
+.sheet[data-pos="0"] { z-index: 3; }
+.sheet[data-pos="1"] { z-index: 2; transform: translate(12px, 12px); }
+.sheet[data-pos="2"] { z-index: 1; transform: translate(24px, 24px); }
+.sheet:not([data-pos="0"]) > * { visibility: hidden; }
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.sheet-head h2 { font-size: 1.5rem; }
+.serial { color: var(--serial); font: 700 1.15rem/1 var(--typed); white-space: nowrap; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; }
+.fields > div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.fields > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+dt, th { font-size: .82rem; font-weight: 500; text-align: left; }
+dd, td { font-family: var(--typed); font-size: 1.02rem; line-height: 1.35; }
+table { width: 100%; margin-top: 14px; border-collapse: collapse; }
+th, td { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+th:not(:first-child), td:not(:first-child) { padding-left: 10px; text-align: right; }
+.sheet input {
+  width: 4.2em;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #eef1fb;
+  font-family: var(--typed);
+  font-size: 1rem;
+  text-align: right;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.sheet input::-webkit-inner-spin-button { appearance: none; }
+.sheet input:hover { border-color: var(--ink); }
+.num { font-variant-numeric: tabular-nums; }
+.sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-weight: 650;
+}
+.sum .num { font: 700 clamp(1.6rem, 4vw, 2.1rem)/1 var(--typed); }
+.sheet-note { margin-top: 10px; font-size: .92rem; line-height: 1.45; }
+.sheet .rows { margin-top: 6px; }
+.rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rows dd { text-align: right; }
+.sheet .rows dt { font-size: .97rem; }
+
+/* Reminders */
+.band { padding-block: clamp(68px, 9vw, 120px); }
+.canary { background: var(--canary); }
+.intro { max-width: 40rem; }
+.intro p { margin-top: 18px; font-size: 1.12rem; }
+.letters { margin-top: 48px; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.letters li {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 8px 40px;
+  padding-block: 26px;
+  border-bottom: 1px solid var(--rule);
+}
+.letters .when strong { display: block; font-size: 1.15rem; }
+.letters blockquote {
+  max-width: 38em;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.42;
+}
+.letters li:nth-child(1) blockquote { font-weight: 400; }
+.letters li:nth-child(2) blockquote { font-weight: 500; }
+.letters li:nth-child(3) blockquote { font-weight: 620; }
+.letters li:nth-child(4) blockquote { font-weight: 780; }
+.after { max-width: 40rem; margin-top: 28px; }
+
+/* Everyday jobs */
+.jobs {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 40px clamp(40px, 8vw, 110px);
+}
+.jobs dl > div { padding-block: 20px; border-bottom: 1px solid var(--rule); }
+.jobs dl > div:first-child { padding-top: 0; }
+.jobs dt { font-size: 1.2rem; font-weight: 680; }
+.jobs dd { margin-top: 4px; font: inherit; max-width: 36em; }
+
+/* Pricing */
+.pink { background: var(--pink); }
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  margin-top: 44px;
+  background: var(--white);
+}
+.plan { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 4vw, 44px); }
+.plan + .plan { border-left: 2px dashed var(--pink); }
+.price { margin-top: 10px; font-size: 1rem; }
+.price b { font-size: clamp(2.6rem, 5vw, 3.8rem); font-stretch: 88%; line-height: 1.1; letter-spacing: -.02em; }
+.plan ul { margin: 18px 0 30px; padding-left: 1.1em; }
+.plan li { padding-block: 4px; }
+.plan .btn { margin-top: auto; }
+.fees { max-width: 44rem; margin-top: 26px; }
+
+/* Questions */
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { padding-block: 18px; font-size: 1.15rem; font-weight: 650; cursor: pointer; }
+.faq details p { max-width: 38em; padding-bottom: 22px; }
+
+/* Sign up */
+.start form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 32px; }
+.start label { flex: 1 1 260px; max-width: 380px; font-weight: 600; }
+.start input {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--white);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.3;
+}
+.start input::placeholder { color: #5a6394; }
+footer { padding-block: 28px; border-top: 1px solid rgba(255, 255, 255, .3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+footer span { margin-right: auto; }
+
+@media (max-width: 860px) {
+  .nav .link { display: none; }
+  .hero, .jobs { grid-template-columns: minmax(0, 1fr); }
+  .letters li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .plan + .plan { border-left: 0; border-top: 2px dashed var(--pink); }
+  .sheet input { width: 3.4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="on-carbon">
+  <header class="wrap nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#f9bccb" d="M10 8h18v20H10z"/><path fill="#ffe27a" d="M5 4h18v20H5z"/><path fill="#fff" d="M0 0h18v20H0z"/></svg>
+      Triplicate
+    </a>
+    <a class="link" href="#reminders">Reminders</a>
+    <a class="link" href="#pricing">Pricing</a>
+    <a class="link" href="#questions">Questions</a>
+    <a class="btn" href="#start">Start free</a>
+  </header>
+
+  <main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>Write one invoice. Get all three copies.</h1>
+      <p>Triplicate is invoicing for freelancers. Your client gets a bill they can pay online, you get a record of what happened to it, and your tax set-aside is already figured.</p>
+      <a class="btn" href="#start">Start free</a>
+      <p class="fine">Three invoices a month, free. No card needed.</p>
+    </div>
+
+    <div>
+      <div class="tabs" role="group" aria-label="Choose a copy of the sample invoice">
+        <button type="button" style="--c:var(--white)" data-sheet="client" aria-pressed="true">Client’s copy</button>
+        <button type="button" style="--c:var(--canary)" data-sheet="yours" aria-pressed="false">Your copy</button>
+        <button type="button" style="--c:var(--pink)" data-sheet="tax" aria-pressed="false">Tax copy</button>
+      </div>
+      <div class="pad">
+        <article class="sheet" id="client" data-pos="0" style="--c:var(--white)" aria-label="Client’s copy">
+          <div class="sheet-head"><h2>Invoice</h2><span class="serial">No. 0047</span></div>
+          <dl class="fields">
+            <div><dt>Bill to</dt><dd>Alder Street Bakery</dd></div>
+            <div><dt>From</dt><dd>You</dd></div>
+            <div><dt>Sent</dt><dd>Dec 28, 2026</dd></div>
+            <div><dt>Due</dt><dd>Jan 12, 2027</dd></div>
+          </dl>
+          <table>
+            <thead><tr><th scope="col">Work</th><th scope="col">Hours</th><th scope="col">Rate ($)</th></tr></thead>
+            <tbody>
+              <tr class="line"><td>Homepage design</td><td><input type="number" min="0" max="999" step="any" value="18" aria-label="Homepage design hours"></td><td><input type="number" min="0" max="9999" step="any" value="95" aria-label="Homepage design rate in dollars"></td></tr>
+              <tr class="line"><td>Copy edits</td><td><input type="number" min="0" max="999" step="any" value="4" aria-label="Copy edits hours"></td><td><input type="number" min="0" max="9999" step="any" value="95" aria-label="Copy edits rate in dollars"></td></tr>
+            </tbody>
+          </table>
+          <div class="sum"><span>Total due</span><span class="num" data-total>$2,090.00</span></div>
+          <p class="sheet-note">Change the hours or rate, then look at the other two copies.</p>
+        </article>
+
+        <article class="sheet" id="yours" data-pos="1" style="--c:var(--canary)" aria-label="Your copy" inert>
+          <div class="sheet-head"><h2>Your record</h2><span class="serial">No. 0047</span></div>
+          <dl class="rows">
+            <div><dt>Sent to Alder Street Bakery</dt><dd>Dec 28</dd></div>
+            <div><dt>Opened by client</dt><dd>Dec 29</dd></div>
+            <div><dt>Reminder goes out</dt><dd>Jan 8</dd></div>
+            <div><dt>Payment due</dt><dd>Jan 12</dd></div>
+          </dl>
+          <div class="sum"><span>Still owed to you</span><span class="num" data-total>$2,090.00</span></div>
+          <p class="sheet-note">Updates when the client opens the invoice or pays it.</p>
+        </article>
+
+        <article class="sheet" id="tax" data-pos="2" style="--c:var(--pink)" aria-label="Tax copy" inert>
+          <div class="sheet-head"><h2>For taxes</h2><span class="serial">No. 0047</span></div>
+          <dl class="rows">
+            <div><dt>Income if paid Jan 12</dt><dd data-total>$2,090.00</dd></div>
+            <div><dt>Your set-aside rate</dt><dd>30%</dd></div>
+            <div><dt>Yours to spend</dt><dd data-keep>$1,463.00</dd></div>
+            <div><dt>Estimated tax due</dt><dd>Apr 15, 2027</dd></div>
+          </dl>
+          <div class="sum"><span>Set aside</span><span class="num" data-tax>$627.00</span></div>
+          <p class="sheet-note">You choose the rate. 30% is only an example.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<section class="canary band" id="reminders">
+  <div class="wrap">
+    <div class="intro">
+      <h2>You don’t have to write the awkward email</h2>
+      <p>Triplicate follows up on unpaid invoices for you, in your name, and gets firmer as the days go by. Edit any message, or turn reminders off for a client.</p>
+    </div>
+    <ol class="letters">
+      <li><div class="when"><strong>Jan 8</strong>4 days before it’s due</div><blockquote>Hi Dana, a quick heads-up that invoice 0047 is due Tuesday. The payment link is below. Thanks!</blockquote></li>
+      <li><div class="when"><strong>Jan 12</strong>The day it’s due</div><blockquote>Hi Dana, invoice 0047 is due today. You can pay by card or bank transfer using the link below.</blockquote></li>
+      <li><div class="when"><strong>Jan 19</strong>1 week late</div><blockquote>Hi Dana, invoice 0047 is now a week past due. Can you tell me what day to expect payment?</blockquote></li>
+      <li><div class="when"><strong>Jan 26</strong>2 weeks late</div><blockquote>Dana, invoice 0047 is two weeks past due. Please pay it by Friday. I’m pausing new work until it’s settled.</blockquote></li>
+    </ol>
+    <p class="after">The moment an invoice is paid, the remaining reminders are canceled.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap jobs">
+    <h2>Built for the way you bill</h2>
+    <dl>
+      <div><dt>Ask for a deposit</dt><dd>Split a project into an upfront payment and a balance. The second invoice already knows what’s been paid.</dd></div>
+      <div><dt>Put retainers on repeat</dt><dd>Set the amount and the day of the month. Review each invoice before it goes out, or let it send.</dd></div>
+      <div><dt>Bill by the hour, day, or project</dt><dd>Mix them on one invoice. Each client’s usual rate is filled in for you.</dd></div>
+      <div><dt>Add late fees you agreed on</dt><dd>Enter the terms from your contract, and the fee appears on the invoice when it applies.</dd></div>
+      <div><dt>Hand your year to an accountant</dt><dd>Export income by client and by quarter as a spreadsheet, with a PDF of every invoice.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pink band" id="pricing">
+  <div class="wrap">
+    <h2>Free until you’re busy</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Occasional</h3>
+        <p class="price"><b>$0</b></p>
+        <ul><li>3 invoices a month</li><li>Card and bank payments</li><li>All three copies of every invoice</li></ul>
+        <a class="btn" href="#start">Start free</a>
+      </div>
+      <div class="plan">
+        <h3>Full-time</h3>
+        <p class="price"><b>$12</b> a month</p>
+        <ul><li>Unlimited invoices and clients</li><li>Automatic reminders and late fees</li><li>Deposits and repeating invoices</li><li>Year-end export for your accountant</li></ul>
+        <a class="btn" href="#start">Try it free for 30 days</a>
+      </div>
+    </div>
+    <p class="fees">When a client pays online, processing costs 2.9% + 30¢ by card or 1% by bank transfer, up to $10. Checks and cash cost nothing to record.</p>
+  </div>
+</section>
+
+<section class="band faq" id="questions">
+  <div class="wrap jobs">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>Does my client need an account?</summary><p>No. They get an email with a link, open the invoice in their browser, and pay there.</p></details>
+      <details><summary>Can I use my own logo and invoice numbers?</summary><p>Yes, on both plans. Add your logo and start numbering wherever your last invoice left off.</p></details>
+      <details><summary>Does Triplicate file my taxes?</summary><p>No. It tracks what you’ve been paid and works out your set-aside from the rate you choose. You or your accountant handle the filing.</p></details>
+      <details><summary>What happens if I cancel?</summary><p>You move to the free plan and keep every invoice you’ve sent. You can export them at any time.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="on-carbon">
+  <section class="wrap band start" id="start">
+    <h2>Send your next invoice with Triplicate</h2>
+    <form action="/signup" method="post">
+      <label>Email address
+        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <button class="btn" type="submit">Start free</button>
+    </form>
+  </section>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Triplicate</span>
+      <a href="#pricing">Pricing</a>
+      <a href="#questions">Questions</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const TAX_RATE = 0.30;
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const lines = [...document.querySelectorAll('.line')];
+const fill = (attr, value) =>
+  document.querySelectorAll(`[${attr}]`).forEach(el => { el.textContent = usd.format(value); });
+
+function recalc() {
+  const total = lines.reduce((sum, row) => {
+    const [hours, rate] = [...row.querySelectorAll('input')]
+      .map(i => Math.min(Number(i.max), Math.max(0, Number(i.value) || 0)));
+    return sum + Math.round(hours * rate * 100) / 100;
+  }, 0);
+  const tax = Math.round(total * TAX_RATE * 100) / 100;
+  fill('data-total', total);
+  fill('data-tax', tax);
+  fill('data-keep', total - tax);
+}
+lines.forEach(row => row.addEventListener('input', recalc));
+recalc();
+
+const order = ['client', 'yours', 'tax'];
+const tabs = [...document.querySelectorAll('.tabs button')];
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  const front = order.indexOf(tab.dataset.sheet);
+  order.forEach((id, i) => {
+    const sheet = document.getElementById(id);
+    const pos = (i - front + order.length) % order.length;
+    sheet.dataset.pos = pos;
+    sheet.inert = pos !== 0;
+  });
+  tabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
+}));
+</script>
+</body>
+</html>

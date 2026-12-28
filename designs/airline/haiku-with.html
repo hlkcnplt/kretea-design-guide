@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3 2026 results, board deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300..800&family=Ysabeau+Office:wght@400..700&display=swap">
+<style>
+/* Kretea direction: Horizon (quiet) */
+:root {
+  --ground: #d3e0e6; --ink: #1c2c35; --main: #3f6479; --on-main: #d3e0e6;
+  --second: #f4f1ea; --on-second: #1c2c35; --signal: #eab23a; --on-signal: #1c2c35;
+  --display: 'Ysabeau', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+  --text: 'Ysabeau Office', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 48px 0; background: #9fb3bf; font-family: var(--text); font-weight: 450; line-height: 1.5; color: var(--ink); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+svg { display: block; }
+
+.slide { position: relative; width: 1600px; height: 900px; margin: 0 auto 48px; overflow: hidden; background: var(--ground); isolation: isolate; }
+.frame { position: relative; height: 100%; padding: 80px 96px 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; }
+.frame > * { min-width: 0; align-content: start; }
+.bleed { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.h1 { font-size: 72px; }
+.h2 { font-size: 64px; }
+.lead { font-size: 28px; }
+.note { font-size: 24px; }
+.src { font-size: 20px; }
+.on-main { color: var(--on-main); }
+
+/* Slide 1 */
+.s1 .figure { padding-top: 56px; }
+.s1 .big { font-family: var(--display); font-weight: 500; font-size: 240px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.s1 .big-note { font-size: 28px; margin-top: 16px; max-width: 900px; }
+
+/* Slide 2 */
+.s2 { display: grid; grid-template-columns: 5fr 7fr; height: 100%; }
+.s2 .left { background: var(--main); color: var(--on-main); padding: 80px 80px 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; }
+.s2 .right { background: var(--second); color: var(--on-second); padding: 72px 80px 64px; display: grid; align-content: start; gap: 16px; }
+.s2 .chart-title { font-size: 28px; font-weight: 600; }
+
+/* Slide 3 */
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid rgba(28, 44, 53, 0.25); }
+.row:last-child { border-bottom: 1px solid rgba(28, 44, 53, 0.25); }
+.row .name { font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1.1; }
+.row .detail { font-size: 26px; line-height: 1.4; margin-top: 4px; }
+.row .val { font-family: var(--display); font-size: 80px; font-weight: 500; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Slide 4 */
+.stack { display: grid; gap: 24px; }
+.bar { display: flex; height: 180px; width: 100%; }
+.seg { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 16px 16px; font-variant-numeric: tabular-nums; min-width: 0; }
+.seg .amt { font-family: var(--display); font-size: 44px; font-weight: 600; line-height: 1; }
+.seg .pct { font-size: 28px; line-height: 1.2; }
+.labels { display: flex; width: 100%; }
+.lab { padding: 0 16px 0 0; min-width: 0; font-size: 24px; line-height: 1.35; }
+.lab-1 { flex: 26 0 0; } .lab-2 { flex: 28 0 0; } .lab-3 { flex: 18 0 0; } .lab-4 { flex: 14 0 0; } .lab-5 { flex: 14 0 0; }
+.seg-fuel { flex: 26 0 0; background: var(--signal); color: var(--on-signal); }
+.seg-crew { flex: 28 0 0; background: var(--main); color: var(--on-main); }
+.seg-air { flex: 18 0 0; background: #9fbac8; color: var(--ink); }
+.seg-maint { flex: 14 0 0; background: #c3d5df; color: var(--ink); }
+.seg-other { flex: 14 0 0; background: var(--second); color: var(--ink); }
+
+/* Slide 5 */
+table { width: 100%; border-collapse: collapse; font-size: 26px; }
+th { text-align: left; font-size: 22px; font-weight: 600; padding: 0 20px 14px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 16px 20px 16px 0; border-bottom: 1px solid rgba(28, 44, 53, 0.25); vertical-align: middle; }
+td.tag { font-weight: 600; white-space: nowrap; }
+td.num, th.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.new td.tag { color: var(--main); }
+tr.end td.tag { color: var(--ink); }
+.code { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Slide 6 */
+.s6 { display: grid; grid-template-columns: 1fr 560px; height: 100%; }
+.s6 .main { padding: 80px 96px 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; }
+.s6 .main > * { min-width: 0; align-content: start; }
+.s6 .outlook { display: grid; gap: 0; }
+.s6 .item { padding: 24px 0; border-top: 1px solid rgba(28, 44, 53, 0.25); }
+.s6 .item:last-child { border-bottom: 1px solid rgba(28, 44, 53, 0.25); }
+.s6 .item .name { font-family: var(--display); font-size: 40px; font-weight: 500; line-height: 1.1; }
+.s6 .item .detail { font-size: 26px; margin-top: 6px; }
+.s6 .decide { background: var(--signal); color: var(--on-signal); padding: 80px 64px 64px; display: grid; align-content: start; gap: 28px; }
+.s6 .decide h3 { font-size: 48px; }
+.s6 .decide p { font-size: 30px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: cover, big number over a horizon -->
+<section class="slide s1" aria-label="Slide 1 of 6">
+  <svg class="bleed" viewBox="0 0 1600 900" aria-hidden="true">
+    <circle cx="1240" cy="300" r="88" fill="#eab23a"/>
+    <path d="M0 610 C300 560 500 600 800 580 S1300 540 1600 590 V900 H0Z" fill="#b5cad5"/>
+    <path d="M0 690 C250 650 480 700 760 675 S1250 650 1600 700 V900 H0Z" fill="#8aa8b9"/>
+    <path d="M0 765 C300 735 520 780 820 755 S1280 735 1600 770 V900 H0Z" fill="#5f8195"/>
+    <path d="M0 830 C260 808 560 845 860 825 S1300 812 1600 835 V900 H0Z" fill="#3f6479"/>
+    <path d="M0 870 C400 855 800 885 1600 866 V900 H0Z" fill="#2c4a5c"/>
+  </svg>
+  <div class="frame">
+    <h1 class="h1">Q3 2026: revenue up 9%, operating profit up 40%</h1>
+    <div class="figure">
+      <div class="big">$19.8M</div>
+      <p class="big-note">Operating profit, up from $14.1M in Q3 2025. Revenue was $186.4M.</p>
+    </div>
+    <p class="src on-main">Board of directors. Quarter ended 30 September 2026. Sample figures, replace before circulation.</p>
+  </div>
+</section>
+
+<!-- SLIDE 2: split field, margin chart -->
+<section class="slide" aria-label="Slide 2 of 6">
+  <div class="s2">
+    <div class="left">
+      <h2 class="h2">Margin rose to 10.6%, our best of the last five quarters</h2>
+      <p class="lead">Operating profit was $19.8M on revenue of $186.4M. Revenue rose 9.2%, and operating profit rose 40%.</p>
+      <p class="src">2 of 6 · Sample figures</p>
+    </div>
+    <div class="right">
+      <h3 class="chart-title">Operating margin by quarter, %</h3>
+      <svg viewBox="0 0 773 560" width="773" height="560" role="img" aria-label="Bar chart of operating margin: Q3 2025 8.3%, Q4 2025 9.1%, Q1 2026 7.4%, Q2 2026 9.6%, Q3 2026 10.6%">
+        <line x1="0" y1="470" x2="773" y2="470" stroke="#1c2c35" stroke-width="2"/>
+        <rect x="20"  y="237.6" width="110" height="232.4" fill="#9fbac8"/>
+        <rect x="175" y="215.2" width="110" height="254.8" fill="#9fbac8"/>
+        <rect x="330" y="262.8" width="110" height="207.2" fill="#9fbac8"/>
+        <rect x="485" y="201.2" width="110" height="268.8" fill="#9fbac8"/>
+        <rect x="640" y="173.2" width="110" height="296.8" fill="#3f6479"/>
+        <g font-family="Ysabeau, Gill Sans, Calibri, sans-serif" fill="#1c2c35" text-anchor="middle">
+          <text x="75"  y="216" font-size="28" font-weight="600">8.3%</text>
+          <text x="230" y="194" font-size="28" font-weight="600">9.1%</text>
+          <text x="385" y="241" font-size="28" font-weight="600">7.4%</text>
+          <text x="540" y="180" font-size="28" font-weight="600">9.6%</text>
+          <text x="695" y="152" font-size="28" font-weight="600">10.6%</text>
+          <text x="75"  y="512" font-size="24">Q3 25</text>
+          <text x="230" y="512" font-size="24">Q4 25</text>
+          <text x="385" y="512" font-size="24">Q1 26</text>
+          <text x="540" y="512" font-size="24">Q2 26</text>
+          <text x="695" y="512" font-size="24">Q3 26</text>
+        </g>
+      </svg>
+      <p class="note">Operating profit divided by revenue. Q3 2026 is the highest of the five quarters shown.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 3: index rows, operations -->
+<section class="slide s3" aria-label="Slide 3 of 6">
+  <div class="frame">
+    <h2 class="h2">We flew 4% more departures, and on-time departures rose 3.2 points</h2>
+    <div class="rows">
+      <div class="row">
+        <div><div class="name">Departures flown</div><div class="detail">Up from 9,038 in Q3 2025, a rise of 4.1%</div></div>
+        <div class="val">9,412</div>
+      </div>
+      <div class="row">
+        <div><div class="name">On-time departures</div><div class="detail">Within 15 minutes of schedule. Up from 83.1%</div></div>
+        <div class="val">86.3%</div>
+      </div>
+      <div class="row">
+        <div><div class="name">Completion factor</div><div class="detail">Scheduled flights operated. Up from 98.8%</div></div>
+        <div class="val">99.2%</div>
+      </div>
+      <div class="row">
+        <div><div class="name">Load factor</div><div class="detail">Seats sold as a share of seats flown. Up from 81.7%</div></div>
+        <div class="val">84.1%</div>
+      </div>
+    </div>
+    <p class="src">3 of 6 · Sample figures</p>
+  </div>
+</section>
+
+<!-- SLIDE 4: cost stacked bar -->
+<section class="slide s4" aria-label="Slide 4 of 6">
+  <div class="frame">
+    <h2 class="h2">Cost per seat fell 3% excluding fuel, while flights rose 4%</h2>
+    <div class="stack">
+      <p class="lead">Operating costs were $166.6M in Q3 2026. Each segment shows its share of the total.</p>
+      <div>
+        <div class="bar" role="img" aria-label="Cost split: fuel 26%, crew and staff 28%, airports and navigation 18%, maintenance 14%, other 14%">
+          <div class="seg seg-fuel"><span class="amt">$43.3M</span><span class="pct">26%</span></div>
+          <div class="seg seg-crew"><span class="amt">$47.0M</span><span class="pct">28%</span></div>
+          <div class="seg seg-air"><span class="amt">$29.3M</span><span class="pct">18%</span></div>
+          <div class="seg seg-maint"><span class="amt">$23.1M</span><span class="pct">14%</span></div>
+          <div class="seg seg-other"><span class="amt">$23.9M</span><span class="pct">14%</span></div>
+        </div>
+        <div class="labels" style="margin-top:16px">
+          <div class="lab lab-1">Fuel</div>
+          <div class="lab lab-2">Crew and staff</div>
+          <div class="lab lab-3">Airports and navigation</div>
+          <div class="lab lab-4">Maintenance</div>
+          <div class="lab lab-5">Other</div>
+        </div>
+      </div>
+      <p class="note">Cost per available seat mile excluding fuel: 9.8 cents, down from 10.1 cents.</p>
+    </div>
+    <p class="src">4 of 6 · Sample figures</p>
+  </div>
+</section>
+
+<!-- SLIDE 5: route schedule table -->
+<section class="slide s5" aria-label="Slide 5 of 6">
+  <div class="frame">
+    <h2 class="h2">Three new routes launched in Q4, and two smaller routes end on 4 January</h2>
+    <div>
+      <table>
+        <thead>
+          <tr><th>Change</th><th>Route</th><th>Date</th><th class="num">Service</th></tr>
+        </thead>
+        <tbody>
+          <tr class="new"><td class="tag">New</td><td>Cleveland (CLE) to Charleston (CHS)</td><td class="code">From 2 Nov 2026</td><td class="num">2 daily</td></tr>
+          <tr class="new"><td class="tag">New</td><td>Indianapolis (IND) to Asheville (AVL)</td><td class="code">From 16 Nov 2026</td><td class="num">1 daily</td></tr>
+          <tr class="new"><td class="tag">New</td><td>Milwaukee (MKE) to Myrtle Beach (MYR)</td><td class="code">From 7 Dec 2026</td><td class="num">3 weekly</td></tr>
+          <tr class="end"><td class="tag">Ends</td><td>Dayton (DAY) to Tampa (TPA)</td><td class="code">Ends 4 Jan 2027</td><td class="num">2 daily</td></tr>
+          <tr class="end"><td class="tag">Ends</td><td>Peoria (PIA) to Sarasota (SRQ)</td><td class="code">Ends 4 Jan 2027</td><td class="num">1 daily</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">5 of 6 · Sample schedule, replace with the filed timetable</p>
+  </div>
+</section>
+
+<!-- SLIDE 6: outlook and decision -->
+<section class="slide" aria-label="Slide 6 of 6">
+  <div class="s6">
+    <div class="main">
+      <h2 class="h2">We expect Q4 revenue up 6–8%, and ask the board for one decision</h2>
+      <div class="outlook">
+        <div class="item">
+          <div class="name">Q4 revenue</div>
+          <div class="detail">Expected to rise 6–8% on Q4 2025</div>
+        </div>
+        <div class="item">
+          <div class="name">Full-year operating margin</div>
+          <div class="detail">Guidance range of 9–10%</div>
+        </div>
+        <div class="item">
+          <div class="name">Fleet</div>
+          <div class="detail">38 aircraft in service, 2 in heavy maintenance until January</div>
+        </div>
+      </div>
+      <p class="src">6 of 6 · Sample figures and guidance</p>
+    </div>
+    <aside class="decide" aria-label="Decision requested">
+      <h3>Decision requested</h3>
+      <p>Approve a $3.5M increase to the 2027 pilot training budget, so we can crew the three new routes.</p>
+    </aside>
+  </div>
+</section>
+
+</body>
+</html>

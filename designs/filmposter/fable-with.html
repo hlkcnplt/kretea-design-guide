@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Films by moonlight, July 15–18: Moonbeam Outdoor Film Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@300..700&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+  :root {
+    --ground: #f1f6f9;   /* pale paper under the print */
+    --ink: #0e2235;      /* night-sky navy */
+    --main: #16508a;     /* cyanotype blue */
+    --on-main: #f1f6f9;
+    --second: #a7c9e2;   /* starlight */
+    --signal: #d2451f;   /* one deck chair */
+    --display: 'Petrona', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --text: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--ink); }
+  body { margin: 0; min-width: 1080px; }
+
+  .poster {
+    position: relative; isolation: isolate; overflow: hidden;
+    width: 1080px; height: 1350px; margin: 0 auto;
+    display: grid; grid-template-rows: 1fr auto;
+    background: var(--ground); color: var(--ink);
+    font-family: var(--text); font-weight: 400;
+  }
+  .poster > * { min-width: 0; }
+
+  /* Far: the print */
+  .sky { min-height: 0; background: var(--main); }
+  .sky svg { display: block; width: 100%; height: 100%; }
+
+  /* Middle and near: the paper */
+  .ground { padding: 38px 72px 56px; }
+  h1 {
+    margin: 0; font-family: var(--display); font-weight: 300;
+    font-size: 100px; line-height: 0.98; letter-spacing: -0.02em;
+    color: var(--main);
+  }
+  h1 span { display: block; white-space: nowrap; }
+
+  .details {
+    margin-top: 28px;
+    display: grid; grid-template-columns: 508px minmax(0, 1fr); /* second column starts under the screen's left edge */
+    font-size: 25px; line-height: 1.45;
+  }
+  .details p { margin: 0; }
+  .details strong { font-weight: 700; }
+  .nw { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <div class="sky">
+    <svg viewBox="0 0 1080 920" preserveAspectRatio="xMidYMax slice" role="img"
+         aria-label="A full moon in the top corner throws a beam of light across a night sky onto an outdoor cinema screen. Rows of deck chairs face the screen, one of them orange.">
+      <defs>
+        <!-- deck chair seen from behind -->
+        <symbol id="chair" viewBox="0 0 100 120" overflow="visible">
+          <path d="M22 16 8 120M78 16 92 120M12 98H88" fill="none" stroke="var(--on-main)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M24 16H76V78Q50 90 24 78Z" fill="currentColor"/>
+          <path d="M37 18V81M50 18V83M63 18V81" fill="none" stroke="var(--main)" stroke-width="4"/>
+          <rect x="16" y="10" width="68" height="8" rx="4" fill="var(--on-main)"/>
+        </symbol>
+      </defs>
+
+      <rect width="1080" height="920" fill="var(--main)"/>
+
+      <!-- stars, kept out of the beam -->
+      <g fill="var(--second)">
+        <circle cx="548" cy="52" r="2.5"/><circle cx="612" cy="118" r="1.8"/><circle cx="668" cy="40" r="3.2"/>
+        <circle cx="704" cy="196" r="2"/><circle cx="752" cy="92" r="1.6"/><circle cx="798" cy="268" r="2.6"/>
+        <circle cx="826" cy="144" r="3.4"/><circle cx="872" cy="58" r="2"/><circle cx="906" cy="232" r="1.8"/>
+        <circle cx="938" cy="330" r="2.8"/><circle cx="962" cy="120" r="2.4"/><circle cx="1004" cy="204" r="1.6"/>
+        <circle cx="1032" cy="72" r="3"/><circle cx="1046" cy="300" r="2.2"/><circle cx="1012" cy="396" r="1.8"/>
+        <circle cx="592" cy="214" r="1.6"/><circle cx="486" cy="96" r="1.8"/><circle cx="772" cy="330" r="1.6"/>
+        <circle cx="38" cy="512" r="2.4"/><circle cx="96" cy="604" r="1.8"/><circle cx="142" cy="498" r="3"/>
+        <circle cx="188" cy="668" r="2"/><circle cx="232" cy="560" r="1.6"/><circle cx="276" cy="634" r="2.8"/>
+        <circle cx="318" cy="520" r="2"/><circle cx="352" cy="690" r="1.8"/><circle cx="64" cy="688" r="3.2"/>
+        <circle cx="404" cy="610" r="2.4"/><circle cx="446" cy="684" r="1.6"/><circle cx="212" cy="486" r="1.6"/>
+      </g>
+
+      <!-- the beam, moon to screen -->
+      <path d="M170 150 1010 470 580 712Z" fill="var(--on-main)" opacity=".3"/>
+
+      <!-- the moon, cut by two edges -->
+      <circle cx="170" cy="150" r="310" fill="var(--on-main)"/>
+      <g fill="var(--main)" opacity=".18">
+        <circle cx="118" cy="96" r="74"/><circle cx="262" cy="186" r="50"/><circle cx="62" cy="262" r="42"/>
+        <circle cx="306" cy="58" r="30"/><circle cx="208" cy="338" r="26"/><circle cx="346" cy="290" r="17"/>
+        <circle cx="388" cy="168" r="12"/>
+      </g>
+
+      <!-- screen on its truss, with guy lines to the stakes -->
+      <g fill="none" stroke="var(--on-main)" opacity=".6">
+        <path d="M566 456 462 920M1024 456 1128 920" stroke-width="2"/>
+        <path d="M566 456H1024V726H566ZM566 726V920M1024 726V920" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+      <rect x="580" y="470" width="430" height="242" fill="var(--on-main)"/>
+
+      <!-- deck chairs: back row 30%, middle 60%, front 100% -->
+      <g opacity=".3" color="var(--on-main)">
+        <use href="#chair" x="20" y="722" width="80" height="96"/>
+        <use href="#chair" x="176" y="724" width="80" height="96"/>
+        <use href="#chair" x="332" y="722" width="80" height="96"/>
+        <use href="#chair" x="486" y="725" width="80" height="96"/>
+        <use href="#chair" x="640" y="722" width="80" height="96"/>
+        <use href="#chair" x="792" y="724" width="80" height="96"/>
+        <use href="#chair" x="934" y="722" width="80" height="96"/>
+      </g>
+      <g opacity=".6" color="var(--on-main)">
+        <use href="#chair" x="70" y="744" width="110" height="132" transform="rotate(-2 125 810)"/>
+        <use href="#chair" x="265" y="742" width="110" height="132"/>
+        <use href="#chair" x="470" y="745" width="110" height="132" transform="rotate(2 525 811)"/>
+        <use href="#chair" x="670" y="742" width="110" height="132"/>
+        <use href="#chair" x="870" y="744" width="110" height="132" transform="rotate(-1.5 925 810)"/>
+      </g>
+      <g color="var(--on-main)">
+        <use href="#chair" x="-42" y="772" width="150" height="180" transform="rotate(1.5 33 862)"/>
+        <use href="#chair" x="150" y="770" width="150" height="180"/>
+        <use href="#chair" x="345" y="772" width="150" height="180" transform="rotate(-2 420 862)" color="var(--signal)"/>
+        <use href="#chair" x="560" y="770" width="150" height="180"/>
+        <use href="#chair" x="758" y="773" width="150" height="180" transform="rotate(2 833 863)"/>
+        <use href="#chair" x="952" y="770" width="150" height="180"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ground">
+    <h1><span>Films by moonlight</span><span>July 15–18</span></h1>
+    <div class="details">
+      <p><strong>Moonbeam Outdoor Film Festival</strong><br>
+         Thursday to Sunday, <span class="nw">July 15–18, 2027</span><br>
+         Alder Meadow, Quarry Park</p>
+      <p>Gates <span class="nw">7:00 p.m.</span><br>
+         Films at dusk, about <span class="nw">8:50 p.m.</span><br>
+         Free. moonbeamfest.example</p>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

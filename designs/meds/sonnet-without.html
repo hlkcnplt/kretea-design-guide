@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dosewell: medication reminder screens</title>
+<style>
+  :root{--ink:#16302b;--mute:#5b6f6a;--bg:#f6f4ee;--card:#fff;--green:#1f6f5c;--soft:#e2efe9;--amber:#ffd58a;--line:#e3e0d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#dcdfd9;color:var(--ink);padding:32px 16px}
+  main{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+  figure{width:340px;max-width:100%}
+  figcaption{text-align:center;margin-top:14px;font-size:14px;font-weight:600}
+  .phone{height:720px;border:9px solid #111c1a;border-radius:48px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px #0003}
+  .status{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:13px;font-weight:700}
+  .body{flex:1;display:flex;flex-direction:column;padding:12px 20px 18px;gap:10px;min-height:0}
+  h1{font-size:28px;letter-spacing:-.5px}
+  .sub{color:var(--mute);font-size:14px}
+  .label{font-size:13px;font-weight:700;color:var(--mute);margin-top:4px}
+  .card{background:var(--card);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .card b{display:block;font-size:15px}
+  .card span{font-size:13px;color:var(--mute)}
+  .grow{flex:1}
+  .pill{width:40px;height:40px;border-radius:13px;background:var(--soft);display:grid;place-items:center;flex:none}
+  .pill i{width:24px;height:11px;border-radius:9px;background:linear-gradient(90deg,var(--green) 50%,#8cc3b1 50%);transform:rotate(-40deg)}
+  .check{width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+  .progress{background:var(--green);color:#fff;border-radius:22px;padding:16px 18px}
+  .progress strong{font-size:20px}
+  .bar{height:8px;background:#ffffff40;border-radius:8px;margin-top:10px}
+  .bar div{width:50%;height:100%;background:var(--amber);border-radius:8px}
+  .next{outline:2px solid var(--green)}
+  button{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:48px;padding:0 16px;cursor:pointer;background:var(--green);color:#fff}
+  nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:#fff;padding:12px 0 18px;font-size:12px;font-weight:600;color:var(--mute)}
+  nav .on{color:var(--green)}
+  /* Reminder screen */
+  .alert{background:#143f35;color:#fff}
+  .alert .body{align-items:center;text-align:center;padding-top:36px}
+  .alert .sub{color:#b9d6cc}
+  .time{font-size:64px;font-weight:300;letter-spacing:-2px}
+  .big{width:132px;height:132px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;margin:22px 0 14px;box-shadow:0 0 0 18px #ffffff0a}
+  .big i{width:76px;height:34px;border-radius:30px;background:linear-gradient(90deg,#fff 50%,var(--amber) 50%);transform:rotate(-40deg)}
+  .alert .primary{width:100%;margin-top:auto;background:var(--amber);color:var(--ink);min-height:58px;font-size:18px}
+  .row{display:flex;gap:10px;width:100%}
+  .row button{flex:1}
+  .ghost{background:#ffffff1c}
+  /* Add screen */
+  label{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+  input,select{display:block;width:100%;margin-top:5px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:13px;height:44px;padding:0 12px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .switch{width:46px;height:28px;margin:0;appearance:none;background:#c5ccc9;border:0;border-radius:20px;padding:3px;cursor:pointer;flex:none}
+  .switch::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+  .switch:checked{background:var(--green)}
+  .switch:checked::before{transform:translateX(18px)}
+  .body>button.save{margin-top:auto}
+</style>
+</head>
+<body>
+<main>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>12:40</span><span>82%</span></div>
+    <div class="body">
+      <div><p class="sub">Monday, December 28</p><h1>Today</h1></div>
+      <div class="progress"><strong>2 of 4 doses taken</strong><p>Next one in 20 minutes</p><div class="bar"><div></div></div></div>
+      <p class="label">8:00 AM</p>
+      <div class="card"><div class="pill"><i></i></div><div class="grow"><b>Lisinopril 10 mg</b><span>Taken at 8:02 AM</span></div><div class="check" aria-label="Taken">✓</div></div>
+      <div class="card"><div class="pill"><i></i></div><div class="grow"><b>Vitamin D3 1,000 IU</b><span>Taken at 8:03 AM</span></div><div class="check" aria-label="Taken">✓</div></div>
+      <p class="label">1:00 PM</p>
+      <div class="card next"><div class="pill"><i></i></div><div class="grow"><b>Metformin 500 mg</b><span>1 tablet with food</span></div></div>
+      <p class="label">9:00 PM</p>
+      <div class="card"><div class="pill"><i></i></div><div class="grow"><b>Atorvastatin 20 mg</b><span>1 tablet</span></div></div>
+    </div>
+    <nav><span class="on">Today</span><span>Medications</span><span>History</span><span>Profile</span></nav>
+  </div>
+  <figcaption>1. Daily schedule</figcaption>
+</figure>
+
+<figure>
+  <div class="phone alert">
+    <div class="status"><span>1:00</span><span>81%</span></div>
+    <div class="body">
+      <p class="sub">Time for your medication</p>
+      <div class="time">1:00 PM</div>
+      <div class="big"><i></i></div>
+      <h1>Metformin</h1>
+      <p>500 mg · 1 tablet</p>
+      <p class="sub">Take with food</p>
+      <button class="primary">✓ I took it</button>
+      <div class="row"><button class="ghost">Snooze 10 min</button><button class="ghost">Skip dose</button></div>
+    </div>
+  </div>
+  <figcaption>2. Reminder</figcaption>
+</figure>
+
+<figure>
+  <div class="phone">
+    <div class="status"><span>1:05</span><span>81%</span></div>
+    <form class="body" onsubmit="return false">
+      <p class="sub">Cancel</p>
+      <h1>Add medication</h1>
+      <label>Name<input placeholder="e.g. Levothyroxine"></label>
+      <div class="two">
+        <label>Strength<input placeholder="e.g. 50 mcg"></label>
+        <label>Form<select><option>Tablet</option><option>Capsule</option><option>Liquid</option><option>Injection</option><option>Inhaler</option></select></label>
+      </div>
+      <label>How often<select><option>Every day</option><option>Specific days</option><option>Every few days</option><option>Only as needed</option></select></label>
+      <div class="two">
+        <label>Time<input type="time" value="08:00"></label>
+        <label>Amount<input type="number" value="1" min="0" step="0.5"></label>
+      </div>
+      <div class="card"><div class="grow"><b id="food">Take with food</b><span>Show this on reminders</span></div><input class="switch" type="checkbox" aria-labelledby="food"></div>
+      <div class="card"><div class="grow"><b id="refill">Refill reminder</b><span>When 7 doses are left</span></div><input class="switch" type="checkbox" aria-labelledby="refill" checked></div>
+      <button class="save">Save medication</button>
+    </form>
+  </div>
+  <figcaption>3. Add a medication</figcaption>
+</figure>
+
+</main>
+</body>
+</html>

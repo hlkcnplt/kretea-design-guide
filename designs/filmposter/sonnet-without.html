@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field &amp; Flicker Outdoor Film Festival</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0d1c; }
+  svg { display: block; width: 1080px; height: 1350px; margin: 0 auto; }
+  .display { font-family: "Bebas Neue", "Oswald", "Arial Narrow", "Roboto Condensed", Impact, sans-serif; font-weight: 700; }
+  .text { font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif; }
+  .serif { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; }
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print { html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1350" role="img" aria-label="Field and Flicker Outdoor Film Festival, July 16 to 18, 2027, Miller's Meadow. Free admission.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0d1c"/>
+      <stop offset="0.45" stop-color="#232552"/>
+      <stop offset="0.7" stop-color="#7a3f68"/>
+      <stop offset="0.82" stop-color="#e2735a"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff1c4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fff1c4" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffe9ad" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe9ad" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+  <g id="stars" fill="#fff6dc"></g>
+
+  <!-- Title -->
+  <g text-anchor="middle" fill="#fff1c4">
+    <text class="text" x="540" y="82" font-size="25" font-weight="600" letter-spacing="9">OUTDOOR FILM FESTIVAL</text>
+    <text class="display" x="540" y="258" font-size="200" textLength="920" lengthAdjust="spacingAndGlyphs">FIELD &amp;</text>
+    <text class="display" x="540" y="444" font-size="200" textLength="920" lengthAdjust="spacingAndGlyphs" fill="#ff9a6b">FLICKER</text>
+    <text class="serif" x="540" y="506" font-size="38">Three nights of silent classics under the stars</text>
+  </g>
+
+  <!-- Screen -->
+  <ellipse cx="540" cy="710" rx="500" ry="250" fill="url(#glow)"/>
+  <g stroke="#111226" stroke-width="12" stroke-linecap="round">
+    <path d="M270 825 L245 980 M810 825 L835 980"/>
+  </g>
+  <rect x="220" y="558" width="640" height="300" rx="6" fill="#fff4d2" stroke="#111226" stroke-width="12"/>
+
+  <!-- On screen: an original moon -->
+  <g>
+    <circle cx="540" cy="708" r="108" fill="#f4c96b"/>
+    <g fill="#dfac52">
+      <circle cx="488" cy="666" r="17"/><circle cx="599" cy="738" r="23"/><circle cx="522" cy="777" r="11"/><circle cx="584" cy="642" r="9"/>
+    </g>
+    <g fill="none" stroke="#3a2a45" stroke-width="7" stroke-linecap="round">
+      <path d="M494 701 q16 -15 32 0 M560 701 q16 -15 32 0 M508 737 q34 28 68 0"/>
+    </g>
+    <g fill="#3a2a45">
+      <path d="M310 640 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8z"/>
+      <path d="M766 752 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7z"/>
+      <circle cx="762" cy="628" r="6"/><circle cx="330" cy="778" r="6"/>
+    </g>
+  </g>
+
+  <!-- Hills and projector beam -->
+  <path d="M0 930 C190 860 360 955 560 940 C780 920 900 865 1080 920 V1350 H0Z" fill="#2b2a4c"/>
+  <path d="M540 1030 L220 858 H860Z" fill="url(#beam)"/>
+  <path d="M0 1010 C220 960 400 1045 620 1020 C820 995 960 975 1080 1000 V1350 H0Z" fill="#111226"/>
+
+  <!-- Projector and audience -->
+  <g fill="#111226">
+    <circle cx="520" cy="985" r="20"/><circle cx="564" cy="989" r="15"/>
+    <rect x="505" y="1000" width="76" height="34" rx="5"/>
+    <g id="crowd">
+      <circle cx="120" cy="978" r="22"/><path d="M82 1040 q4 -44 38 -44 q34 0 38 44z"/>
+      <circle cx="191" cy="996" r="17"/><path d="M162 1042 q3 -32 29 -32 q26 0 29 32z"/>
+      <circle cx="338" cy="1000" r="21"/><path d="M302 1055 q3 -40 36 -40 q33 0 36 40z"/>
+      <circle cx="749" cy="990" r="21"/><path d="M713 1045 q3 -40 36 -40 q33 0 36 40z"/>
+      <circle cx="908" cy="962" r="23"/><path d="M868 1028 q4 -46 40 -46 q36 0 40 46z"/>
+      <circle cx="977" cy="980" r="17"/><path d="M948 1028 q3 -32 29 -32 q26 0 29 32z"/>
+    </g>
+  </g>
+  <circle cx="520" cy="985" r="6" fill="#ff9a6b"/>
+
+  <!-- Lineup -->
+  <g text-anchor="middle">
+    <g class="display" font-size="34" fill="#ff9a6b" letter-spacing="2">
+      <text x="200" y="1089">FRI · JULY 16</text>
+      <text x="540" y="1089">SAT · JULY 17</text>
+      <text x="880" y="1089">SUN · JULY 18</text>
+    </g>
+    <g class="serif" font-size="31" fill="#fff4d2">
+      <text x="200" y="1133">A Trip to the Moon</text>
+      <text x="540" y="1133">Sherlock Jr.</text>
+      <text x="880" y="1133">The General</text>
+    </g>
+    <g class="text" font-size="19" fill="#b9b6d6">
+      <text x="200" y="1164">1902 · plus short films</text>
+      <text x="540" y="1164">1924 · Buster Keaton</text>
+      <text x="880" y="1164">1926 · Buster Keaton</text>
+    </g>
+  </g>
+  <path d="M370 1064 V1170 M710 1064 V1170" stroke="#b9b6d6" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Details -->
+  <rect x="60" y="1198" width="960" height="112" rx="14" fill="#fff1c4"/>
+  <g fill="#111226">
+    <text class="display" x="96" y="1252" font-size="44">MILLER'S MEADOW</text>
+    <text class="text" x="96" y="1286" font-size="22">Gates 7 PM · Films at dusk · Bring a blanket</text>
+    <text class="display" x="984" y="1252" font-size="44" text-anchor="end">FREE ADMISSION</text>
+    <text class="text" x="984" y="1286" font-size="22" text-anchor="end">July 16–18, 2027</text>
+  </g>
+</svg>
+
+<script>
+  // Fixed seed, so the stars land in the same places every time
+  let seed = 7;
+  const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 170; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', (rand() * 1080).toFixed(1));
+    c.setAttribute('cy', (rand() * 650).toFixed(1));
+    c.setAttribute('r', (0.6 + rand() * 1.6).toFixed(1));
+    c.setAttribute('opacity', (0.25 + rand() * 0.6).toFixed(2));
+    stars.appendChild(c);
+  }
+</script>
+</body>
+</html>

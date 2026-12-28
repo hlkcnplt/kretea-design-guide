@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çınar Kitabevi | Mahallenin kitapçısı</title>
+<meta name="description" content="Mahalle kitapçısı. Bu hafta raflarda, etkinlikler ve ziyaret saatleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+/* Yön: Dizin (index) yapısı, sıcak kağıt zemin, koyu yeşil ana renk */
+:root {
+  --ground: #f4efe6;      /* kağıt */
+  --ink: #1d1a16;         /* mürekkep */
+  --main: #1f4d3a;        /* çam yeşili */
+  --on-main: #f4efe6;
+  --second: #d9a441;      /* bal sarısı */
+  --on-second: #1d1a16;
+  --signal: #b5462b;      /* kırmızı tuğla: eylem ve uyarı */
+  --on-signal: #f4efe6;
+  --muted: #5b5448;       /* ikincil metin, kağıt üzerinde 4.5:1 */
+  --display: 'Literata', 'Iowan Old Style', Georgia, serif;
+  --text: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--text); font-weight: 400; line-height: 1.6; }
+p, li, td { overflow-wrap: break-word; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7.5vw, 7rem); letter-spacing: -0.025em; line-height: 0.98; font-weight: 700; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.015em; }
+h3 { font-size: 1.3rem; }
+
+.section { padding: clamp(56px, 8vw, 128px) clamp(20px, 5vw, 80px); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 32px); }
+.grid > * { min-width: 0; }
+.wide { min-width: 0; overflow-x: auto; }
+.small { font-size: 0.875rem; color: var(--muted); }
+.eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; margin: 0 0 12px; }
+
+/* Üst bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 18px clamp(20px, 5vw, 80px); border-bottom: 1px solid var(--ink); background: var(--ground); position: sticky; top: 0; z-index: 10; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 6px 22px; flex-wrap: wrap; }
+.nav a { text-decoration: none; font-size: 0.95rem; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--signal); }
+
+/* Buton */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border-radius: 4px; font: 600 1rem var(--text);
+  text-decoration: none; background: var(--signal); color: var(--on-signal); border: 0; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* Hero */
+.hero { padding-bottom: 0; }
+.hero .grid { align-items: end; }
+.hero-text { grid-column: span 7; padding-bottom: clamp(40px, 6vw, 88px); }
+.hero-text p { font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 34em; margin: 24px 0 32px; }
+.hero-text .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-field { grid-column: 8 / -1; background: var(--main); color: var(--on-main); padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px) 0; border-radius: 12px 12px 0 0; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-field svg { width: 100%; height: auto; }
+.hero-field figcaption { font-size: 0.875rem; padding: 16px 0 20px; opacity: 0.9; }
+
+/* Bu hafta: dizin listesi */
+.index-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+.index-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 22px 0; border-bottom: 1px solid var(--ink); align-items: baseline; }
+.index-list .title { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+.index-list .author { color: var(--muted); font-size: 0.95rem; }
+.index-list .price { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.index-list .tag { display: inline-block; background: var(--second); color: var(--on-second); font-size: 0.8rem; font-weight: 600; padding: 2px 8px; margin-left: 10px; vertical-align: middle; border-radius: 2px; }
+
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+
+/* Etkinlikler: tablo */
+.events td, .events th { padding: 18px 16px; text-align: left; border-bottom: 1px solid var(--ink); vertical-align: top; }
+.events th { font-size: 0.875rem; font-weight: 600; border-bottom-width: 2px; }
+.events td.when { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.events table { width: 100%; border-collapse: collapse; min-width: 560px; }
+
+/* Ayırıcı renkli alan */
+.band { background: var(--second); color: var(--on-second); }
+.band .muted { color: #3b3320; }
+
+/* Ziyaret */
+.visit dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 14px 28px; }
+.visit dt { font-weight: 600; }
+.visit dd { margin: 0; }
+.visit .hours td { padding: 8px 24px 8px 0; border-bottom: 1px solid rgba(29,26,22,0.35); }
+.visit .hours td:last-child { font-variant-numeric: tabular-nums; }
+
+/* Bülten */
+.news form { display: flex; gap: 12px; flex-wrap: wrap; max-width: 640px; margin-top: 24px; }
+.news label { display: block; font-weight: 600; margin-bottom: 8px; }
+.news input { flex: 1 1 240px; min-height: 48px; padding: 12px 14px; font: 1rem var(--text); color: var(--ink); background: #fffdf8; border: 2px solid var(--ink); border-radius: 4px; }
+.news .note { font-size: 0.875rem; color: var(--on-main); opacity: 0.9; margin-top: 12px; }
+
+footer.section { background: var(--ink); color: var(--ground); padding-bottom: 40px; }
+footer a { color: var(--ground); }
+footer .small { color: #cfc6b4; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; border-top: 1px solid #4a443a; padding-top: 24px; margin-top: 48px; }
+
+/* Ekran boyutu */
+@media (max-width: 960px) {
+  .hero-text, .hero-field { grid-column: 1 / -1; }
+  .hero-field { border-radius: 12px 12px 0 0; }
+  .hero-text { padding-bottom: 40px; }
+}
+@media (max-width: 760px) {
+  .nav { width: 100%; gap: 4px 18px; }
+  .index-list li { grid-template-columns: 1fr; }
+  .index-list .price { justify-self: start; }
+  .events table { min-width: 0; }
+  .events thead { display: none; }
+  .events tr { display: block; border-bottom: 1px solid var(--ink); padding: 14px 0; }
+  .events td { display: block; border: 0; padding: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" id="top">Çınar Kitabevi</a>
+  <nav class="nav" aria-label="Ana menü">
+    <a href="#bu-hafta">Bu hafta</a>
+    <a href="#etkinlikler">Etkinlikler</a>
+    <a href="#ziyaret">Ziyaret</a>
+    <a href="#bulten">Bülten</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. Giriş -->
+  <section class="section hero">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <p class="eyebrow">Mahallenin kitapçısı, 1998’den beri</p>
+        <h1>Bu hafta raflarda 14 yeni kitap var.</h1>
+        <p>Şiir, roman ve çocuk kitapları için kapımız her gün açık. Sipariş verin, kargo yerine mahalleden alın; isterseniz kahvenizi de içerek okuyabilirsiniz.</p>
+        <div class="actions">
+          <a class="btn" href="#bu-hafta">Bu haftanın kitapları</a>
+          <a class="btn ghost" href="#ziyaret">Ziyaret saatleri</a>
+        </div>
+      </div>
+
+      <figure class="hero-field" style="margin:0">
+        <svg viewBox="0 0 560 360" role="img" aria-label="Raftaki kitap sırtları: kırmızı, sarı, yeşil ve krem renkli ciltler yan yana dizili">
+          <!-- Raf -->
+          <rect x="0" y="318" width="560" height="22" fill="#0f2b20"/>
+          <rect x="0" y="336" width="560" height="24" fill="#153829"/>
+          <!-- Kitap sırtları -->
+          <rect x="18"  y="96"  width="34" height="222" fill="#b5462b"/>
+          <rect x="18"  y="130" width="34" height="8" fill="#d9a441"/>
+          <rect x="56"  y="130" width="28" height="190" fill="#f4efe6"/>
+          <rect x="56"  y="170" width="28" height="6" fill="#1f4d3a"/>
+          <rect x="88"  y="60"  width="42" height="258" fill="#d9a441"/>
+          <rect x="88"  y="260" width="42" height="6" fill="#b5462b"/>
+          <rect x="134" y="118" width="26" height="200" fill="#2f6b52"/>
+          <rect x="164" y="84"  width="38" height="234" fill="#f4efe6"/>
+          <rect x="164" y="84"  width="38" height="10" fill="#b5462b"/>
+          <rect x="206" y="104" width="30" height="214" fill="#7a2e1b"/>
+          <rect x="240" y="48"  width="46" height="270" fill="#1f4d3a"/>
+          <rect x="240" y="48"  width="46" height="12" fill="#d9a441"/>
+          <rect x="290" y="128" width="24" height="190" fill="#d9a441"/>
+          <rect x="318" y="72"  width="40" height="246" fill="#f4efe6"/>
+          <rect x="362" y="110" width="32" height="208" fill="#b5462b"/>
+          <rect x="398" y="66"  width="36" height="252" fill="#2f6b52"/>
+          <rect x="398" y="200" width="36" height="6" fill="#f4efe6"/>
+          <rect x="438" y="132" width="28" height="186" fill="#d9a441"/>
+          <rect x="470" y="88"  width="44" height="230" fill="#7a2e1b"/>
+          <rect x="518" y="120" width="30" height="198" fill="#f4efe6"/>
+          <!-- Sırt yazıları -->
+          <g font-family="Literata, Georgia, serif" font-size="13" font-weight="600" fill="#f4efe6">
+            <text transform="translate(40 300) rotate(-90)">ROMAN</text>
+            <text transform="translate(108 310) rotate(-90)" fill="#1d1a16">ŞİİR</text>
+            <text transform="translate(260 300) rotate(-90)">DENEME</text>
+            <text transform="translate(182 300) rotate(-90)" fill="#1d1a16">ÇOCUK</text>
+            <text transform="translate(340 290) rotate(-90)" fill="#1d1a16">TARİH</text>
+            <text transform="translate(490 290) rotate(-90)">ANI</text>
+          </g>
+        </svg>
+        <figcaption>Raflarımız, her kitabın kendi sırtıyla.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Bu hafta -->
+  <section class="section" id="bu-hafta">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Bu hafta</p>
+          <h2>Tezgâhta olanlar</h2>
+        </div>
+        <p class="small" style="max-width: 36ch; margin:0">Fiyatlar TL, KDV dahil. Stok sınırlıdır, aradığınız kitap yoksa sipariş alıyoruz.</p>
+      </div>
+
+      <ul class="index-list">
+        <li>
+          <div><span class="title">Sessiz Sokaklar</span><span class="tag">Yeni</span><br><span class="author">Örnek Yazar A. · Roman</span></div>
+          <span class="price">385 TL</span>
+        </li>
+        <li>
+          <div><span class="title">Kıyıda Bir Şiir Defteri</span><br><span class="author">Örnek Yazar B. · Şiir</span></div>
+          <span class="price">240 TL</span>
+        </li>
+        <li>
+          <div><span class="title">Pencere Kenarındaki Çocuk</span><span class="tag">Çocuk</span><br><span class="author">Örnek Yazar C. · 6 yaş ve üzeri</span></div>
+          <span class="price">210 TL</span>
+        </li>
+        <li>
+          <div><span class="title">Kahve Sohbetleri</span><br><span class="author">Örnek Yazar D. · Deneme</span></div>
+          <span class="price">295 TL</span>
+        </li>
+        <li>
+          <div><span class="title">Mahallenin Haritası</span><br><span class="author">Örnek Yazar E. · Tarih</span></div>
+          <span class="price">450 TL</span>
+        </li>
+      </ul>
+      <p style="margin-top:24px"><a class="btn ghost" href="#ziyaret">Kitapçıya uğrayın, raflara bakın</a></p>
+    </div>
+  </section>
+
+  <!-- 3. Etkinlikler -->
+  <section class="section" id="etkinlikler" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Etkinlikler</p>
+          <h2>Her hafta bir masa, bir kitap</h2>
+        </div>
+      </div>
+      <div class="wide">
+        <table class="events">
+          <thead>
+            <tr><th scope="col">Ne zaman</th><th scope="col">Etkinlik</th><th scope="col">Kim için</th><th scope="col">Ücret</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="when">Salı, 19:00</td><td>Kitap kulübü: bu ayın romanı</td><td>Herkes</td><td>Ücretsiz</td></tr>
+            <tr><td class="when">Çarşamba, 17:30</td><td>Masal saati</td><td>3 ile 7 yaş arası</td><td>Ücretsiz</td></tr>
+            <tr><td class="when">Cumartesi, 11:00</td><td>Şiir okuma, yerel şairler</td><td>Herkes</td><td>Ücretsiz</td></tr>
+            <tr><td class="when">Pazar, 14:00</td><td>İmza günü ve kahve</td><td>Yazar konuğumuz</td><td>Kitap alımı</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Ziyaret -->
+  <section class="section band visit" id="ziyaret">
+    <div class="wrap grid">
+      <div style="grid-column: span 6;" class="visit-main">
+        <p class="eyebrow">Ziyaret</p>
+        <h2>Mahallenin köşesinde, kapısı açık.</h2>
+        <p style="max-width: 34em; margin-top: 20px;">Sokağın başındaki çınarın yanında. Telefonla arayıp kitabın olup olmadığını sorabilir, siparişinizi kapıya kadar getirtebilirsiniz.</p>
+      </div>
+      <div style="grid-column: 8 / -1;">
+        <dl>
+          <dt>Adres</dt><dd>Örnek Mahallesi, Çınar Sokak No: 12, Kadıköy / İstanbul</dd>
+          <dt>Telefon</dt><dd><a href="tel:+900000000000">0 (000) 000 00 00</a></dd>
+          <dt>E-posta</dt><dd><a href="mailto:merhaba@ornek.com">merhaba@ornek.com</a></dd>
+        </dl>
+        <table class="hours" style="margin-top:28px; width:100%; border-collapse:collapse;">
+          <caption style="text-align:left; font-weight:600; padding-bottom:8px;">Çalışma saatleri</caption>
+          <tr><td>Pazartesi – Cuma</td><td>09:30 – 21:00</td></tr>
+          <tr><td>Cumartesi</td><td>10:00 – 21:00</td></tr>
+          <tr><td>Pazar</td><td>11:00 – 18:00</td></tr>
+        </table>
+        <p class="small" style="color:#3b3320; margin-top:16px;">Resmi tatillerde saatler değişebilir; sosyal medya hesabımızdan duyuruyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Bülten -->
+  <section class="section news" id="bulten" style="background: var(--main); color: var(--on-main);">
+    <div class="wrap grid">
+      <div style="grid-column: span 6;">
+        <p class="eyebrow">Bülten</p>
+        <h2>Haftada bir mektup, raflardan notlar.</h2>
+      </div>
+      <div style="grid-column: 7 / -1;">
+        <form action="#" method="post" onsubmit="event.preventDefault(); this.querySelector('.note').textContent='Teşekkürler. Bir sonraki bültende görüşürüz.';">
+          <div style="width:100%">
+            <label for="eposta">E-posta adresiniz</label>
+            <input id="eposta" type="email" name="eposta" placeholder="ad@ornek.com" required autocomplete="email">
+          </div>
+          <button class="btn" type="submit" style="align-self:flex-end">Bültene katıl</button>
+        </form>
+        <p class="note">İstediğiniz zaman çıkabilirsiniz. Adresinizi yalnızca bültenimiz için kullanırız.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="section">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <p class="brand" style="margin:0 0 6px; color: var(--ground);">Çınar Kitabevi</p>
+        <p class="small" style="margin:0;">Örnek Mahallesi, Kadıköy / İstanbul</p>
+      </div>
+      <nav aria-label="Alt menü" class="nav">
+        <a href="#bu-hafta">Bu hafta</a>
+        <a href="#etkinlikler">Etkinlikler</a>
+        <a href="#ziyaret">Ziyaret</a>
+        <a href="#bulten">Bülten</a>
+      </nav>
+      <p class="small" style="margin:0;">© 2026 Çınar Kitabevi</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

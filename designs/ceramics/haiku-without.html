@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hearth Ceramics Museum: a small museum of studio and historical ceramics. Current exhibition, collection highlights, and visitor information.">
+  <title>Hearth Ceramics Museum</title>
+  <style>
+    :root {
+      --clay: #b5573a;
+      --clay-deep: #7f3a25;
+      --glaze: #2f5d62;
+      --cream: #f6f1e9;
+      --sand: #e9dfd0;
+      --ink: #2a2622;
+      --muted: #6d645a;
+      --white: #fffdf9;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--glaze); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .wrap {
+      width: min(var(--max), 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 241, 233, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .site-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+      background: linear-gradient(160deg, var(--clay), var(--clay-deep));
+    }
+    nav ul {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--clay); }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 0.4rem 0.7rem;
+      font: inherit;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--clay); color: var(--white); }
+    .btn-primary:hover { background: var(--clay-deep); }
+    .btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+    .btn-ghost:hover { background: var(--ink); color: var(--white); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay-deep);
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      line-height: 1.08;
+      margin: 0 0 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    h1 em { color: var(--clay); font-style: italic; }
+    .lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 34em;
+      margin: 0 0 2rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+    .vessel-stage {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--sand);
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      place-items: end center;
+    }
+    .vessel-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, #fff8ee 0%, transparent 55%),
+                  linear-gradient(180deg, transparent 60%, rgba(47, 93, 98, 0.25) 100%);
+    }
+    .vessel {
+      position: relative;
+      width: 58%;
+      aspect-ratio: 3 / 4;
+      margin-bottom: 9%;
+      background:
+        radial-gradient(ellipse at 35% 30%, rgba(255,255,255,0.35), transparent 40%),
+        linear-gradient(90deg, #7f3a25 0%, var(--clay) 45%, #d9825f 60%, var(--clay) 85%, #7f3a25 100%);
+      border-radius: 46% 46% 42% 42% / 30% 30% 70% 70%;
+      box-shadow: inset -18px 0 30px rgba(0,0,0,0.12);
+    }
+    .vessel::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -10%;
+      width: 22%;
+      height: 14%;
+      transform: translateX(-50%);
+      background: var(--clay-deep);
+      border-radius: 6px 6px 3px 3px;
+    }
+    .vessel-caption {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(255,253,249,0.85);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    section { padding: 4.5rem 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .section-head p { margin: 0; color: var(--muted); max-width: 26em; }
+    .link-arrow {
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--clay-deep);
+    }
+    .link-arrow:hover { text-decoration: underline; }
+
+    /* Current exhibition */
+    .exhibition {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .exhibition-art {
+      min-height: 320px;
+      background:
+        linear-gradient(135deg, var(--glaze) 0%, #1d3f43 100%);
+      position: relative;
+    }
+    .exhibition-art span {
+      position: absolute;
+      inset: auto 1.5rem 1.5rem auto;
+      color: rgba(255,255,255,0.75);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+    .exhibition-body { padding: 2.75rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      background: var(--sand);
+      color: var(--clay-deep);
+      margin-bottom: 1rem;
+    }
+    .exhibition h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.9rem;
+      margin: 0 0 0.75rem;
+      line-height: 1.2;
+    }
+    .dates {
+      font-weight: 600;
+      color: var(--glaze);
+      margin: 0 0 1rem;
+    }
+    .exhibition p { color: var(--muted); }
+
+    /* Collection */
+    .collection {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .piece {
+      margin: 0;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .piece-img {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+    .piece:hover .piece-img { transform: translateY(-4px); }
+    .piece:nth-child(1) .piece-img { background: radial-gradient(circle at 50% 40%, #e8b89c, #b5573a 70%); }
+    .piece:nth-child(2) .piece-img { background: radial-gradient(circle at 50% 40%, #cfe0dc, #2f5d62 75%); }
+    .piece:nth-child(3) .piece-img { background: radial-gradient(circle at 50% 40%, #f3e7cf, #c9a86a 75%); }
+    .piece figcaption { font-size: 0.95rem; }
+    .piece strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.2rem;
+    }
+    .piece span { color: var(--muted); }
+
+    /* Visit */
+    .visit {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .visit h2 { color: var(--white); }
+    .visit .eyebrow { color: #e9a585; }
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    .visit h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e9a585;
+      margin: 0 0 0.75rem;
+    }
+    .visit p, .visit li { margin: 0; color: #d9d0c3; }
+    .visit ul { list-style: none; padding: 0; margin: 0; }
+    .visit li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #3b3631;
+      padding: 0.5rem 0;
+    }
+    .visit li:last-child { border-bottom: 0; }
+    .visit a { color: var(--white); }
+    .visit .btn-ghost { border-color: var(--cream); color: var(--cream); }
+    .visit .btn-ghost:hover { background: var(--cream); color: var(--ink); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about p { color: var(--muted); font-size: 1.05rem; }
+    .about p:first-of-type {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .fact {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border: 1px solid var(--sand);
+    }
+    .fact strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--clay);
+      line-height: 1.1;
+    }
+    .fact span { font-size: 0.9rem; color: var(--muted); }
+
+    /* Newsletter */
+    .join {
+      background: var(--glaze);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .join h2 { color: var(--white); }
+    .join p { margin: 0; color: #cfe0dc; }
+    .join form {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .join label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .join input {
+      flex: 1 1 220px;
+      padding: 0.85rem 1rem;
+      border-radius: 999px;
+      border: 0;
+      font: inherit;
+      min-width: 0;
+    }
+    .join button {
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      border: 0;
+      background: var(--clay);
+      color: var(--white);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .join button:hover { background: var(--clay-deep); }
+    .form-note { font-size: 0.85rem; color: #cfe0dc; width: 100%; margin: 0; }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--sand);
+      padding: 3rem 0 2rem;
+      margin-top: 4.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    footer h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      margin: 0 0 0.75rem;
+    }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 0.45rem; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--clay); text-decoration: underline; }
+    .copy {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--sand);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .exhibition, .join { grid-template-columns: 1fr; }
+      .vessel-stage { aspect-ratio: 5 / 4; }
+      .collection, .visit-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .exhibition-art { min-height: 240px; }
+      .join { padding: 2rem; }
+    }
+    @media (max-width: 720px) {
+      .nav-toggle { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        border-bottom: 1px solid var(--sand);
+        padding: 1rem 0;
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; gap: 0; }
+      nav a { display: block; padding: 0.7rem 1.25rem; font-size: 1rem; }
+      .hero { padding: 3rem 0; }
+      section { padding: 3.25rem 0; }
+      .section-head { margin-bottom: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap site-inner">
+      <a class="brand" href="#top" aria-label="Hearth Ceramics Museum home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Hearth Ceramics Museum
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#exhibition">Exhibitions</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#join">Newsletter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <div id="top"></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">A small museum of clay and fire</p>
+          <h1 id="hero-title">Objects shaped by <em>hand</em>, fire, and time.</h1>
+          <p class="lead">Hearth brings together centuries of ceramics and the work of contemporary studio potters. Our galleries are small on purpose, so you can spend time with each piece.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#visit">Plan your visit</a>
+            <a class="btn btn-ghost" href="#collection">Browse the collection</a>
+          </div>
+        </div>
+        <div class="vessel-stage" role="img" aria-label="Illustration of a glazed clay vessel on a sand-colored background">
+          <span class="vessel-caption">Featured: Stoneware jar, c. 1890</span>
+          <div class="vessel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current exhibition -->
+    <section id="exhibition" aria-labelledby="exhibition-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Now on view</p>
+            <h2 id="exhibition-title">Current exhibition</h2>
+          </div>
+          <a class="link-arrow" href="#exhibition">All exhibitions &rarr;</a>
+        </div>
+
+        <article class="exhibition">
+          <div class="exhibition-art" role="img" aria-label="Abstract teal gradient, placeholder for exhibition image">
+            <span>Glaze, Ash &amp; Salt</span>
+          </div>
+          <div class="exhibition-body">
+            <span class="tag">Special exhibition</span>
+            <h3>Glaze, Ash &amp; Salt</h3>
+            <p class="dates">Through March 29, 2027</p>
+            <p>Forty works from the 1960s to today that show how potters have used natural ash, wood-fired kilns, and salt glazes to make surfaces that change with every firing. Several pieces are shown with the tools and test tiles that produced them.</p>
+            <p><a class="btn btn-ghost" href="#visit">Exhibition details</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collection" aria-labelledby="collection-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">From the collection</p>
+            <h2 id="collection-title">Highlights</h2>
+          </div>
+          <p>About 1,200 objects, from Song-dynasty celadon to present-day studio work. A rotating selection is on display at any time.</p>
+        </div>
+
+        <div class="collection">
+          <figure class="piece" style="margin:0">
+            <div class="piece-img" role="img" aria-label="Placeholder: terracotta bowl"></div>
+            <figcaption>
+              <strong>Terracotta bowl</strong>
+              <span>Unknown maker, Eastern Mediterranean, 4th century BCE</span>
+            </figcaption>
+          </figure>
+          <figure class="piece" style="margin:0">
+            <div class="piece-img" role="img" aria-label="Placeholder: celadon vase"></div>
+            <figcaption>
+              <strong>Celadon vase</strong>
+              <span>Longquan kilns, Zhejiang, 13th century</span>
+            </figcaption>
+          </figure>
+          <figure class="piece" style="margin:0">
+            <div class="piece-img" role="img" aria-label="Placeholder: salt-glazed pitcher"></div>
+            <figcaption>
+              <strong>Salt-glazed pitcher</strong>
+              <span>Lowell Pratt, New England, 1931</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Plan your visit</p>
+            <h2 id="visit-title">Hours &amp; location</h2>
+          </div>
+          <p style="color:#d9d0c3">Free admission for members and visitors under 18. General admission is $12.</p>
+        </div>
+
+        <div class="visit-grid">
+          <div>
+            <h3>Hours</h3>
+            <ul>
+              <li><span>Wednesday – Sunday</span><span>10 am – 5 pm</span></li>
+              <li><span>Thursday</span><span>10 am – 8 pm</span></li>
+              <li><span>Monday – Tuesday</span><span>Closed</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Address</h3>
+            <p>214 Kiln Street<br>Riverside, Oregon 97401</p>
+            <p style="margin-top:1rem"><a href="#visit">Get directions</a></p>
+          </div>
+          <div>
+            <h3>Visitor services</h3>
+            <p>Wheelchair accessible, with step-free routes to every gallery. Free Wi-Fi, a quiet room, and a small café serving tea and bread from a local bakery.</p>
+            <p style="margin-top:1rem"><a href="#visit">Accessibility guide</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">About the museum</p>
+          <h2 id="about-title">A museum small enough to linger in.</h2>
+        </div>
+        <div>
+          <p>Hearth opened in 1978 in a former brick pottery works. We collect, preserve, and interpret ceramics from many cultures, and we keep a working studio on site where visiting potters teach workshops throughout the year.</p>
+          <p>We believe clay objects deserve the same careful attention as painting or sculpture. Every label explains how a piece was made, not only where it came from.</p>
+          <div class="facts">
+            <div class="fact"><strong>1978</strong><span>Year founded</span></div>
+            <div class="fact"><strong>1,200+</strong><span>Objects in the collection</span></div>
+            <div class="fact"><strong>6</strong><span>Galleries and a working studio</span></div>
+            <div class="fact"><strong>40</strong><span>Workshops offered each year</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="join" aria-labelledby="join-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="join">
+          <div>
+            <h2 id="join-title">Stay in the loop</h2>
+            <p style="margin-top:0.75rem">Exhibition openings, studio workshops, and a short monthly note on one object from the collection.</p>
+          </div>
+          <form action="#" method="post" onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent = 'Thank you. Please check your inbox to confirm.';">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+            <p class="form-note">We send one email a month, and you can unsubscribe at any time.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--serif); color:var(--ink); font-size:1.1rem; font-weight:600;">Hearth Ceramics Museum</strong>
+          <p style="margin:0.5rem 0 0; max-width:22em;">A nonprofit museum of ceramics, supported by members, donors, and volunteers.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="#visit">Hours</a></li>
+            <li><a href="#visit">Tickets</a></li>
+            <li><a href="#visit">Accessibility</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#exhibition">Exhibitions</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#about">Studio workshops</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#visit">(541) 555-0142</a></li>
+            <li><a href="#visit">info@hearthceramics.example</a></li>
+            <li><a href="#about">Membership</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">&copy; 2026 Hearth Ceramics Museum. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('site-nav');
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

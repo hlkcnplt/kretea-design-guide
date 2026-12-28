@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köşebaşı Kitabevi | Mahallenin kitapçısı</title>
+<meta name="description" content="Adını hatırlamadığınız kitabı da birlikte buluruz. Raftan seçtiklerimiz, dükkânın planı, çalışma saatleri ve kitap sorma formu.">
+<meta name="theme-color" content="#cfe0c3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=Literata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --duvar: #cfe0c3;
+  --duvar-koyu: #b5cda6;
+  --murekkep: #2b1830;
+  --kagit: #fbfcf8;
+  --visne: #a81538;
+  --sari: #f2c230;
+  --baslik: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --metin: "Literata", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--duvar);
+  color: var(--murekkep);
+  font: 400 1.0625rem/1.6 var(--metin);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--baslik); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -.02em; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--visne); outline-offset: 3px; }
+.sar { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.atla { position: absolute; left: -999px; }
+.atla:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--kagit); padding: .6rem 1rem; }
+
+/* Üst bölüm */
+.ust {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .5rem 2rem; padding-block: 1.25rem;
+  font-family: var(--baslik);
+}
+.ad { font-weight: 700; font-size: 1.3rem; text-decoration: none; letter-spacing: -.01em; }
+.ust nav { display: flex; gap: 1.4rem; margin-left: auto; }
+.ust nav a { padding-block: .6rem; text-decoration: none; }
+.ust nav a:hover { text-decoration: underline; }
+
+/* Açılış */
+.acilis {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding-block: 1.5rem 5rem;
+}
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); letter-spacing: -.035em; line-height: 1; }
+.giris { margin-top: 1.5rem; max-width: 34ch; font-size: 1.15rem; }
+.dugme {
+  display: inline-block; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--visne); color: #fff; text-decoration: none;
+  font: 600 1.05rem/1.2 var(--baslik); padding: .95rem 1.4rem;
+}
+.dugme:hover { background: var(--murekkep); }
+.giris + .dugme { margin-top: 1.75rem; }
+.durum { margin-top: 1.4rem; font-family: var(--baslik); min-height: 1.6em; }
+
+/* Raf */
+.raf {
+  display: flex; align-items: flex-end; gap: 3px;
+  padding: 34px 6px 0; overflow-x: auto; overflow-y: hidden;
+  border-bottom: 14px solid var(--murekkep);
+}
+.sirt {
+  flex: 1 0 var(--en, 54px); height: var(--boy, 320px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; border-radius: 3px 3px 0 0; cursor: pointer;
+  background: var(--zemin); color: var(--yazi, #fff);
+  transition: transform .25s ease-out;
+}
+.sirt span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 600 1.05rem/1.25 var(--baslik); white-space: nowrap;
+}
+.sirt small { display: block; font: 400 .8rem/1.3 var(--baslik); }
+.sirt:hover { transform: translateY(-8px); }
+.sirt[aria-pressed="true"] { transform: translateY(-26px); }
+.sirt:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+.not { background: var(--kagit); padding: 1.5rem 1.6rem; min-height: 13.5rem; }
+.not h2 { font-size: 1.45rem; }
+.not .yazar { font-family: var(--baslik); margin: .3rem 0 .8rem; }
+.sor {
+  margin-top: .7rem; padding: .4rem 0; border: 0; background: none; cursor: pointer;
+  color: var(--visne); font: 600 1rem/1.4 var(--baslik);
+  text-decoration: underline; text-underline-offset: .2em;
+}
+
+/* Kitap sorma */
+.koyu { background: var(--murekkep); color: var(--kagit); padding-block: clamp(3.5rem, 8vw, 6rem); }
+.koyu :focus-visible { outline-color: var(--sari); }
+.ikili { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); }
+.ikili h2 + p { margin-top: 1rem; max-width: 40ch; }
+form { display: grid; gap: 1.2rem; }
+label { display: block; margin-bottom: .4rem; font: 600 1rem/1.3 var(--baslik); }
+input, textarea {
+  width: 100%; padding: .8rem .9rem; border: 0; border-radius: 4px;
+  background: var(--kagit); color: var(--murekkep);
+}
+textarea { min-height: 8.5rem; resize: vertical; }
+::placeholder { color: #6b5d6f; opacity: 1; }
+.koyu .dugme { background: var(--sari); color: var(--murekkep); justify-self: start; }
+.koyu .dugme:hover { background: var(--kagit); }
+#sonuc:empty { display: none; }
+
+/* Plan */
+.plan-bolum { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.plan {
+  list-style: none; margin: 0; padding: 10px; gap: 10px;
+  display: grid; grid-template-columns: 1fr 1.25fr 1fr;
+  grid-template-rows: repeat(4, minmax(84px, auto));
+  grid-template-areas:
+    "cocuk siir siir"
+    "cocuk masa edebiyat"
+    "tarih masa edebiyat"
+    "kasa  kapi polisiye";
+  border: 8px solid var(--murekkep); border-bottom: 0;
+  position: relative; font: 600 1rem/1.25 var(--baslik);
+}
+.plan::before, .plan::after {
+  content: ""; position: absolute; bottom: 0; height: 8px; width: 31%; background: var(--murekkep);
+}
+.plan::before { left: 0; } .plan::after { right: 0; }
+.plan li { padding: .7rem; background: var(--duvar-koyu); }
+.plan small { display: block; margin-top: .25rem; font: 400 .875rem/1.35 var(--baslik); }
+.plan .masa { background: var(--sari); }
+.plan .kasa { background: var(--murekkep); color: var(--kagit); }
+.plan .kapi { background: none; align-self: end; text-align: center; }
+
+/* Ziyaret */
+.ziyaret { background: var(--kagit); padding-block: clamp(3.5rem, 8vw, 6rem); }
+table { width: 100%; border-collapse: collapse; font-family: var(--baslik); font-variant-numeric: tabular-nums; }
+th, td { padding: .6rem .7rem; text-align: left; font-weight: 400; border-bottom: 1px solid #d5dccf; }
+td { text-align: right; }
+tr.bugun { background: var(--sari); }
+tr.bugun th, tr.bugun td { font-weight: 700; }
+address { font-style: normal; margin-top: 1.4rem; font-size: 1.15rem; }
+address p + p { margin-top: .8rem; }
+footer { padding-block: 1.6rem; font-family: var(--baslik); }
+
+@media (max-width: 52rem) {
+  .acilis, .ikili { grid-template-columns: minmax(0, 1fr); }
+  .acilis { padding-bottom: 3.5rem; }
+  .ust nav { margin-left: 0; width: 100%; }
+  .sirt { height: calc(var(--boy, 320px) * .85); }
+  .sirt span { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sirt { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="sar ust">
+  <a class="ad" href="#icerik">Köşebaşı Kitabevi</a>
+  <nav aria-label="Ana menü">
+    <a href="#sor">Kitap sor</a>
+    <a href="#raflar">Raflar</a>
+    <a href="#ziyaret">Saatler ve adres</a>
+  </nav>
+</header>
+
+<main id="icerik">
+  <section class="sar acilis">
+    <div>
+      <h1>Adını hatırlamadığınız kitabı da buluruz.</h1>
+      <p class="giris">Kapağının rengini, bir cümlesini, kimden duyduğunuzu söyleyin. Gerisini rafların arasında birlikte ararız.</p>
+      <a class="dugme" href="#sor">Kitabı tarif edin</a>
+      <p class="durum" id="durum"></p>
+    </div>
+
+    <div>
+      <!-- Raftaki kitaplar: data-not alanı kitapçının notudur. -->
+      <div class="raf" role="group" aria-label="Raftan seçtiklerimiz. Notunu okumak için bir kitap seçin.">
+        <button class="sirt" type="button" aria-pressed="true" style="--zemin:#a81538;--boy:330px;--en:58px"
+          data-ad="Kürk Mantolu Madonna" data-yazar="Sabahattin Ali, 1943"
+          data-not="Sessiz sakin Raif Efendi’nin çekmecesinden bir defter çıkar, içinden de Berlin ve Maria Puder. Herkes okudu sanılır. Okumadıysanız çekinmeyin, sizi kıskanırız."><span>Kürk Mantolu Madonna<small>Sabahattin Ali</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#f2c230;--yazi:#2b1830;--boy:345px;--en:66px"
+          data-ad="Saatleri Ayarlama Enstitüsü" data-yazar="Ahmet Hamdi Tanpınar, 1961"
+          data-not="Hayri İrdal’ın anlattığı koca bir kurum, ne işe yaradığı belli değil. Bir devlet dairesinde sıra beklerken okunursa etkisi ikiye katlanır."><span>Saatleri Ayarlama Enstitüsü<small>Ahmet Hamdi Tanpınar</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#1f5a46;--boy:290px;--en:54px"
+          data-ad="Çalıkuşu" data-yazar="Reşat Nuri Güntekin, 1922"
+          data-not="Feride kırılır, çeker gider, Anadolu’da öğretmenlik yapar. Yıllar önce okuduysanız bir daha açın, bu kez başka yerlerinde durursunuz."><span>Çalıkuşu<small>Reşat Nuri Güntekin</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#fbfcf8;--yazi:#2b1830;--boy:275px;--en:50px"
+          data-ad="Aylak Adam" data-yazar="Yusuf Atılgan, 1959"
+          data-not="C. bütün yıl İstanbul sokaklarında birini arar. İnce bir roman ama yürüyüşe çıkma isteği uyandırır, montunuz yakında dursun."><span>Aylak Adam<small>Yusuf Atılgan</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#2b1830;--boy:350px;--en:76px"
+          data-ad="Tutunamayanlar" data-yazar="Oğuz Atay, 1971-1972"
+          data-not="Turgut Özben, arkadaşı Selim Işık’ın ardından iz sürer. Kalınlığı gözünüzü korkutmasın, acele eden yok. Yarım bırakıp dönmek de serbest."><span>Tutunamayanlar<small>Oğuz Atay</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#e58a9b;--yazi:#2b1830;--boy:315px;--en:54px"
+          data-ad="Sinekli Bakkal" data-yazar="Halide Edib Adıvar, 1936"
+          data-not="Rabia’nın sesi önce sokağını, sonra konakları dolaşır. Adını bir mahalle sokağından alan romanı mahalle kitapçısında bulundurmamak olmazdı."><span>Sinekli Bakkal<small>Halide Edib Adıvar</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#1c6f7d;--boy:300px;--en:50px"
+          data-ad="Alemdağ’da Var Bir Yılan" data-yazar="Sait Faik Abasıyanık, 1954"
+          data-not="Sait Faik’in en tuhaf, en yalnız öyküleri. Vapurda bir tanesini okuyun, kalanı eve saklayın."><span>Alemdağ’da Var Bir Yılan<small>Sait Faik Abasıyanık</small></span></button>
+        <button class="sirt" type="button" aria-pressed="false" style="--zemin:#c4501b;--boy:325px;--en:60px"
+          data-ad="Aşk-ı Memnu" data-yazar="Halit Ziya Uşaklıgil, 1900"
+          data-not="Sonunu biliyorsunuz, olsun. Bihter’i bir de romandan tanıyın. Dili ağır gelirse sadeleştirilmiş baskısını sorun."><span>Aşk-ı Memnu<small>Halit Ziya Uşaklıgil</small></span></button>
+      </div>
+      <div class="not">
+        <div aria-live="polite">
+          <h2 id="not-ad">Kürk Mantolu Madonna</h2>
+          <p class="yazar" id="not-yazar">Sabahattin Ali, 1943</p>
+          <p id="not-metin">Sessiz sakin Raif Efendi’nin çekmecesinden bir defter çıkar, içinden de Berlin ve Maria Puder. Herkes okudu sanılır. Okumadıysanız çekinmeyin, sizi kıskanırız.</p>
+        </div>
+        <button class="sor" id="bunu-sor" type="button">Bu kitabı sorun</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="koyu" id="sor">
+    <div class="sar ikili">
+      <div>
+        <h2>Ne hatırlıyorsanız yazın</h2>
+        <p>Yazar adı şart değil. “Kapağı sarıydı, bir kadın trenle uzağa gidiyordu” da bir başlangıçtır. Mesajınız WhatsApp’ta açılır, göndermeden önce düzeltebilirsiniz.</p>
+      </div>
+      <form id="form">
+        <div>
+          <label for="tarif">Aradığınız kitap</label>
+          <textarea id="tarif" required placeholder="Kapağı sarıydı, bir kadın trenle uzağa gidiyordu…"></textarea>
+        </div>
+        <div>
+          <label for="isim">Adınız (isteğe bağlı)</label>
+          <input id="isim" type="text" autocomplete="name">
+        </div>
+        <button class="dugme" type="submit">WhatsApp’ta aç</button>
+        <p id="sonuc" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="plan-bolum" id="raflar">
+    <div class="sar ikili">
+      <div>
+        <h2>Dükkân küçük, yine de planını çizdik</h2>
+        <p>Kapıdan girince karşınıza yeni gelenler masası çıkar. Çocuk kitapları sol dipte, alt raflarda, boyu yetenin kendi alabileceği yerde.</p>
+      </div>
+      <ul class="plan" aria-label="Dükkânın raf planı">
+        <li class="cocuk" style="grid-area:cocuk">Çocuk<small>Resimli kitaplar en altta</small></li>
+        <li style="grid-area:siir">Şiir<small>Dipteki duvar boyunca</small></li>
+        <li class="masa" style="grid-area:masa">Yeni gelenler masası<small>Karıştırmak serbest</small></li>
+        <li style="grid-area:edebiyat">Roman ve öykü<small>Yazar soyadına göre</small></li>
+        <li style="grid-area:tarih">Tarih ve deneme</li>
+        <li style="grid-area:polisiye">Polisiye</li>
+        <li class="kasa" style="grid-area:kasa">Kasa<small>Bize buradan sorun</small></li>
+        <li class="kapi" style="grid-area:kapi">Kapı</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ziyaret" id="ziyaret">
+    <div class="sar ikili">
+      <div>
+        <h2>Uğrayın</h2>
+        <!-- DEĞİŞTİRİN: adres ve telefon -->
+        <address>
+          <p>Sokak Adı No: 00<br>Mahalle, İlçe / İl</p>
+          <p>Telefon: 0 (000) 000 00 00</p>
+        </address>
+      </div>
+      <!-- DEĞİŞTİRİN: saatler. Açık/kapalı bilgisi bu tablodan hesaplanır. Kapalı gün için "Kapalı" yazın. -->
+      <table>
+        <caption class="atla">Çalışma saatleri</caption>
+        <tbody id="saatler">
+          <tr><th scope="row">Pazartesi</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Salı</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Çarşamba</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Perşembe</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Cuma</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Cumartesi</th><td>10.00–20.00</td></tr>
+          <tr><th scope="row">Pazar</th><td>12.00–18.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="sar">Köşebaşı Kitabevi</footer>
+
+<script>
+// DEĞİŞTİRİN: ülke koduyla, boşluksuz WhatsApp numarası. Örnek biçim: 905XXXXXXXXX
+const WHATSAPP = "";
+
+const el = id => document.getElementById(id);
+
+// Raf
+const sirtlar = [...document.querySelectorAll(".sirt")];
+sirtlar.forEach(s => s.addEventListener("click", () => {
+  sirtlar.forEach(d => d.setAttribute("aria-pressed", d === s));
+  el("not-ad").textContent = s.dataset.ad;
+  el("not-yazar").textContent = s.dataset.yazar;
+  el("not-metin").textContent = s.dataset.not;
+}));
+el("bunu-sor").addEventListener("click", () => {
+  const s = document.querySelector('.sirt[aria-pressed="true"]');
+  el("tarif").value = `${s.dataset.ad} (${s.dataset.yazar}) sizde var mı?`;
+  el("sor").scrollIntoView();
+  el("tarif").focus({ preventScroll: true });
+});
+
+// Form
+el("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const tarif = el("tarif").value.trim();
+  const isim = el("isim").value.trim();
+  if (!tarif) {
+    el("sonuc").textContent = "Kitapla ilgili hatırladığınız bir şey yazın.";
+    el("tarif").focus();
+    return;
+  }
+  if (!WHATSAPP) {
+    el("sonuc").textContent = "WhatsApp numarası henüz eklenmedi, mesaj gönderilemedi.";
+    return;
+  }
+  const mesaj = `Merhaba, bir kitap arıyorum: ${tarif}` + (isim ? `\n${isim}` : "");
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mesaj)}`;
+});
+
+// Açık mı? Ziyaretçi nerede olursa olsun Türkiye saatine bakar.
+const satirlar = [...el("saatler").rows];
+const saatler = satirlar.map(r => {
+  const m = r.cells[1].textContent.match(/(\d{1,2})[.:](\d{2})\D+(\d{1,2})[.:](\d{2})/);
+  return m && { ac: +m[1] * 60 + +m[2], kapa: +m[3] * 60 + +m[4] };
+});
+const yaz = dk => `${String(Math.floor(dk / 60)).padStart(2, "0")}.${String(dk % 60).padStart(2, "0")}`;
+function durumuYaz() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Istanbul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const gun = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p.weekday);
+  const simdi = +p.hour * 60 + +p.minute;
+  satirlar.forEach((r, i) => r.classList.toggle("bugun", i === gun));
+  const b = saatler[gun];
+  let metin = "Şu an kapalıyız.";
+  if (b && simdi >= b.ac && simdi < b.kapa) {
+    metin = `Şu an açığız, kapanış ${yaz(b.kapa)}.`;
+  } else {
+    for (let i = 0; i <= 7; i++) {
+      const g = (gun + i) % 7, s = saatler[g];
+      if (!s || (i === 0 && simdi >= s.ac)) continue;
+      const ad = i === 0 ? "bugün" : i === 1 ? "yarın" : satirlar[g].cells[0].textContent.toLocaleLowerCase("tr");
+      metin = `Şu an kapalıyız, açılış ${ad} ${yaz(s.ac)}.`;
+      break;
+    }
+  }
+  if (el("durum").textContent !== metin) el("durum").textContent = metin;
+}
+durumuYaz();
+setInterval(durumuYaz, 60000);
+</script>
+</body>
+</html>

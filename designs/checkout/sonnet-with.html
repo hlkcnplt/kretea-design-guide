@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Understory Plant Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23f6b53c'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@400;700;800;900&family=Reddit+Sans:wght@400..800&display=swap">
+<style>
+:root {
+  --ground:#0f4a43; --ink:#fff5df; --main:#f6b53c; --on-main:#0f4a43; --second:#1c6359; --signal:#ff9a7a; --quiet:#bcd8cc;
+  --display:'Sansita','Gill Sans',Calibri,'Trebuchet MS',sans-serif;
+  --text:'Reddit Sans','Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after { box-sizing:border-box; }
+body,h1,h2,p,ul,fieldset,figure { margin:0; padding:0; }
+ul { list-style:none; }
+fieldset { border:0; min-width:0; }
+body { background:var(--ground); color:var(--ink); font-family:var(--text); font-size:1.0625rem; line-height:1.5; }
+svg { display:block; max-width:100%; }
+h1,h2,legend { font-family:var(--display); font-weight:800; line-height:1.05; text-wrap:balance; }
+a { color:inherit; text-underline-offset:.18em; }
+p { text-wrap:pretty; }
+:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:68px; padding:8px clamp(20px,4.5vw,72px); }
+.brand { font:900 1.75rem/1 var(--display); text-decoration:none; }
+header p { font-size:.9375rem; }
+
+main { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+.pay { padding:clamp(32px,4vw,64px) clamp(20px,4.5vw,72px) 72px; }
+.order { background:var(--main); color:var(--on-main); padding:clamp(32px,4vw,64px) clamp(20px,3.5vw,56px) 56px; }
+
+h1 { font-size:clamp(2.75rem,5vw,4.5rem); font-weight:900; }
+.shelf { margin:12px 0 8px; }
+.shelf svg { width:100%; height:auto; }
+.shelf g.plant.off { opacity:.18; }
+
+.items li { border-top:2px solid; padding:16px 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; align-items:center; }
+.name { font:800 clamp(1.5rem,2.4vw,2rem)/1.05 var(--display); }
+.price { font:800 clamp(1.5rem,2.4vw,2rem)/1 var(--display); text-align:right; font-variant-numeric:tabular-nums; }
+.note { font-size:.9375rem; }
+.qty { display:flex; align-items:center; justify-content:flex-end; }
+.qty button { width:44px; height:44px; border:2px solid var(--on-main); background:transparent; color:inherit; font:700 1.375rem/1 var(--text); cursor:pointer; border-radius:4px; }
+.qty button:hover:not(:disabled) { background:var(--on-main); color:var(--main); }
+.qty button:disabled { opacity:.35; cursor:default; }
+.qty output { min-width:40px; text-align:center; font-weight:800; }
+li.off .name, li.off .price { text-decoration:line-through; text-decoration-thickness:3px; }
+
+.sums { border-top:2px solid; padding-top:16px; }
+.sums div { display:flex; justify-content:space-between; gap:16px; font-variant-numeric:tabular-nums; }
+.sums .total { margin-top:12px; align-items:baseline; font:900 clamp(2.5rem,4.5vw,4rem)/1 var(--display); }
+.policy { margin-top:24px; font-size:.9375rem; }
+
+legend { font-size:clamp(1.75rem,3vw,2.5rem); padding:0; margin-bottom:20px; }
+fieldset + fieldset { margin-top:56px; }
+.fields { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
+.field { grid-column:1/-1; min-width:0; }
+.half { grid-column:span 3; }
+.third { grid-column:span 2; }
+.state { grid-column:span 1; }
+label.top { display:block; font-weight:700; font-size:.9375rem; margin-bottom:4px; }
+input:not([type=radio]):not([type=checkbox]), select {
+  width:100%; height:52px; padding:0 14px; border:3px solid var(--ink); border-radius:4px; background:var(--ink); color:#0f4a43; font:500 1.0625rem var(--text); }
+input:focus-visible, select:focus-visible { outline:3px solid var(--main); }
+input[aria-invalid=true], select[aria-invalid=true] { border-color:var(--signal); box-shadow:0 0 0 3px var(--signal); }
+.error { color:var(--signal); font-size:.9375rem; font-weight:700; margin-top:6px; }
+
+.choice { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:18px 12px; border-top:2px solid var(--quiet); cursor:pointer; }
+.choice:has(input:checked) { background:var(--second); }
+.choice input { width:22px; height:22px; margin:0; accent-color:var(--main); grid-row:span 2; }
+.choice strong { font:800 1.5rem/1.1 var(--display); }
+.choice b { font:800 1.5rem/1 var(--display); grid-row:span 2; grid-column:3; grid-row-start:1; white-space:nowrap; }
+.choice small { grid-column:2; font-size:.9375rem; color:var(--quiet); }
+.choice:has(input:checked) small { color:var(--ink); }
+.choice:has(input:disabled) { cursor:default; }
+.choice:has(input:disabled) strong, .choice:has(input:disabled) b { text-decoration:line-through; }
+
+.action { width:100%; margin-top:40px; min-height:64px; border:0; border-radius:4px; background:var(--main); color:var(--on-main); font:900 1.75rem/1.1 var(--display); cursor:pointer; padding:12px; }
+.action:hover:not(:disabled) { background:var(--ink); }
+.action:active:not(:disabled) { translate:0 2px; }
+.action:disabled { background:var(--second); color:var(--ink); cursor:default; }
+.after { margin-top:12px; font-size:.9375rem; color:var(--quiet); }
+#done { margin-top:16px; padding:16px; background:var(--ink); color:var(--on-main); font-weight:700; }
+[hidden] { display:none !important; }
+
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 40px; padding:40px clamp(20px,4.5vw,72px); background:#0a352f; font-size:.9375rem; }
+
+@media (max-width:860px) {
+  main { grid-template-columns:minmax(0,1fr); }
+  .order { order:-1; }
+  .half, .third, .state { grid-column:1/-1; }
+  header p { display:none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Understory</a>
+  <p>Questions about your order? <a href="mailto:hello@example.com">hello@example.com</a></p>
+</header>
+
+<main>
+  <form class="pay" id="form" method="dialog" novalidate>
+    <fieldset>
+      <legend>Where are they going?</legend>
+      <div class="fields">
+        <div class="field"><label class="top" for="email">Email for tracking</label><input id="email" type="email" autocomplete="email" required data-msg="Enter an email address, like name@example.com."></div>
+        <div class="field"><label class="top" for="nm">Full name</label><input id="nm" autocomplete="name" required data-msg="Enter the name for the box label."></div>
+        <div class="field"><label class="top" for="addr">Street address</label><input id="addr" autocomplete="address-line1" required data-msg="Enter a street address."></div>
+        <div class="field"><label class="top" for="apt">Apartment or suite (optional)</label><input id="apt" autocomplete="address-line2"></div>
+        <div class="field half"><label class="top" for="city">City</label><input id="city" autocomplete="address-level2" required data-msg="Enter a city."></div>
+        <div class="field state"><label class="top" for="state">State</label><input id="state" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}" required data-msg="2 letters."></div>
+        <div class="field third"><label class="top" for="zip">ZIP code</label><input id="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" required data-msg="Enter 5 digits."></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>When should they arrive?</legend>
+      <label class="choice"><input type="radio" name="ship" value="12" data-label="Standard shipping" checked><strong>Wednesday, Jan 6</strong><b>$12</b><small>Standard. Leaves our greenhouse Monday, Jan 4, so your plants don't sit in a depot over the holiday.</small></label>
+      <label class="choice"><input type="radio" name="ship" value="24" data-label="Express shipping"><strong>Wednesday, Dec 30</strong><b>$24</b><small>Express. Order by 1 p.m. Eastern on Tuesday, Dec 29.</small></label>
+      <label class="choice"><input type="radio" name="ship" value="0" data-label="Shop pickup"><strong>Pick up Tuesday, Dec 29</strong><b>Free</b><small>214 Alder Street, Portland, OR. Open 10 a.m. to 6 p.m.</small></label>
+      <label class="choice"><input type="checkbox" id="heat" checked><strong>Add a heat pack</strong><b>$4</b><small id="heatnote">Recommended if it will be below 45°F anywhere on the way.</small></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>How are you paying?</legend>
+      <div class="fields">
+        <div class="field"><label class="top" for="cc">Card number</label><input id="cc" autocomplete="cc-number" inputmode="numeric" pattern="[\d ]{15,23}" required data-msg="Enter the 15 or 16 digits on your card."></div>
+        <div class="field half"><label class="top" for="exp">Expires (MM/YY)</label><input id="exp" autocomplete="cc-exp" pattern="(0[1-9]|1[0-2])\s?/\s?\d{2}" required data-msg="Use MM/YY, like 08/28."></div>
+        <div class="field half"><label class="top" for="cvc">Security code</label><input id="cvc" autocomplete="cc-csc" inputmode="numeric" pattern="\d{3,4}" required data-msg="Enter the 3 or 4 digit code."></div>
+      </div>
+    </fieldset>
+
+    <button class="action" id="buy" type="submit">Place order for $120.86</button>
+    <p class="after">Your card is charged when you place the order.</p>
+    <p id="done" role="status" hidden>The form checks out. This is a design preview, so no order was placed and no card was charged.</p>
+  </form>
+
+  <section class="order" aria-labelledby="title">
+    <h1 id="title">Your 3 plants</h1>
+    <figure class="shelf">
+      <svg viewBox="0 0 600 380" role="img" aria-label="A monstera, a snake plant and a golden pothos standing on a shelf">
+        <defs>
+          <mask id="cuts" maskUnits="userSpaceOnUse" x="-70" y="-80" width="140" height="160">
+            <rect x="-70" y="-80" width="140" height="160" fill="#fff"/>
+            <g stroke="#000" stroke-width="9" stroke-linecap="round">
+              <path d="M-70-24L-24-10M-70 10L-22 18M-60 44L-18 38M70-24L24-10M70 10L22 18M60 44L18 38"/>
+            </g>
+          </mask>
+          <g id="mleaf"><g mask="url(#cuts)"><path d="M0-52C22-76 66-52 60-6 55 34 24 58 0 72-24 58-55 34-60-6-66-52-22-76 0-52Z" fill="#0f4a43"/><path d="M0-52C22-76 66-52 60-6 55 34 24 58 0 72Z" fill="#1c6359"/></g><path d="M0-50V66" stroke="#fff5df" stroke-width="3" fill="none"/></g>
+        </defs>
+
+        <g class="plant" data-art="0">
+          <path d="M150 270C140 200 105 170 80 150M155 270C155 180 160 130 165 90M165 270C180 200 215 180 245 160" fill="none" stroke="#0f4a43" stroke-width="7"/>
+          <use href="#mleaf" transform="translate(78 140) rotate(-42)"/>
+          <use href="#mleaf" transform="translate(168 78) rotate(4) scale(1.08)"/>
+          <use href="#mleaf" transform="translate(240 158) rotate(48) scale(.9)"/>
+          <path d="M90 258H220L202 358H108Z" fill="#b8482b"/><path d="M170 258H220L202 358H158Z" fill="#96361f"/><rect x="80" y="246" width="150" height="24" rx="4" fill="#b8482b"/>
+        </g>
+
+        <g class="plant" data-art="1">
+          <g fill="#0f4a43" stroke="#fff5df" stroke-width="5">
+            <path d="M345 290C310 230 315 170 322 120 355 170 370 220 365 290Z"/>
+            <path d="M370 290C385 210 405 150 430 115 432 180 420 240 395 290Z"/>
+            <path d="M352 290C345 190 355 110 372 50 395 120 395 200 385 290Z"/>
+          </g>
+          <path d="M360 120l22 10M356 165l28-8M358 205l26 12M322 180l22 12M400 190l20 6" stroke="#f6b53c" stroke-width="5" fill="none"/>
+          <path d="M320 285H420L408 358H332Z" fill="#fff5df"/><path d="M382 285H420L408 358H372Z" fill="#e8d9b4"/><rect x="313" y="276" width="114" height="18" rx="4" fill="#fff5df"/>
+        </g>
+
+        <g class="plant" data-art="2">
+          <path d="M510 300C470 250 440 290 450 340M515 300C560 250 590 300 572 372M510 300C505 260 520 245 525 225" fill="none" stroke="#0f4a43" stroke-width="5"/>
+          <g fill="#1c6359">
+            <path id="h" d="M0-8C12-24 34-8 0 24-34-8-12-24 0-8Z" transform="translate(525 225) rotate(12) scale(1.2)"/>
+            <path d="M478 248c14-24 44-4 6 32-40-22-24-52-6-32ZM540 254c24-20 46 10-2 30-30-32-10-48 2-30ZM448 318c14-20 40-2 4 30-36-22-20-48-4-30ZM576 326c14-20 40-2 4 30-36-22-20-48-4-30Z"/>
+          </g>
+          <path d="M468 298H556L544 358H480Z" fill="#b8482b"/><path d="M524 298H556L544 358H514Z" fill="#96361f"/><rect x="462" y="290" width="100" height="16" rx="4" fill="#b8482b"/>
+          <path d="M571 340c14-20 40-2 4 30-36-22-20-48-4-30Z" fill="#0f4a43"/>
+        </g>
+        <rect x="20" y="358" width="535" height="8" fill="#0f4a43"/>
+      </svg>
+    </figure>
+
+    <ul class="items">
+      <li data-price="48"><span class="name">Monstera deliciosa</span><span class="price">$48</span><span class="note">6-inch terracotta pot. Bright, indirect light.</span><span class="qty" data-name="Monstera deliciosa"></span></li>
+      <li data-price="32"><span class="name">Snake plant</span><span class="price">$32</span><span class="note">4-inch cream pot. Fine in low light.</span><span class="qty" data-name="Snake plant"></span></li>
+      <li data-price="18"><span class="name">Golden pothos</span><span class="price">$18</span><span class="note">4-inch terracotta pot. Trails as it grows.</span><span class="qty" data-name="Golden pothos"></span></li>
+    </ul>
+
+    <div class="sums" aria-live="polite">
+      <div><span>Plants</span><span id="sub">$98.00</span></div>
+      <div><span id="shiplabel">Standard shipping</span><span id="shipcost">$12.00</span></div>
+      <div id="heatrow"><span>Heat pack</span><span>$4.00</span></div>
+      <div><span>Estimated tax (7%)</span><span id="tax">$6.86</span></div>
+      <div class="total"><span>Total</span><span id="total">$120.86</span></div>
+    </div>
+    <p class="policy">Arrived broken or frozen? Email a photo within 7 days and we'll send a new plant.</p>
+  </section>
+</main>
+
+<footer>
+  <span class="brand">Understory</span>
+  <span>214 Alder Street, Portland, OR</span>
+  <a href="mailto:hello@example.com">hello@example.com</a>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toFixed(2);
+const items = [...document.querySelectorAll('.items li')];
+const qty = items.map(() => 1);
+
+items.forEach((li, i) => {
+  const box = li.querySelector('.qty'), n = box.dataset.name;
+  box.innerHTML = `<button type="button" aria-label="One fewer ${n}">−</button><output aria-label="Quantity of ${n}">1</output><button type="button" aria-label="One more ${n}">+</button>`;
+  const [less, more] = box.querySelectorAll('button');
+  less.onclick = () => { qty[i]--; update(); };
+  more.onclick = () => { qty[i]++; update(); };
+});
+
+function update() {
+  items.forEach((li, i) => {
+    const [less, more] = li.querySelectorAll('button');
+    li.querySelector('output').textContent = qty[i];
+    less.disabled = qty[i] === 0;
+    more.disabled = qty[i] === 9;
+    li.classList.toggle('off', qty[i] === 0);
+    document.querySelector(`[data-art="${i}"]`).classList.toggle('off', qty[i] === 0);
+  });
+  const count = qty.reduce((a, b) => a + b, 0);
+  const sub = items.reduce((a, li, i) => a + qty[i] * li.dataset.price, 0);
+  const way = document.querySelector('[name=ship]:checked');
+  const pickup = way.dataset.label === 'Shop pickup';
+  $('heat').disabled = pickup;
+  $('heatnote').textContent = pickup ? 'Not needed for shop pickup.' : 'Recommended if it will be below 45°F anywhere on the way.';
+  const heat = !pickup && $('heat').checked && count ? 4 : 0;
+  const ship = count ? +way.value : 0;
+  const tax = Math.round(sub * 7) / 100;   // tax on plants only
+  const total = sub + ship + heat + tax;
+  $('title').textContent = count ? `Your ${count === 1 ? 'plant' : count + ' plants'}` : 'Your cart is empty';
+  $('sub').textContent = money(sub);
+  $('shiplabel').textContent = way.dataset.label;
+  $('shipcost').textContent = money(ship);
+  $('heatrow').hidden = !heat;
+  $('tax').textContent = money(tax);
+  $('total').textContent = money(total);
+  $('buy').disabled = !count;
+  $('buy').textContent = count ? `Place order for ${money(total)}` : 'Add a plant to order';
+  $('done').hidden = true;
+}
+
+const form = $('form');
+function check(el) {
+  const ok = el.checkValidity();
+  let msg = el.parentNode.querySelector('.error');
+  if (ok) { msg?.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+  else {
+    if (!msg) { msg = document.createElement('p'); msg.className = 'error'; msg.id = el.id + '-error'; el.after(msg); }
+    msg.textContent = el.dataset.msg;
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', msg.id);
+  }
+  return ok;
+}
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('[required]')].filter(el => !check(el));
+  $('done').hidden = !!bad.length;
+  bad[0]?.focus();
+});
+form.addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid')) check(e.target); });
+form.addEventListener('change', e => { if (e.target.matches('[type=radio],[type=checkbox]')) update(); });
+update();
+</script>
+</body>
+</html>

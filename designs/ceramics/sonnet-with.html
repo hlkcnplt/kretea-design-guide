@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Lane Museum of Ceramics, Alder Falls</title>
+<meta name="description" content="A small museum of pots, jars and bowls. Open Wednesday to Sunday at 18 Kiln Lane, Alder Falls.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M11 3h10l-1 5c6 3 8 7 8 11 0 5-3 8-6 10H10c-3-2-6-5-6-10 0-4 2-8 8-11z' fill='%236a3f6e'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,300..800&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+:root {
+  --ground:#f1ecf3; --ink:#291c30; --main:#6a3f6e; --on-main:#f1ecf3; --second:#c6a9be; --signal:#23694a; --on-signal:#f1ecf3;
+  --display:'Texturina','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --text:'STIX Two Text','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --edge:clamp(20px,5vw,80px);
+}
+*,*::before,*::after { box-sizing:border-box; }
+body,h1,h2,h3,p,ul,ol,figure,dl,dd { margin:0; }
+ul,ol { padding:0; list-style:none; }
+svg { display:block; max-width:100%; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { background:var(--ground); color:var(--ink); font-family:var(--text); font-size:1.125rem; line-height:1.5; }
+h1,h2,h3 { font-family:var(--display); font-weight:600; letter-spacing:-0.015em; line-height:1.02; text-wrap:balance; }
+h1 { font-size:clamp(3rem,7vw,7rem); }
+h2 { font-size:clamp(2rem,4vw,3.5rem); }
+h3 { font-size:1.375rem; line-height:1.15; }
+p { text-wrap:pretty; max-width:58ch; }
+a { color:inherit; text-underline-offset:.18em; }
+a:hover { text-decoration-thickness:3px; }
+:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.nowrap { white-space:nowrap; }
+.section { padding:clamp(56px,8vw,128px) var(--edge); }
+
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 24px; padding:12px var(--edge); border-bottom:1px solid var(--ink); }
+.brand { font-family:var(--display); font-weight:800; font-size:1.25rem; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:0 28px; }
+nav a { padding:8px 0; }
+
+/* First view: words and one enlarged pot */
+.hero { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,6fr); }
+.hero-words { padding:clamp(40px,6vw,88px) var(--edge); align-self:center; }
+.hero-words > p { font-size:1.25rem; margin-top:24px; max-width:38ch; }
+.status { margin-top:32px; font-weight:700; font-size:1.25rem; }
+.action { display:inline-block; margin-top:16px; padding:.8em 1.4em; background:var(--signal); color:var(--on-signal); font-weight:700; text-decoration:none; }
+.action:hover { background:var(--ink); }
+.action:active { translate:0 1px; }
+.plate { background:var(--second); padding:32px clamp(20px,3vw,48px); display:flex; flex-direction:column; justify-content:center; gap:16px; }
+.plate > svg { width:100%; height:auto; max-height:640px; }
+.plate figcaption h2 { font-size:1.5rem; font-style:italic; }
+.plate ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 24px; margin-top:12px; font-size:1rem; line-height:1.35; }
+.plate li { display:grid; grid-template-columns:1.5em minmax(0,1fr); }
+.plate li b { font-family:var(--display); }
+
+/* Specimen drawer: every pot on one scale */
+.section-head { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px 48px; align-items:end; margin-bottom:56px; }
+.drawer { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:48px 0; }
+.drawer li { display:flex; flex-direction:column; }
+.drawer svg { width:100%; height:auto; border-bottom:2px solid var(--ink); }
+.drawer .label { padding:12px 12px 0 0; font-size:1rem; line-height:1.35; }
+.drawer h3 { font-style:italic; font-size:1.2rem; margin:2px 0 4px; }
+.num { font-family:var(--display); font-weight:800; color:var(--main); }
+.scale { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:32px; }
+.scale svg { width:100%; height:auto; }
+.scale p { grid-column:2 / -1; align-self:center; font-size:1rem; padding-left:12px; }
+
+/* Glaze test tiles */
+.glazes { background:var(--ink); color:var(--ground); }
+.glazes h2 { max-width:18ch; }
+.glazes > p { margin-top:20px; }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:56px calc(-1 * var(--edge)) 0; }
+.tiles li { min-height:340px; padding:28px clamp(20px,2.5vw,36px); display:flex; flex-direction:column; justify-content:flex-end; }
+.tiles h3 { font-size:clamp(1.75rem,2.6vw,2.5rem); margin-bottom:8px; }
+.tiles p { font-size:1.0625rem; }
+.copper { background:#23694a; color:#fff; }
+.iron { background:#a9c3ae; color:#291c30; }
+.cobalt { background:#213f8f; color:#fff; }
+.manganese { background:#6a3f6e; color:#fff; }
+
+/* Program */
+.program { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:40px 64px; align-items:start; }
+.program > * { min-width:0; }
+.program > div > p { margin-top:20px; }
+.events li { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,7fr) auto; gap:4px 24px; align-items:baseline; padding:24px 0; border-top:2px solid var(--ink); }
+.events time { font-family:var(--display); font-size:1.5rem; font-weight:300; white-space:nowrap; }
+.events p { font-size:1rem; margin-top:4px; }
+.events .price { font-weight:700; white-space:nowrap; }
+
+/* Visit */
+.visit { background:var(--main); color:var(--on-main); display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:56px 72px; }
+.visit > * { min-width:0; }
+.visit h3 { margin:40px 0 8px; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+th,td { padding:9px 0; border-bottom:1px solid var(--second); text-align:left; font-weight:400; vertical-align:baseline; }
+td { text-align:right; padding-left:16px; }
+.floor svg { width:100%; height:auto; }
+.floor p { margin-top:16px; }
+
+footer { padding:clamp(48px,7vw,96px) var(--edge) 32px; }
+.footer-name { font-family:var(--display); font-weight:300; font-size:clamp(3.5rem,13vw,12rem); line-height:.95; letter-spacing:-0.03em; max-width:none; }
+.footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px 48px; margin-top:32px; padding-top:24px; border-top:2px solid var(--ink); }
+.footer-row a { display:inline-block; padding:4px 0; }
+
+@media (max-width:1100px) {
+  .drawer,.scale { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:860px) {
+  .hero,.section-head,.program,.visit { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:600px) {
+  .drawer,.scale { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .scale p { grid-column:2; }
+  .tiles { grid-template-columns:minmax(0,1fr); }
+  .tiles li { min-height:240px; }
+  .plate ol { grid-template-columns:minmax(0,1fr); }
+  .events li { grid-template-columns:minmax(0,1fr) auto; }
+  .events li > div { grid-column:1 / -1; grid-row:2; }
+  .action { display:block; text-align:center; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">Kiln Lane Museum of Ceramics</a>
+  <nav aria-label="Main">
+    <a href="#collection">Collection</a>
+    <a href="#glazes">Glazes</a>
+    <a href="#program">What’s on</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-words">
+    <h1>Pots people actually used</h1>
+    <p>Jars, jugs and bowls from kitchens, cellars and tables, shown in three rooms of a former pottery in Alder Falls.</p>
+    <p class="status" id="status">Open Wednesday to Sunday, from <span class="nowrap">10 a.m.</span></p>
+    <a class="action" href="#visit">See hours and admission</a>
+  </div>
+
+  <figure class="plate">
+    <svg viewBox="0 0 520 620" role="img" aria-label="A tall stoneware storage jar, 16 inches high, with a green glaze that stops above the bare foot. Four parts are numbered: rim, handle, glaze drip and foot.">
+      <ellipse cx="270" cy="582" rx="190" ry="14" fill="#291c30" opacity=".18"/>
+      <path d="M205 62H335L326 110C408 140 448 215 444 300C440 415 385 500 360 578H180C155 500 100 415 96 300C92 215 132 140 214 110Z" fill="#b98a68"/>
+      <path d="M205 62H335L326 110C408 140 448 215 444 300C441 380 418 440 392 500C376 494 368 470 352 472C336 475 340 528 322 530C304 532 308 470 288 468C262 466 254 494 226 490C200 486 196 464 172 478C160 486 156 494 147 498C122 440 99 378 96 300C92 215 132 140 214 110Z" fill="#23694a"/>
+      <path d="M335 62L326 110C408 140 448 215 444 300C440 415 385 500 360 578H318C366 480 404 400 402 300C400 210 366 150 296 112L300 62Z" fill="#291c30" opacity=".22"/>
+      <path d="M140 260C142 208 166 172 205 150" fill="none" stroke="#f1ecf3" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+      <rect x="194" y="50" width="152" height="22" rx="10" fill="#174a34"/>
+      <path d="M128 208C76 194 70 270 110 280M412 208C464 194 470 270 430 280" fill="none" stroke="#174a34" stroke-width="20" stroke-linecap="round"/>
+      <!-- height -->
+      <path d="M40 50V578M28 50H52M28 578H52" stroke="#291c30" stroke-width="2" fill="none"/>
+      <rect x="10" y="300" width="62" height="34" fill="#c6a9be"/>
+      <text x="41" y="324" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="22" fill="#291c30">16 in</text>
+      <!-- numbered leaders -->
+      <path d="M346 60L468 44M436 218L478 160M322 522L462 470M352 564L464 570" stroke="#291c30" stroke-width="2" fill="none"/>
+      <g fill="#291c30"><circle cx="482" cy="42" r="20"/><circle cx="484" cy="144" r="20"/><circle cx="478" cy="464" r="20"/><circle cx="482" cy="570" r="20"/></g>
+      <g fill="#f1ecf3" font-family="Texturina, Georgia, serif" font-size="22" font-weight="700" text-anchor="middle"><text x="482" y="50">1</text><text x="484" y="152">2</text><text x="478" y="472">3</text><text x="482" y="578">4</text></g>
+    </svg>
+    <figcaption>
+      <h2>Storage jar, no. 1</h2>
+      <ol>
+        <li><b>1</b><span>A thick rim, for tying down a cloth cover</span></li>
+        <li><b>2</b><span>Two handles, set where the weight balances</span></li>
+        <li><b>3</b><span>Glaze that ran and stopped in the kiln</span></li>
+        <li><b>4</b><span>A bare foot, so the jar did not stick to the shelf</span></li>
+      </ol>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="section" id="collection">
+  <div class="section-head">
+    <h2>Twelve pots, drawn to the same scale</h2>
+    <p>Start with these when you visit. The smallest fits in one hand. The largest needs both arms.</p>
+  </div>
+
+  <!-- All drawings share one viewBox: 10 units = 1 inch, floor at y=200 -->
+  <ul class="drawer">
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-30 40H30L27 56C55 66 62 92 60 115C58 150 40 175 34 200H-34C-40 175-58 150-60 115C-62 92-55 66-27 56Z" fill="#23694a"/><rect x="-34" y="40" width="68" height="8" rx="4" fill="#174a34"/><path d="M-50 75C-68 72-68 98-56 100M50 75C68 72 68 98 56 100" fill="none" stroke="#174a34" stroke-width="7"/></svg>
+      <div class="label"><span class="num">1</span><h3>Storage jar</h3>Stoneware, about 1870<br>16 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-18 60H16L32 52L22 74C20 84 20 88 26 96C44 112 50 132 46 156C43 178 32 188 30 200H-30C-32 188-46 176-46 150C-46 122-30 104-18 94Z" fill="#a9654a"/><path d="M-19 72C-62 70-66 130-44 140" fill="none" stroke="#a9654a" stroke-width="9"/><path d="M-45 140C-20 150 20 134 46 146" fill="none" stroke="#f1ecf3" stroke-width="5"/></svg>
+      <div class="label"><span class="num">2</span><h3>Cider jug</h3>Earthenware, about 1840<br>14.8 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-14 80H14C10 92 8 100 16 110C40 124 44 150 36 170C30 186 20 190 24 200H-24C-20 190-30 186-36 170C-44 150-40 124-16 110C-8 100-10 92-14 80Z" fill="#213f8f"/><path d="M-32 138Q0 124 32 138M-35 156Q0 170 35 156" fill="none" stroke="#f1ecf3" stroke-width="4"/></svg>
+      <div class="label"><span class="num">3</span><h3>Bottle vase</h3>Porcelain, about 1910<br>12 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-48 112H48V188Q48 200 36 200H-36Q-48 200-48 188Z" fill="#b98a68"/><rect x="-52" y="104" width="104" height="14" rx="3" fill="#8a5f45"/><path d="M-30 104Q0 82 30 104Z" fill="#8a5f45"/><circle cy="90" r="6" fill="#8a5f45"/><path d="M-48 140H48M-48 176H48" stroke="#213f8f" stroke-width="6"/></svg>
+      <div class="label"><span class="num">4</span><h3>Butter crock</h3>Stoneware, about 1890<br>11.6 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-32 138C-52 150-50 188-26 200H26C50 188 52 150 32 138Z" fill="#6a3f6e"/><path d="M-30 140Q0 118 30 140Z" fill="#4d2c51"/><circle cy="124" r="7" fill="#4d2c51"/><path d="M38 162L64 132L68 136L46 180Z" fill="#6a3f6e"/><path d="M-40 150C-68 146-68 188-38 184" fill="none" stroke="#6a3f6e" stroke-width="8"/></svg>
+      <div class="label"><span class="num">5</span><h3>Teapot</h3>Earthenware, about 1930<br>8.3 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-64 144H64C60 172 40 188 26 191V200H-26V191C-40 188-60 172-64 144Z" fill="#b98a68"/><path d="M-64 144H64L62 154Q0 166-62 154Z" fill="#f7f3ea"/><path d="M-50 168Q-37 180-24 170T2 172T28 170T50 167" fill="none" stroke="#f7f3ea" stroke-width="5"/></svg>
+      <div class="label"><span class="num">6</span><h3>Mixing bowl</h3>Earthenware, about 1900<br>5.6 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-30 110H24L36 102L30 120C34 150 40 175 34 200H-34C-40 175-32 140-30 110Z" fill="#a9c3ae"/><path d="M-32 126C-60 124-62 174-35 178" fill="none" stroke="#a9c3ae" stroke-width="8"/></svg>
+      <div class="label"><span class="num">7</span><h3>Milk pitcher</h3>Stoneware, about 1950<br>9.8 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-26 126H26V134C46 142 46 190 26 200H-26C-46 190-46 142-26 134Z" fill="#291c30"/><rect x="-30" y="118" width="60" height="10" rx="3" fill="#6a3f6e"/></svg>
+      <div class="label"><span class="num">8</span><h3>Spice jar</h3>Stoneware, about 1960<br>8.2 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-30 150H30V194Q30 200 24 200H-24Q-30 200-30 194Z" fill="#213f8f"/><path d="M30 160C52 156 52 190 30 188" fill="none" stroke="#213f8f" stroke-width="7"/><path d="M-30 162H30" stroke="#f1ecf3" stroke-width="4"/></svg>
+      <div class="label"><span class="num">9</span><h3>Mug</h3>Stoneware, about 1975<br>5 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-64 182H64L40 196H-40Z" fill="#f7f3ea" stroke="#213f8f" stroke-width="3"/><path d="M-30 196H30V200H-30Z" fill="#213f8f"/></svg>
+      <div class="label"><span class="num">10</span><h3>Serving plate, side view</h3>Porcelain, about 1920<br>1.8 in high</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-28 170H28C27 186 18 194 14 195V200H-14V195C-18 194-27 186-28 170Z" fill="#6f8f78"/></svg>
+      <div class="label"><span class="num">11</span><h3>Tea bowl</h3>Stoneware, about 1980<br>3 in</div>
+    </li>
+    <li>
+      <svg viewBox="-70 0 140 200" aria-hidden="true"><path d="M-22 176H22L16 200H-16Z" fill="#a9654a"/><path d="M-24 172H24V178H-24Z" fill="#8a5f45"/></svg>
+      <div class="label"><span class="num">12</span><h3>Flowerpot</h3>Earthenware, about 1950<br>2.8 in</div>
+    </li>
+  </ul>
+
+  <div class="scale">
+    <svg viewBox="-70 0 140 30" role="img" aria-label="Scale bar, 6 inches"><path d="M-30 4V16M30 4V16M-30 10H30" stroke="#291c30" stroke-width="2" fill="none"/><rect x="-30" y="7" width="30" height="6" fill="#291c30"/></svg>
+    <p>This bar is 6 inches at the scale of the drawings.</p>
+  </div>
+</section>
+
+<section class="section glazes" id="glazes">
+  <h2>Four metals make most of the color you’ll see</h2>
+  <p>A glaze is a thin coat of glass. A little metal oxide in the mix, and the air inside the kiln, decide what color comes out.</p>
+  <ul class="tiles">
+    <li class="copper"><h3>Copper</h3><p>Green when the kiln has plenty of air. Starved of air, it can turn deep red.</p></li>
+    <li class="iron"><h3>Iron</h3><p>A trace gives the soft gray-green of celadon in a smoky kiln. More gives amber, brown and black.</p></li>
+    <li class="cobalt"><h3>Cobalt</h3><p>A very strong blue. A small amount goes a long way, which suits brushed decoration.</p></li>
+    <li class="manganese"><h3>Manganese</h3><p>Purples and browns, like the color of this tile.</p></li>
+  </ul>
+</section>
+
+<section class="section program" id="program">
+  <div>
+    <h2>What’s on this winter</h2>
+    <p>To reserve a place, call <a class="nowrap" href="tel:+15555550142">(555) 555-0142</a> during opening hours. Admission is included in every price.</p>
+  </div>
+  <ul class="events">
+    <li><time datetime="2027-01-09">Sat, Jan 9</time><div><h3>Handle the collection</h3><p>11 a.m. to noon. Pick up real pots with a curator beside you. Ages 8 and up.</p></div><span class="price">$12</span></li>
+    <li><time datetime="2027-01-16">Sat, Jan 16</time><div><h3>Pinch a bowl</h3><p>1 to 3 p.m. A first clay class, 10 places. Collect your fired bowl about four weeks later.</p></div><span class="price">$40</span></li>
+    <li><time datetime="2027-01-21">Thu, Jan 21</time><div><h3>Evening talk: reading the bottom of a pot</h3><p>6:30 p.m. What stamps, scars and bare clay can tell you. Bring one of yours.</p></div><span class="price">$10</span></li>
+    <li><time datetime="2026-10-14">Until Mar 28</time><div><h3>Thrown, coiled, pressed</h3><p>An exhibition on three ways to shape clay, in Room 3.</p></div><span class="price">Included</span></li>
+  </ul>
+</section>
+
+<section class="section visit" id="visit">
+  <div>
+    <h2>18 Kiln Lane, Alder Falls</h2>
+    <p style="margin-top:20px">Allow about an hour. The entrance and all three rooms are on one level, with no steps.</p>
+    <h3>Hours</h3>
+    <table>
+      <tr><th scope="row">Wednesday, Friday to Sunday</th><td class="nowrap">10 to 5</td></tr>
+      <tr><th scope="row">Thursday</th><td class="nowrap">10 to 8</td></tr>
+      <tr><th scope="row">Monday and Tuesday</th><td>Closed</td></tr>
+      <tr><th scope="row">January 1</th><td>Closed</td></tr>
+    </table>
+    <h3>Admission</h3>
+    <table>
+      <tr><th scope="row">Adults</th><td>$8</td></tr>
+      <tr><th scope="row">Seniors 65+ and students</th><td>$5</td></tr>
+      <tr><th scope="row">Under 18</th><td>Free</td></tr>
+      <tr><th scope="row">Thursday after 5 p.m.</th><td>Pay what you wish</td></tr>
+    </table>
+  </div>
+
+  <figure class="floor">
+    <svg viewBox="0 0 600 520" role="img" aria-label="Floor plan. Enter from Kiln Lane into the front desk and shop. Room 1, kitchen and cellar pots, is to the left. Room 2, table wares, is behind it. Room 3, the exhibition, is to the right.">
+      <g fill="#f1ecf3" stroke="#291c30" stroke-width="6">
+        <path d="M20 20H330V220H20Z"/><path d="M20 220H330V440H20Z"/><path d="M330 20H580V300H330Z"/><path d="M330 300H580V440H330Z" fill="#c6a9be"/>
+      </g>
+      <path d="M135 220H215M330 325V395M420 300H500" stroke="#f1ecf3" stroke-width="10"/>
+      <path d="M420 440H500" stroke="#c6a9be" stroke-width="10"/>
+      <path d="M460 505V455M444 473L460 455L476 473" stroke="#f1ecf3" stroke-width="6" fill="none"/>
+      <g fill="#291c30" font-family="STIX Two Text, Georgia, serif" font-size="25" text-anchor="middle">
+        <text x="175" y="110">Room 2</text><text x="175" y="142">Table wares</text>
+        <text x="175" y="325">Room 1</text><text x="175" y="357">Kitchen and cellar</text>
+        <text x="455" y="150">Room 3</text><text x="455" y="182">Exhibition</text>
+        <text x="455" y="380">Desk and shop</text>
+      </g>
+      <text x="425" y="495" text-anchor="end" fill="#f1ecf3" font-family="STIX Two Text, Georgia, serif" font-size="25">Enter from Kiln Lane</text>
+    </svg>
+    <p>Free parking is behind the building. Strollers and wheelchairs fit through every doorway.</p>
+  </figure>
+</section>
+
+</main>
+
+<footer>
+  <p class="footer-name">Kiln Lane</p>
+  <div class="footer-row">
+    <p>Kiln Lane Museum of Ceramics<br>18 Kiln Lane, Alder Falls</p>
+    <p><a href="tel:+15555550142">(555) 555-0142</a><br><a href="mailto:hello@kilnlane.example">hello@kilnlane.example</a></p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+// Today's opening status, in the museum's time zone (assumed US Eastern).
+(function () {
+  var p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone:'America/New_York', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', hourCycle:'h23' })
+    .formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; });
+  var today = Date.UTC(p.year, p.month - 1, p.day);
+  var names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function info(t) {
+    var d = new Date(t), w = d.getUTCDay(), m = d.getUTCMonth(), n = d.getUTCDate();
+    var closed = w === 1 || w === 2 || (m === 0 && n === 1) || (m === 11 && n === 25);
+    return { day: names[w], closed: closed, shut: w === 4 ? 20 : 17 };
+  }
+  var now = info(today), text;
+  function time(h) { return (h - 12) + ' p.m.'; }
+  if (!now.closed && p.hour < 10) text = 'Opens today at 10 a.m.';
+  else if (!now.closed && p.hour < now.shut) text = 'Open now, until ' + time(now.shut);
+  else {
+    var i = 1;
+    while (info(today + i * 864e5).closed) i++;
+    text = 'Closed now. Opens ' + (i === 1 ? 'tomorrow' : info(today + i * 864e5).day) + ' at 10 a.m.';
+  }
+  document.getElementById('status').textContent = text;
+})();
+</script>
+</body>
+</html>

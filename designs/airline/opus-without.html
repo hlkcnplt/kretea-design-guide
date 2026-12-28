@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>Tamarack Air: Q3 2026 board results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Palette follows FAA sectional charts: blue ink, magenta ink, green land tint.
+   Magenta always marks a result that is hurting profit. */
+:root{--blue:#17376b;--magenta:#ab1a62;--land:#dbe8dc;--ink:#14213a;--soft:#505e76;--rule:#c9d1dc;--pale:#a9b8cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:1600px;margin:0 auto;background:#fff;color:var(--ink);font-family:"Libre Franklin","Franklin Gothic Book",Arial,sans-serif;font-size:22px;line-height:1.4;font-variant-numeric:tabular-nums}
+.slide{position:relative;width:1600px;height:900px;overflow:hidden;background:#fff;padding:64px 80px;break-after:page}
+.slide+.slide{box-shadow:inset 0 1px 0 var(--rule)}
+.slide:last-child{break-after:auto}
+h1,h2{color:var(--blue);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:48px;line-height:1.14;max-width:1300px}
+h3{font-size:24px;line-height:1.3;font-weight:600;color:var(--blue)}
+.body{position:absolute;left:80px;right:80px;top:226px}
+footer{position:absolute;left:80px;right:80px;bottom:36px;display:flex;justify-content:space-between;font-size:18px;color:var(--soft)}
+svg{display:block;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:12px 0 12px 18px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:20px;font-weight:500;color:var(--soft);border-bottom:2px solid var(--blue)}
+tbody th{font-weight:400}
+.now{font-weight:700}
+.bad{color:var(--magenta);font-weight:600}
+.soft{color:var(--soft)}
+
+/* 1 cover */
+.cover{background:var(--land)}
+.cover svg{position:absolute;inset:0}
+.cover .words{position:absolute;left:80px;top:250px;width:640px}
+.cover h1{font-size:88px;line-height:1.02;letter-spacing:-.035em}
+.cover .words p{font-size:28px;line-height:1.4;margin-top:32px;max-width:560px}
+.brand{position:absolute;left:80px;top:64px;font-size:28px;font-weight:700;color:var(--blue)}
+.cover footer{color:var(--ink)}
+
+/* 2 results */
+.results{display:grid;grid-template-columns:480px 1fr;gap:88px}
+.growth{margin-top:26px}
+.growth div{margin-bottom:26px}
+.growth p{display:flex;justify-content:space-between;margin-bottom:8px}
+.growth b{font-size:28px;line-height:1}
+.growth i{display:block;height:36px;background:var(--pale)}
+.growth .hot i{background:var(--magenta)}
+.growth .hot b{color:var(--magenta)}
+
+/* 4 network */
+.network{display:grid;grid-template-columns:1040px 1fr;gap:40px}
+.network aside p{margin-top:24px}
+.network td,.network th{padding-left:8px}
+
+/* 5 operations */
+.ops{display:grid;grid-template-columns:900px 1fr;gap:80px}
+.ops aside p{margin-top:28px}
+
+/* 6 decisions */
+.ask{display:grid;grid-template-columns:900px 1fr;gap:80px}
+.ask ol{list-style:none;border-top:2px solid var(--blue)}
+.ask li{display:grid;grid-template-columns:1fr 190px;gap:40px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.ask li p{margin-top:6px}
+.ask .gain{text-align:right}
+.ask .gain b{display:block;font-size:36px;line-height:1.1;color:var(--blue)}
+.ask .gain span{font-size:18px;color:var(--soft)}
+.ask aside p{margin-top:24px}
+.ask aside h3+table{margin-top:4px}
+
+@page{size:1600px 900px;margin:0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Routes at true relative position from the Minneapolis hub (652,232). Width shows size of profit or loss. -->
+    <g id="routes" fill="none" stroke-linecap="round">
+      <g stroke="#17376b">
+        <path d="M652 232L40 181" stroke-width="7"/>
+        <path d="M652 232L256 280" stroke-width="6"/>
+        <path d="M652 232L350 125" stroke-width="5.2"/>
+        <path d="M652 232L508 119" stroke-width="4.6"/>
+        <path d="M652 232L544 436" stroke-width="4.2"/>
+        <path d="M652 232L634 425" stroke-width="3.6"/>
+        <path d="M652 232L512 306" stroke-width="3.2"/>
+        <path d="M652 232L806 334" stroke-width="2.6"/>
+        <path d="M652 232L492 59" stroke-width="2"/>
+      </g>
+      <g stroke="#ab1a62">
+        <path d="M652 232L884 150" stroke-width="2.4"/>
+        <path d="M652 232L856 255" stroke-width="2.2"/>
+        <path d="M652 232L802 191" stroke-width="2"/>
+        <path d="M652 232L696 125" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="cities">
+      <g fill="#17376b">
+        <circle cx="40" cy="181" r="7"/><circle cx="256" cy="280" r="7"/><circle cx="350" cy="125" r="7"/>
+        <circle cx="508" cy="119" r="7"/><circle cx="544" cy="436" r="7"/><circle cx="634" cy="425" r="7"/>
+        <circle cx="512" cy="306" r="7"/><circle cx="806" cy="334" r="7"/><circle cx="492" cy="59" r="7"/>
+      </g>
+      <g fill="#ab1a62">
+        <circle cx="884" cy="150" r="7"/><circle cx="856" cy="255" r="7"/><circle cx="802" cy="191" r="7"/><circle cx="696" cy="125" r="7"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1 -->
+<section class="slide cover">
+  <svg width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="Compass rose with Tamarack Air's 13 routes drawn from the Minneapolis hub">
+    <g transform="translate(1140 450)">
+      <circle r="376" fill="#fff"/>
+      <g fill="none" stroke="#17376b" transform="rotate(-90)">
+        <circle r="376" stroke-width="2"/>
+        <circle r="367" stroke-width="18" pathLength="360" stroke-dasharray=".3 4.7" stroke-dashoffset=".15"/>
+        <circle r="360" stroke-width="32" pathLength="360" stroke-dasharray=".5 29.5" stroke-dashoffset=".25"/>
+      </g>
+      <g font-size="24" font-weight="600" text-anchor="middle">
+        <text y="-316" style="fill:#17376b">0</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(30)">3</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(60)">6</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(90)">9</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(120)">12</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(150)">15</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(180)">18</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(210)">21</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(240)">24</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(270)">27</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(300)">30</text>
+        <text y="-316" style="fill:#17376b" transform="rotate(330)">33</text>
+      </g>
+      <g transform="scale(.46) translate(-652 -232)">
+        <use href="#routes"/><use href="#cities"/>
+        <circle cx="652" cy="232" r="20" fill="#17376b"/>
+      </g>
+    </g>
+  </svg>
+  <div class="brand">Tamarack Air</div>
+  <div class="words">
+    <h1>Third quarter 2026 results</h1>
+    <p>Report to the board of directors for the quarter ended September 30, 2026</p>
+  </div>
+  <footer><span>Illustrative data</span></footer>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Revenue grew 5.5%, but costs other than fuel grew almost twice as fast</h2>
+  <div class="body results">
+    <div>
+      <h3>Growth from Q3 2025</h3>
+      <div class="growth">
+        <div><p><span>Capacity (seat miles)</span><b>5.1%</b></p><i style="width:49.5%"></i></div>
+        <div><p><span>Revenue</span><b>5.5%</b></p><i style="width:53.4%"></i></div>
+        <div class="hot"><p><span>Costs excluding fuel</span><b>10.3%</b></p><i style="width:100%"></i></div>
+      </div>
+      <p>Operating income was $13.8M, down $0.8M from last year and $1.7M short of plan. Fuller planes and cheaper fuel covered only part of the cost increase.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Q3 2026</th><th scope="col">Plan</th><th scope="col">Q3 2025</th><th scope="col">Change on year</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Total revenue</th><td class="now">$164.2M</td><td>$163.0M</td><td>$155.6M</td><td>+5.5%</td></tr>
+        <tr><th scope="row">Operating income</th><td class="now">$13.8M</td><td>$15.5M</td><td>$14.6M</td><td class="bad">−5.5%</td></tr>
+        <tr><th scope="row">Operating margin</th><td class="now">8.4%</td><td>9.5%</td><td>9.4%</td><td class="bad">−1.0 pt</td></tr>
+        <tr><th scope="row">Passengers</th><td class="now">1.33M</td><td>1.31M</td><td>1.24M</td><td>+7.4%</td></tr>
+        <tr><th scope="row">Load factor</th><td class="now">81.4%</td><td>80.5%</td><td>79.6%</td><td>+1.8 pt</td></tr>
+        <tr><th scope="row">Revenue per seat mile</th><td class="now">26.5¢</td><td>26.3¢</td><td>26.4¢</td><td>+0.4%</td></tr>
+        <tr><th scope="row">Cost per seat mile, ex-fuel</th><td class="now">18.8¢</td><td>18.2¢</td><td>17.9¢</td><td class="bad">+5.0%</td></tr>
+        <tr><th scope="row">Cash at quarter end</th><td class="now">$88.4M</td><td>$92.0M</td><td>$94.1M</td><td class="bad">−6.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer><span>Tamarack Air, Q3 2026 board results. Illustrative data.</span><span>2</span></footer>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>Labor and maintenance cost $9.3M more, outweighing $8.6M of new revenue</h2>
+  <div class="body">
+    <svg width="1440" height="570" viewBox="0 0 1440 570" role="img" aria-label="Bridge from Q3 2025 operating income of $14.6M to Q3 2026 operating income of $13.8M">
+      <g stroke="#8594ac" stroke-width="1.5">
+        <path d="M150 231.8H210M330 106H390M510 85.6H570M690 60.1H750M870 141.7H930M1050 218.2H1110M1230 245.4H1290"/>
+      </g>
+      <g fill="#17376b"><rect x="30" y="231.8" width="120" height="248.2"/><rect x="1290" y="245.4" width="120" height="234.6"/></g>
+      <g fill="#a9b8cf"><rect x="210" y="106" width="120" height="125.8"/><rect x="390" y="85.6" width="120" height="20.4"/><rect x="570" y="60.1" width="120" height="25.5"/></g>
+      <g fill="#ab1a62"><rect x="750" y="60.1" width="120" height="81.6"/><rect x="930" y="141.7" width="120" height="76.5"/><rect x="1110" y="218.2" width="120" height="27.2"/></g>
+      <path d="M0 480H1440" stroke="#17376b" stroke-width="2"/>
+      <g font-size="28" font-weight="700" text-anchor="middle">
+        <text x="90" y="218">$14.6M</text><text x="270" y="92">+7.4</text><text x="450" y="72">+1.2</text><text x="630" y="46">+1.5</text>
+        <text x="810" y="46">−4.8</text><text x="990" y="128">−4.5</text><text x="1170" y="204">−1.6</text><text x="1350" y="231">$13.8M</text>
+      </g>
+      <g font-size="21" text-anchor="middle">
+        <text x="90" y="514">Q3 2025<tspan x="90" dy="27">operating income</tspan></text>
+        <text x="270" y="514">Passenger<tspan x="270" dy="27">revenue</tspan></text>
+        <text x="450" y="514">Other<tspan x="450" dy="27">revenue</tspan></text>
+        <text x="630" y="514">Lower<tspan x="630" dy="27">fuel cost</tspan></text>
+        <text x="810" y="514">Labor</text>
+        <text x="990" y="514">Maintenance</text>
+        <text x="1170" y="514">Aircraft, airport<tspan x="1170" dy="27">and other</tspan></text>
+        <text x="1350" y="514">Q3 2026<tspan x="1350" dy="27">operating income</tspan></text>
+      </g>
+      <g font-size="22">
+        <text x="1090" y="18"><tspan font-weight="700">Labor rose 10%</tspan> on the new pilot<tspan x="1090" dy="30">pay scale and overtime.</tspan></text>
+        <text x="1090" y="92"><tspan font-weight="700">Maintenance rose 22%</tspan> on engine<tspan x="1090" dy="30">shop visits and engine leases.</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <footer><span>Changes in $ millions. Tamarack Air, Q3 2026 board results. Illustrative data.</span><span>3</span></footer>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2>Four short northeastern routes lost $1.8M; the other nine earned $15.6M</h2>
+  <div class="body network">
+    <div>
+      <svg width="1040" height="480" viewBox="0 0 1060 480" role="img" aria-label="Map of 13 routes from Minneapolis with Q3 operating income in millions of dollars">
+        <use href="#routes"/><use href="#cities"/>
+        <circle cx="652" cy="232" r="28" fill="#17376b"/>
+        <text x="652" y="238" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">MSP</text>
+        <g font-size="21">
+          <text x="28" y="160">Billings <tspan font-weight="700">3.1</tspan></text>
+          <text x="242" y="287" text-anchor="end">Rapid City <tspan font-weight="700">2.6</tspan></text>
+          <text x="336" y="132" text-anchor="end">Bismarck <tspan font-weight="700">2.2</tspan></text>
+          <text x="494" y="116" text-anchor="end">Fargo <tspan font-weight="700">1.9</tspan></text>
+          <text x="530" y="443" text-anchor="end">Omaha <tspan font-weight="700">1.7</tspan></text>
+          <text x="650" y="432">Des Moines <tspan font-weight="700">1.4</tspan></text>
+          <text x="498" y="313" text-anchor="end">Sioux Falls <tspan font-weight="700">1.2</tspan></text>
+          <text x="820" y="341">Madison <tspan font-weight="700">0.9</tspan></text>
+          <text x="506" y="55">Grand Forks <tspan font-weight="700">0.6</tspan></text>
+          <text x="898" y="157" style="fill:#ab1a62">Marquette <tspan font-weight="700">−0.6</tspan></text>
+          <text x="870" y="262" style="fill:#ab1a62">Green Bay <tspan font-weight="700">−0.5</tspan></text>
+          <text x="816" y="204" style="fill:#ab1a62">Rhinelander <tspan font-weight="700">−0.4</tspan></text>
+          <text x="696" y="106" text-anchor="middle" style="fill:#ab1a62">Duluth <tspan font-weight="700">−0.3</tspan></text>
+        </g>
+      </svg>
+      <p class="soft" style="margin-top:32px;font-size:20px">Q3 operating income by route, $ millions. Thicker lines show larger amounts.</p>
+    </div>
+    <aside>
+      <table>
+        <thead><tr><th scope="col">Loss-making route</th><th scope="col">Load factor</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Marquette</th><td class="bad">61%</td></tr>
+          <tr><th scope="row">Green Bay</th><td class="bad">66%</td></tr>
+          <tr><th scope="row">Rhinelander</th><td class="bad">58%</td></tr>
+          <tr><th scope="row">Duluth</th><td class="bad">69%</td></tr>
+          <tr><th scope="row">All 13 routes</th><td class="now">81%</td></tr>
+        </tbody>
+      </table>
+      <p>We propose leaving Marquette and Rhinelander. Green Bay and Duluth can recover with fewer, fuller flights.</p>
+    </aside>
+  </div>
+  <footer><span>Tamarack Air, Q3 2026 board results. Illustrative data.</span><span>4</span></footer>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Maintenance cancellations rose 2.5 times in a year and are now the largest cause</h2>
+  <div class="body ops">
+    <div>
+      <h3>Canceled flights by cause, per quarter</h3>
+      <svg style="margin-top:24px" width="900" height="490" viewBox="0 0 900 490" role="img" aria-label="Maintenance cancellations rose from 96 in Q3 2025 to 241 in Q3 2026. Weather and air traffic control went from 116 to 162. Crew fell from 82 to 60.">
+        <path d="M50 300H700M50 160H700M50 20H700" stroke="#c9d1dc"/>
+        <path d="M50 440H700" stroke="#17376b" stroke-width="2"/>
+        <g font-size="20" text-anchor="end"><text x="38" y="447">0</text><text x="38" y="307">100</text><text x="38" y="167">200</text><text x="38" y="27">300</text></g>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M80 277.6L230 174L380 73.2L530 242.6L680 213.2" stroke="#8fa2bf" stroke-width="4"/>
+          <path d="M80 325.2L230 330.8L380 336.4L530 347.6L680 356" stroke="#17376b" stroke-width="4"/>
+          <path d="M80 305.6L230 260.8L380 228.6L530 178.2L680 102.6" stroke="#ab1a62" stroke-width="7"/>
+        </g>
+        <circle cx="680" cy="102.6" r="9" fill="#ab1a62"/><circle cx="680" cy="213.2" r="7" fill="#8fa2bf"/><circle cx="680" cy="356" r="7" fill="#17376b"/>
+        <g font-size="22">
+          <text x="704" y="110" font-weight="700" style="fill:#ab1a62">Maintenance 241</text>
+          <text x="704" y="221">Weather, ATC <tspan font-weight="700">162</tspan></text>
+          <text x="704" y="364">Crew <tspan font-weight="700">60</tspan></text>
+        </g>
+        <g font-size="20" text-anchor="middle"><text x="80" y="474">Q3 2025</text><text x="230" y="474">Q4 2025</text><text x="380" y="474">Q1 2026</text><text x="530" y="474">Q2 2026</text><text x="680" y="474">Q3 2026</text></g>
+      </svg>
+    </div>
+    <aside>
+      <table>
+        <thead><tr><th scope="col">Reliability</th><th scope="col">Q3 2026</th><th scope="col">Q3 2025</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Flights completed</th><td class="bad">97.9%</td><td>98.6%</td></tr>
+          <tr><th scope="row">Arrivals on time</th><td class="bad">78.2%</td><td>81.9%</td></tr>
+          <tr><th scope="row">Late bags per 1,000</th><td class="now">4.1</td><td>4.4</td></tr>
+        </tbody>
+      </table>
+      <p><b>Engines are the constraint.</b> Shop visits now take 118 days, against 84 in our contract, and we hold three spare engines for 34 aircraft.</p>
+      <p><b>Crew staffing is improving.</b> The new pilot pay scale has cut crew cancellations in every quarter since it took effect.</p>
+    </aside>
+  </div>
+  <footer><span>Tamarack Air, Q3 2026 board results. Illustrative data.</span><span>5</span></footer>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2>Three approvals would add $12.0M to 2027 operating income</h2>
+  <div class="body ask">
+    <ol>
+      <li>
+        <div><h3>Buy two spare engines for $13.0M</h3><p>Raises the spare pool from three to five and ends most short-term engine leases. Paid from cash, with delivery in the first quarter of 2027.</p></div>
+        <div class="gain"><b>+$5.4M</b><span>2027 operating income</span></div>
+      </li>
+      <li>
+        <div><h3>End service to Marquette and Rhinelander</h3><p>Stops losses of about $1.0M a quarter. The aircraft time moves to standby cover, so 2027 revenue does not depend on new routes.</p></div>
+        <div class="gain"><b>+$4.0M</b><span>2027 operating income</span></div>
+      </li>
+      <li>
+        <div><h3>Add a second overnight maintenance line in Minneapolis</h3><p>Costs $3.1M a year for 24 technicians. Savings on overtime, outside repairs and cancellations more than cover it.</p></div>
+        <div class="gain"><b>+$2.6M</b><span>2027 operating income, net</span></div>
+      </li>
+    </ol>
+    <aside>
+      <h3>Outlook</h3>
+      <table>
+        <thead><tr><th scope="col">Q4 2026</th><th scope="col">Forecast</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Revenue</th><td class="now">$151M to $155M</td></tr>
+          <tr><th scope="row">Operating margin</th><td class="now">5.5% to 6.5%</td></tr>
+        </tbody>
+      </table>
+      <table style="margin-top:36px">
+        <thead><tr><th scope="col">2027 operating income</th><th scope="col">Forecast</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Without approvals</th><td class="now">$44.8M</td></tr>
+          <tr><th scope="row">With all three</th><td class="now">$56.8M</td></tr>
+        </tbody>
+      </table>
+      <p><b>Main risk:</b> late engine delivery. Each quarter of delay would cost about $1.4M.</p>
+    </aside>
+  </div>
+  <footer><span>Tamarack Air, Q3 2026 board results. Illustrative data.</span><span>6</span></footer>
+</section>
+
+</body>
+</html>

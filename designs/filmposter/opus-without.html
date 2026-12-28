@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Blanket Weather: Outdoor Film Festival</title>
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #0f3d2e; }
+  svg { display: block; width: 1080px; height: 1350px;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  text { font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .shirt { fill: var(--s); }
+  .legs  { fill: var(--l); }
+  .hair  { fill: var(--h); }
+  .arms  { stroke: var(--k); stroke-width: 6; stroke-linecap: round; fill: none; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d">
+  <title id="t">Blanket Weather, an outdoor film festival, August 13 to 15</title>
+  <desc id="d">A lawn at dusk seen from above. Patterned picnic blankets spell out Blanket Weather, with people lying on them facing a glowing movie screen.</desc>
+
+  <defs>
+    <!-- Light from the screen, falling down the lawn -->
+    <linearGradient id="spill" x1="0" y1="380" x2="0" y2="1240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b9f0a0" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#7fd18a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#7fd18a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mow" width="278" height="1350" patternUnits="userSpaceOnUse" x="53">
+      <rect width="139" height="1350" fill="#16503a"/>
+      <rect x="139" width="139" height="1350" fill="#12462f"/>
+    </pattern>
+    <pattern id="blades" width="46" height="52" patternUnits="userSpaceOnUse">
+      <path d="M6 14l2-8M10 14l4-6M31 40l-2-8M35 40l3-7" stroke="#2f7a50" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </pattern>
+
+    <!-- Blanket fabrics -->
+    <pattern id="gingham" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#fff6f2"/>
+      <rect width="14" height="28" fill="#f2452d" opacity=".55"/>
+      <rect width="28" height="14" fill="#f2452d" opacity=".55"/>
+      <rect width="14" height="14" fill="#f2452d"/>
+    </pattern>
+    <pattern id="sun" width="42" height="42" patternUnits="userSpaceOnUse">
+      <rect width="42" height="42" fill="#ffd447"/>
+      <rect y="28" width="42" height="9" fill="#ffffff"/>
+    </pattern>
+    <pattern id="plaid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <rect width="42" height="42" fill="#7cc4f5"/>
+      <rect x="8" width="14" height="42" fill="#ffffff" opacity=".5"/>
+      <rect y="8" width="42" height="14" fill="#ffffff" opacity=".5"/>
+      <rect x="32" width="3" height="42" fill="#2b51b8"/>
+      <rect y="32" width="42" height="3" fill="#2b51b8"/>
+    </pattern>
+    <pattern id="pink" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#ff9ebb"/>
+      <circle cx="7" cy="7" r="4" fill="#fff"/>
+      <circle cx="21" cy="21" r="4" fill="#fff"/>
+    </pattern>
+    <pattern id="deck" width="42" height="42" patternUnits="userSpaceOnUse">
+      <rect width="42" height="42" fill="#f7faff"/>
+      <rect x="5" width="6" height="42" fill="#2b51b8"/>
+      <rect x="18" width="6" height="42" fill="#2b51b8"/>
+      <rect x="31" width="6" height="42" fill="#2b51b8"/>
+    </pattern>
+    <pattern id="quilt" width="42" height="42" patternUnits="userSpaceOnUse">
+      <rect width="42" height="42" fill="#fff3c9"/>
+      <path d="M0 0H21L0 21ZM21 21H42L21 42Z" fill="#ff7a2f"/>
+      <path d="M42 0V21H21ZM21 21V42H0Z" fill="#ffb8cb"/>
+    </pattern>
+    <pattern id="tomato" width="42" height="28" patternUnits="userSpaceOnUse">
+      <rect width="42" height="28" fill="#ff5a3c"/>
+      <path d="M0 21L10.500 9L21 21L31.500 9L42 21" fill="none" stroke="#ffe08a" stroke-width="5"/>
+    </pattern>
+
+    <!-- Letterforms, each 126 x 330 -->
+    <path id="B" fill-rule="evenodd" d="M0 0H96L126 30V140L108 165L126 190V300L96 330H0ZM42 54H84V138H42ZM42 192H84V276H42Z"/>
+    <path id="L" d="M0 0H42V274H126V330H0Z"/>
+    <path id="A" fill-rule="evenodd" d="M30 0H96L126 30V330H84V220H42V330H0V30ZM42 54H84V166H42Z"/>
+    <path id="N" d="M0 0H40L84 150V0H126V330H86L42 180V330H0Z"/>
+    <path id="K" d="M0 0H42V125L80 0H126L80 165L126 330H80L42 205V330H0Z"/>
+    <path id="E" d="M0 0H126V56H42V137H110V193H42V274H126V330H0Z"/>
+    <path id="T" d="M0 0H126V56H84V330H42V56H0Z"/>
+    <path id="W" d="M0 0H30V274H48V70H78V274H96V0H126V300L96 330H30L0 300Z"/>
+    <path id="H" d="M0 0H42V137H84V0H126V330H84V193H42V330H0Z"/>
+    <path id="R" fill-rule="evenodd" d="M0 0H96L126 30V150L106 178L126 206V330H84V206H42V330H0ZM42 54H84V150H42Z"/>
+
+    <!-- Someone lying on their front, chin up, watching -->
+    <g id="person">
+      <rect x="-14" y="16" width="28" height="66" rx="12" fill="#0b2a20" opacity=".32"/>
+      <rect class="legs" x="-11" y="32" width="10" height="42" rx="5"/>
+      <rect class="legs" x="1" y="32" width="10" height="42" rx="5"/>
+      <path class="arms" d="M-11 14L-13 1L-5 -7M11 14L13 1L5 -7"/>
+      <rect class="shirt" x="-14" y="8" width="28" height="32" rx="10"/>
+      <circle class="hair" r="9.500"/>
+    </g>
+  </defs>
+
+  <!-- Lawn -->
+  <rect width="1080" height="1350" fill="url(#mow)"/>
+  <rect width="1080" height="1350" fill="url(#blades)" opacity=".55"/>
+  <path d="M60 386H1020L1080 640V1350H0V640Z" fill="url(#spill)"/>
+
+  <!-- Screen -->
+  <path d="M104 380V432M976 380V432" stroke="#0a2219" stroke-width="12" stroke-linecap="round"/>
+  <rect x="48" y="48" width="984" height="350" rx="6" fill="#0a2219"/>
+  <rect x="60" y="60" width="960" height="326" fill="#f7faff"/>
+
+  <g fill="#14235a">
+    <text x="96" y="144" font-size="62" font-weight="800" letter-spacing="-1.500">Outdoor</text>
+    <text x="96" y="208" font-size="62" font-weight="800" letter-spacing="-1.500">film festival</text>
+    <text x="96" y="334" font-size="62" font-weight="800" letter-spacing="-1.500" fill="#d9331c">Aug 13–15</text>
+
+    <g font-size="28" font-weight="700">
+      <text x="548" y="124" font-size="24" font-weight="600" fill="#d9331c">Friday</text>
+      <text x="548" y="158">Night of the Living Dead</text>
+      <text x="548" y="224" font-size="24" font-weight="600" fill="#d9331c">Saturday</text>
+      <text x="548" y="258">Charade</text>
+      <text x="548" y="324" font-size="24" font-weight="600" fill="#d9331c">Sunday</text>
+      <text x="548" y="358">Sherlock Jr.</text>
+    </g>
+    <g font-size="24" font-weight="500" text-anchor="end">
+      <text x="984" y="158">1968</text>
+      <text x="984" y="258">1963</text>
+      <text x="984" y="358">1924</text>
+    </g>
+  </g>
+
+  <!-- Blanket shadows, cast away from the screen -->
+  <g fill="#08251b" opacity=".5" transform="translate(0 9)">
+    <use href="#B" x="60" y="470"/><use href="#L" x="199" y="470"/><use href="#A" x="338" y="470"/>
+    <use href="#N" x="477" y="470"/><use href="#K" x="616" y="470"/><use href="#E" x="755" y="470"/><use href="#T" x="894" y="470"/>
+    <use href="#W" x="60" y="830"/><use href="#E" x="199" y="830"/><use href="#A" x="338" y="830"/>
+    <use href="#T" x="477" y="830"/><use href="#H" x="616" y="830"/><use href="#E" x="755" y="830"/><use href="#R" x="894" y="830"/>
+  </g>
+
+  <!-- BLANKET -->
+  <use href="#B" transform="translate(60 470)" fill="url(#gingham)"/>
+  <use href="#L" transform="translate(199 470)" fill="url(#sun)"/>
+  <use href="#A" transform="translate(338 470)" fill="url(#plaid)"/>
+  <use href="#N" transform="translate(477 470)" fill="url(#pink)"/>
+  <use href="#K" transform="translate(616 470)" fill="url(#deck)"/>
+  <use href="#E" transform="translate(755 470)" fill="url(#tomato)"/>
+  <use href="#T" transform="translate(894 470)" fill="url(#quilt)"/>
+
+  <!-- WEATHER -->
+  <use href="#W" transform="translate(60 830)" fill="url(#plaid)"/>
+  <use href="#E" transform="translate(199 830)" fill="url(#pink)"/>
+  <use href="#A" transform="translate(338 830)" fill="url(#tomato)"/>
+  <use href="#T" transform="translate(477 830)" fill="url(#deck)"/>
+  <use href="#H" transform="translate(616 830)" fill="url(#sun)"/>
+  <use href="#E" transform="translate(755 830)" fill="url(#gingham)"/>
+  <use href="#R" transform="translate(894 830)" fill="url(#plaid)"/>
+
+  <!-- Audience -->
+  <use href="#person" x="81" y="660" style="--s:#14235a;--l:#7cc4f5;--h:#2a1a14;--k:#b9774d"/>
+  <use href="#person" x="220" y="520" style="--s:#d9331c;--l:#14235a;--h:#1d1412;--k:#7a4a30"/>
+  <use href="#person" x="582" y="540" style="--s:#14235a;--l:#f7faff;--h:#c98a3a;--k:#f0c3a0"/>
+  <use href="#person" x="637" y="690" style="--s:#f2452d;--l:#14235a;--h:#1d1412;--k:#8a5636"/>
+  <use href="#person" x="957" y="610" style="--s:#2b51b8;--l:#14235a;--h:#6b3a1f;--k:#e8b48c"/>
+  <use href="#person" x="220" y="1040" style="--s:#ffd447;--l:#14235a;--h:#2a1a14;--k:#a5683f"/>
+  <use href="#person" x="540" y="960" style="--s:#ff7a2f;--l:#14235a;--h:#d8d8dc;--k:#f0c3a0"/>
+  <use href="#person" x="637" y="1056" style="--s:#14235a;--l:#d9331c;--h:#1d1412;--k:#6b4029"/>
+  <use href="#person" x="721" y="1056" style="--s:#ff9ebb;--l:#2b51b8;--h:#8a3a1c;--k:#f0c3a0"/>
+  <use href="#person" x="776" y="900" style="--s:#ffd447;--l:#14235a;--h:#2a1a14;--k:#a5683f"/>
+  <use href="#person" x="999" y="1062" style="--s:#d9331c;--l:#14235a;--h:#1d1412;--k:#7a4a30"/>
+
+  <!-- A dog who chose the grass -->
+  <g transform="translate(284 610)">
+    <ellipse cx="0" cy="38" rx="14" ry="29" fill="#08251b" opacity=".4"/>
+    <path d="M0 52Q4 70 16 72" fill="none" stroke="#e9a75a" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="0" cy="32" rx="13" ry="25" fill="#e9a75a"/>
+    <ellipse cx="3" cy="36" rx="7" ry="12" fill="#fff3df"/>
+    <ellipse cx="0" cy="-10" rx="5" ry="8" fill="#fff3df"/>
+    <circle r="10" fill="#e9a75a"/>
+    <ellipse cx="-10" cy="4" rx="4" ry="8" fill="#8a4f22"/>
+    <ellipse cx="10" cy="4" rx="4" ry="8" fill="#8a4f22"/>
+    <circle cy="-16" r="2.500" fill="#2a1a14"/>
+  </g>
+
+  <!-- Details -->
+  <g fill="#ffffff">
+    <text x="60" y="1244" font-size="38" font-weight="800" letter-spacing="-.5">Bring a blanket.</text>
+    <text x="60" y="1286" font-size="28" font-weight="500">Films start at dusk.</text>
+    <g text-anchor="end">
+      <text x="1020" y="1244" font-size="38" font-weight="800" letter-spacing="-.5">Orchard Hill Park</text>
+      <text x="1020" y="1286" font-size="28" font-weight="500">Gates open at 6:30 pm</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

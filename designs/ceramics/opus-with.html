@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footring, a small museum of ceramics in Zanesville, Ohio</title>
+<meta name="description" content="212 pots in three rooms, a working wheel and a table of pieces you can pick up. Open Wednesday to Sunday in Zanesville, Ohio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23dce6dc'/><path d='M4 8h24c0 10-5 15-9 16v3h-6v-3C9 23 4 18 4 8Z' fill='%237c1d2f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:wght@400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+  :root {
+    --ground: #dce6dc; --ink: #15302a;
+    --main: #7c1d2f; --main-shade: #5b1020; --on-main: #dce6dc;
+    --second: #9db7a0; --second-shade: #7f9c84; --on-second: #15302a;
+    --signal: #c65a11; --on-signal: #000000;
+    --display: 'Libre Caslon Condensed', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --text: 'Alegreya Sans', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, figure, dl, dd { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  svg { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 1.1875rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; line-height: 1; text-wrap: balance; }
+  h1 { font-size: clamp(3.75rem, 9vw, 8.5rem); line-height: 0.95; }
+  h2, .statement { font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; font-size: clamp(2.375rem, 4.6vw, 4.25rem); line-height: 1.04; text-wrap: balance; }
+  p { text-wrap: pretty; max-width: 58ch; }
+  a { color: inherit; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--ink); color: var(--ground); }
+  .keep { white-space: nowrap; }
+
+  .band {
+    --edge: clamp(20px, 4.5vw, 72px);
+    display: grid;
+    grid-template-columns: [full-start] var(--edge) [page-start] repeat(12, minmax(0, 1fr)) [page-end] var(--edge) [full-end];
+    padding-block: clamp(64px, 9vw, 136px);
+    align-items: start;
+  }
+  .band > * { grid-column: page; min-width: 0; }
+
+  /* Header */
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 24px; padding: 8px clamp(20px, 4.5vw, 72px); }
+  .top .name { font-family: var(--display); font-size: 1.75rem; font-weight: 600; text-decoration: none; line-height: 44px; }
+  .top ul { display: flex; gap: clamp(16px, 2.6vw, 36px); }
+  .top li a { display: flex; align-items: center; min-height: 44px; }
+
+  /* First screen */
+  .hero { padding-block: 0; align-items: center; overflow: clip; }
+  .hero .words { grid-column: page-start / span 6; padding-block: 32px 56px; }
+  .hero .picture { grid-column: 8 / full-end; }
+  .hero .picture svg { width: 100%; height: min(860px, calc(100svh - 76px)); min-height: 560px; }
+  .hero .intro { margin-top: 28px; font-size: 1.375rem; line-height: 1.42; max-width: 34ch; }
+  .hero .do { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+  .action { display: inline-block; padding: 0.8em 1.5em; background: var(--signal); color: var(--on-signal); font-weight: 700; text-decoration: none; }
+  .action:hover { background: var(--ink); color: var(--ground); }
+  .action:active { translate: 0 1px; }
+  .action:focus-visible { outline-color: var(--ink); }
+  .part { font-family: var(--text); font-size: 23px; fill: var(--ink); }
+
+  /* Copper Red */
+  .copper svg { width: 100%; height: clamp(300px, 43vw, 640px); }
+  .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fields > div { padding: clamp(32px, 4vw, 56px) clamp(20px, 4.5vw, 72px) clamp(56px, 7vw, 104px); }
+  .fields .air { background: var(--main); color: var(--on-main); }
+  .fields .noair { background: var(--second); color: var(--on-second); }
+  .fields p:not(.statement) { margin-top: 24px; max-width: 44ch; }
+
+  /* Collection shelf */
+  .shelf-intro { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 48px; align-items: end; }
+  .wide { overflow-x: auto; margin-top: clamp(32px, 5vw, 64px); }
+  .shelf { display: grid; grid-template-columns: 240fr 290fr 170fr 210fr 170fr 270fr; min-width: 1080px; }
+  .shelf svg { width: 100%; height: auto; }
+  .shelf figcaption { border-top: 6px solid var(--ink); padding: 16px 18px 0 0; font-size: 1.0625rem; line-height: 1.4; height: 100%; }
+  .shelf h3 { font-size: 1.625rem; margin-bottom: 6px; }
+  .shelf .size { display: block; margin-top: 6px; font-weight: 700; }
+
+  /* January */
+  .january { background: var(--main); color: var(--on-main); }
+  .january h2 { grid-column: 5 / page-end; }
+  .dates { margin-top: clamp(40px, 5vw, 72px); }
+  .dates li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); column-gap: 0; align-items: baseline; padding-block: 26px; border-top: 1px solid var(--second); }
+  .dates .when { padding-right: 20px; }
+  .dates h3 { font-size: clamp(1.75rem, 2.7vw, 2.5rem); line-height: 1.08; }
+  .dates h3 + p { margin-top: 8px; max-width: 48ch; }
+  .dates .cost { text-align: right; padding-left: 20px; }
+
+  /* Visit */
+  .visit h2 { grid-column: page-start / span 9; }
+  .visit .plan { grid-column: page-start / span 7; margin-top: clamp(36px, 5vw, 64px); }
+  .visit .plan svg { width: 100%; height: auto; }
+  .visit .plan text { font-family: var(--text); font-size: 23px; fill: var(--ink); }
+  .visit .plan .light { fill: var(--on-main); }
+  .visit .facts { grid-column: 10 / page-end; margin-top: clamp(36px, 5vw, 64px); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+  caption { text-align: left; font-family: var(--display); font-size: 1.75rem; line-height: 1.1; padding-bottom: 10px; }
+  table + table { margin-top: 36px; }
+  th { text-align: left; font-weight: 400; }
+  td { text-align: right; font-weight: 700; white-space: nowrap; }
+  th, td { padding: 8px 0; border-top: 1px solid var(--second-shade); }
+  .facts p { margin-top: 28px; }
+
+  /* Footer */
+  footer { background: var(--ink); color: var(--ground); padding: clamp(56px, 7vw, 104px) clamp(20px, 4.5vw, 72px) 32px; }
+  .foot { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: 32px 48px; }
+  .foot a { display: inline-block; padding-block: 8px; }
+  .foot address { font-style: normal; }
+  .big { font-family: var(--display); font-weight: 500; font-size: 21vw; line-height: 1.1; letter-spacing: -0.02em; margin: 24px 0 0 -0.03em; color: var(--second); max-width: none; white-space: nowrap; }
+
+  @media (max-width: 1000px) {
+    .visit .plan, .visit .facts, .visit h2 { grid-column: page; }
+  }
+  @media (max-width: 760px) {
+    .band > * { grid-column: page !important; }
+    .top { padding-top: 10px; }
+    .top ul { width: 100%; justify-content: space-between; }
+    .hero .picture { grid-column: page-start / full-end !important; }
+    .hero .picture svg { height: auto; min-height: 0; }
+    .hero .words { padding-block: 20px 40px; }
+    .hero .action { width: 100%; text-align: center; }
+    .part { font-size: 36px; }
+    .fields, .shelf-intro, .foot { grid-template-columns: minmax(0, 1fr); }
+    .fields .air { padding-bottom: 40px; }
+    .dates li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+    .dates .cost { text-align: left; padding-left: 0; }
+    .visit .plan text { font-size: 33px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#top">Footring</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#copper">On view</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#january">January</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="band hero">
+    <div class="words">
+      <h1>212 pots, inside and out</h1>
+      <p class="intro">Footring is a small museum of ceramics in Zanesville, Ohio, with a working wheel and a table of pots you can pick up.</p>
+      <div class="do">
+        <a class="action" href="#visit">Plan your visit</a>
+        <p id="status">Open Wednesday to Sunday</p>
+      </div>
+    </div>
+    <div class="picture">
+      <svg viewBox="-70 30 760 830" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="A tall jar drawn the way pottery is recorded: the left half cut open to show the wall, the right half showing the painted outside. The lip, neck, shoulder, belly and foot ring are named.">
+        <defs>
+          <pattern id="swell" x="450" y="0" width="300" height="11" patternUnits="userSpaceOnUse">
+            <path d="M0 4.8C90 4.6 200 3.6 300 1V10C200 7.4 90 6.4 0 6.2Z" fill="var(--main)"/>
+          </pattern>
+          <pattern id="dark" x="450" y="0" width="300" height="11" patternUnits="userSpaceOnUse">
+            <rect y="1.6" width="300" height="7.6" fill="var(--main)"/>
+          </pattern>
+          <clipPath id="outside"><path d="M450 60H570C575 75 560 85 550 95C520 125 522 150 530 175C545 225 750 250 750 400C750 580 610 690 590 815L595 840H450Z"/></clipPath>
+          <clipPath id="hollow"><path d="M450 60H352C354 74 362 82 374 94C402 124 402 148 394 178C378 246 178 272 178 400C178 570 336 690 352 796H450Z"/></clipPath>
+        </defs>
+
+        <!-- inside, with throwing rings -->
+        <g clip-path="url(#hollow)">
+          <rect x="150" y="50" width="300" height="760" fill="var(--second)"/>
+          <g fill="none" stroke="var(--second-shade)" stroke-width="4">
+            <path d="M160 300Q330 322 450 322M160 352Q330 376 450 376M160 406Q330 430 450 430M160 460Q330 484 450 484M160 514Q330 538 450 538M160 568Q330 592 450 592M160 622Q330 646 450 646M160 676Q330 700 450 700M160 730Q330 754 450 754"/>
+          </g>
+        </g>
+        <!-- the cut wall -->
+        <path fill="var(--main)" d="M330 60C325 75 340 85 350 95C380 125 378 150 370 175C355 225 150 250 150 400C150 580 290 690 310 815L305 840H335L340 822H450V796H352C336 690 178 570 178 400C178 272 378 246 394 178C402 148 402 124 374 94C362 82 354 74 352 60Z"/>
+
+        <!-- outside, engraved -->
+        <g clip-path="url(#outside)">
+          <rect x="450" y="50" width="310" height="800" fill="url(#swell)"/>
+          <path fill="url(#dark)" d="M500 84H590V190H508C520 150 498 120 500 84ZM760 330C730 560 590 660 550 850H640L770 640Z"/>
+          <rect x="450" y="60" width="140" height="13" fill="var(--main)"/>
+          <path d="M450 206H700M450 806H620" stroke="var(--main)" stroke-width="9"/>
+          <!-- brushed branch -->
+          <g fill="var(--main)" stroke="var(--ground)" stroke-width="9" stroke-linejoin="round" paint-order="stroke">
+            <path d="M474 640C500 520 560 420 668 330L674 338C574 432 520 530 488 644Z"/>
+            <path d="M512 530C470 510 456 460 466 412C508 436 526 484 512 530Z"/>
+            <path d="M556 452C520 420 520 366 544 322C578 358 586 412 556 452Z"/>
+            <path d="M544 492C590 508 642 490 672 448C622 432 570 446 544 492Z"/>
+            <path d="M508 584C552 606 604 594 638 556C592 534 538 540 508 584Z"/>
+            <path d="M612 382C600 340 618 300 652 276C670 318 652 362 612 382Z"/>
+          </g>
+        </g>
+        <path d="M570 60C575 75 560 85 550 95C520 125 522 150 530 175C545 225 750 250 750 400C750 580 610 690 590 815L595 840H450" fill="none" stroke="var(--main)" stroke-width="4"/>
+        <path d="M450 40V856" stroke="var(--ink)" stroke-width="2"/>
+
+        <!-- names -->
+        <path d="M76 68H322M76 148H372M76 272H226M76 404H146M100 832H300" stroke="var(--ink)" stroke-width="1.5"/>
+        <g class="part">
+          <text class="part" x="-68" y="76">Lip</text>
+          <text class="part" x="-68" y="156">Neck</text>
+          <text class="part" x="-68" y="280">Shoulder</text>
+          <text class="part" x="-68" y="412">Belly</text>
+          <text class="part" x="-68" y="840">Foot ring</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="copper" id="copper">
+    <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="One bowl split down the middle. The left half is glazed green on a red field, the right half is glazed red on a green field.">
+      <defs>
+        <clipPath id="bowl"><path d="M280 120H1160C1140 390 940 500 838 514L848 570H592L602 514C500 500 300 390 280 120Z"/></clipPath>
+        <clipPath id="left"><rect width="720" height="640"/></clipPath>
+        <clipPath id="right"><rect x="720" width="720" height="640"/></clipPath>
+      </defs>
+      <rect width="721" height="640" fill="var(--main)"/>
+      <rect x="720" width="720" height="640" fill="var(--second)"/>
+      <g clip-path="url(#bowl)">
+        <rect x="270" y="110" width="900" height="470" fill="var(--ground)"/>
+        <g clip-path="url(#left)">
+          <path fill="var(--second)" d="M270 110H720V492C690 500 676 478 650 484S610 508 580 492S420 440 270 400Z"/>
+          <path fill="var(--second-shade)" d="M270 110H296C330 330 470 452 650 484C620 494 604 506 580 492S420 440 270 400Z"/>
+          <path d="M280 128H720" stroke="var(--second-shade)" stroke-width="18"/>
+        </g>
+        <g clip-path="url(#right)">
+          <path fill="var(--main)" d="M720 146C860 140 980 152 1170 144V400C1000 440 880 488 850 494S806 474 780 482S740 502 720 492Z"/>
+          <path fill="var(--main-shade)" d="M1170 144H1122C1086 330 960 446 780 482C806 474 830 500 850 494S1000 440 1170 400Z"/>
+        </g>
+      </g>
+    </svg>
+    <div class="fields">
+      <div class="air">
+        <h2>Copper glaze fires green.</h2>
+        <p>Copper Red fills room 2 through <span class="keep">April 18, 2027</span>. It has 38 pots from eleven American studios, shown with the test tiles that came before them.</p>
+      </div>
+      <div class="noair">
+        <p class="statement">Starve the kiln of air and it fires red.</p>
+        <p>The right moment to close the damper is hard to judge, so many firings come out brown, gray or clear. The show keeps those in the case too. It is included with admission.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="collection">
+    <div class="shelf-intro">
+      <h2>Six from the shelves in room 1, all drawn to the same scale</h2>
+      <p>The left half of each drawing is cut open. The solid dark shape is the clay itself, so you can see how thick the potter left the wall.</p>
+    </div>
+    <div class="wide" tabindex="0" role="region" aria-label="Six pots drawn to scale">
+      <div class="shelf">
+        <figure>
+          <svg viewBox="0 0 240 330" role="img" aria-label="Storage jar with a brushed blue-black flower">
+            <g transform="translate(112 330)">
+              <path fill="var(--second)" d="M0-300H72V-284H64C66-262 110-240 110-180C110-110 84-50 80 0H0Z"/>
+              <path fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" d="M20-90C30-130 44-150 62-172M34-128C20-140 16-152 18-168M46-150C64-144 78-146 90-158M12-262H62"/>
+              <path fill="var(--ink)" d="M-72-300V-284H-64C-66-262-110-240-110-180C-110-110-84-50-80 0H0V-10H-71C-76-56-100-112-100-180C-100-232-56-256-54-284V-300Z"/>
+              <path d="M-72-300H0V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Storage jar</h3>Salt-glazed stoneware, Ohio, about 1870 <span class="size">15 in. high</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 290 330" role="img" aria-label="Round white moon jar with a seam around its middle">
+            <g transform="translate(142 330)">
+              <path fill="#f4f8f2" d="M0-280H48L50-268C105-258 140-205 140-142C140-75 100-25 52-10L50 0H0Z"/>
+              <path fill="var(--second)" d="M108-236C128-210 140-178 140-142C140-75 100-25 52-10C96-48 128-120 108-236Z"/>
+              <path d="M0-138C60-138 110-140 140-146" fill="none" stroke="var(--second-shade)" stroke-width="3"/>
+              <path fill="var(--ink)" d="M-48-280L-50-268C-105-258-140-205-140-142C-140-75-100-25-52-10L-50 0H-40L-38-8H0V-16H-44C-94-32-131-78-131-142C-131-200-98-248-40-260L-39-280Z"/>
+              <path d="M-48-280H0V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Moon jar</h3>Porcelain, thrown as two bowls and joined at the middle, 1998 <span class="size">14 in. high</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 170 330" role="img" aria-label="Dark bottle with a narrow neck">
+            <g transform="translate(66 330)">
+              <path fill="var(--ink)" d="M0-220H22C22-210 12-206 12-196V-140C12-120 60-110 60-60C60-25 44-8 40 0H0Z"/>
+              <path d="M22-104C36-94 44-80 45-62" fill="none" stroke="var(--second)" stroke-width="5" stroke-linecap="round"/>
+              <path fill="var(--ink)" d="M-22-220C-22-210-12-206-12-196V-140C-12-120-60-110-60-60C-60-25-44-8-40 0H0V-8H-36C-42-18-52-32-52-60C-52-102-5-112-5-140V-198C-5-206-14-210-14-220Z"/>
+              <path d="M-22-220H0V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Bottle</h3>Stoneware, iron-black glaze, 1964 <span class="size">11 in. high</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 210 330" role="img" aria-label="Orange pitcher with a handle">
+            <g transform="translate(72 330)">
+              <path d="M44-150C102-160 104-68 58-62" fill="none" stroke="var(--signal)" stroke-width="12"/>
+              <path fill="var(--signal)" d="M0-180H52C46-160 40-150 42-130C46-110 64-95 64-60C64-30 52-10 50 0H0Z"/>
+              <path d="M0-118H45M0-108H50" stroke="var(--ink)" stroke-width="3"/>
+              <path fill="var(--ink)" d="M-66-186C-52-170-40-150-42-130C-46-110-64-95-64-60C-64-30-52-10-50 0H0V-8H-43C-46-18-56-34-56-60C-56-90-38-106-34-130C-32-150-42-168-54-182Z"/>
+              <path d="M-66-186L0-180V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Pitcher</h3>Lead-glazed redware, Pennsylvania, about 1840 <span class="size">9 in. high</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 170 330" role="img" aria-label="Small dark red tea bowl">
+            <g transform="translate(52 330)">
+              <path fill="var(--second)" d="M0-60H48C48-30 36-12 22-8L20 0H0Z"/>
+              <path fill="var(--main)" d="M0-60H48C48-38 42-24 34-16C24-22 14-12 0-17Z"/>
+              <path fill="var(--ink)" d="M-48-60C-48-30-36-12-22-8L-20 0H-13L-14-5H0V-12H-18C-30-16-41-34-41-60Z"/>
+              <path d="M-48-60H0V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Tea bowl</h3>Stoneware, copper red glaze, 2011 <span class="size">3 in. high</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 270 330" role="img" aria-label="Wide shallow dish, with a scale bar of six inches above it">
+            <path d="M4 210H124M4 201V219M64 204V216M124 201V219" stroke="var(--ink)" stroke-width="2" fill="none"/>
+            <text x="136" y="217" font-size="20" font-family="var(--text)" fill="var(--ink)">6 inches</text>
+            <g transform="translate(124 330)">
+              <path fill="var(--second-shade)" d="M0-45H120C110-24 70-10 52-8L50 0H0Z"/>
+              <path d="M0-39H116" stroke="var(--main)" stroke-width="7"/>
+              <path fill="var(--ink)" d="M-120-45C-110-24-70-10-52-8L-50 0H-42L-43-6H0V-14H-50C-72-17-100-28-111-45Z"/>
+              <path d="M-120-45H0V0" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            </g>
+          </svg>
+          <figcaption><h3>Serving dish</h3>Celadon-glazed stoneware with a painted rim, 1987 <span class="size">12 in. across</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band january" id="january">
+    <h2>Every Saturday at 11, someone is at the wheel.</h2>
+    <ul class="dates">
+      <li>
+        <p class="when">Saturdays, <span class="keep">11 a.m.</span></p>
+        <div><h3>Throwing demonstration</h3><p>A potter makes one form from start to finish, then cuts it in half so you can see the wall.</p></div>
+        <p class="cost">Free with admission</p>
+      </li>
+      <li>
+        <p class="when">Saturday, January 9, <span class="keep">1 p.m.</span></p>
+        <div><h3>Handling table: salt-glazed jars</h3><p>Pick up four jars, feel the orange-peel surface and find the maker’s mark.</p></div>
+        <p class="cost">Free with admission</p>
+      </li>
+      <li>
+        <p class="when">Sunday, January 17, <span class="keep">2 p.m.</span></p>
+        <div><h3>Talk: how copper turns red</h3><p>What happens inside the kiln, with tiles pulled at five points in one firing.</p></div>
+        <p class="cost">$5</p>
+      </li>
+      <li>
+        <p class="when">Saturday, January 23, <span class="keep">10 a.m.</span></p>
+        <div><h3>Pinch pots for ages 6 and up</h3><p>Two hours at the table. We fire your pot and call you when it is ready. Reserve at <a class="keep" href="tel:+17405550142">(740) 555-0142</a>.</p></div>
+        <p class="cost">$18, with clay and firing</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band visit" id="visit">
+    <h2>Three rooms on one floor take about an hour.</h2>
+    <div class="plan">
+      <svg viewBox="0 0 760 530" role="img" aria-label="Floor plan. The Linden Street entrance leads to the front desk. From there the rooms run in a loop: room 1, the collection; room 2, Copper Red; room 3, the wheel and handling table.">
+        <rect x="10" y="10" width="440" height="270" fill="var(--second)"/>
+        <rect x="450" y="10" width="300" height="270" fill="var(--main)"/>
+        <rect x="250" y="280" width="500" height="190" fill="var(--second)"/>
+        <rect x="10" y="280" width="240" height="190" fill="#f4f8f2"/>
+        <path d="M90 470H10V10H750V470H170M10 280H90M170 280H560M640 280H750M450 10V110M450 180V280M250 280V340M250 410V470" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="square"/>
+        <!-- shelves and pots from above -->
+        <path d="M40 34H420" stroke="var(--ink)" stroke-width="3"/>
+        <g fill="var(--ground)" stroke="var(--ink)" stroke-width="3">
+          <circle cx="66" cy="62" r="17"/><circle cx="66" cy="62" r="8"/><circle cx="122" cy="62" r="22"/><circle cx="122" cy="62" r="9"/><circle cx="176" cy="62" r="13"/><circle cx="176" cy="62" r="4"/><circle cx="226" cy="62" r="18"/><circle cx="226" cy="62" r="10"/><circle cx="276" cy="62" r="12"/><circle cx="276" cy="62" r="8"/><circle cx="328" cy="62" r="22"/><circle cx="328" cy="62" r="17"/><circle cx="386" cy="62" r="18"/><circle cx="386" cy="62" r="7"/>
+          <circle cx="520" cy="70" r="20"/><circle cx="520" cy="70" r="13"/><circle cx="600" cy="70" r="26"/><circle cx="600" cy="70" r="11"/><circle cx="684" cy="70" r="20"/><circle cx="684" cy="70" r="14"/>
+          <circle cx="676" cy="376" r="38"/><circle cx="676" cy="376" r="17"/>
+        </g>
+        <text x="40" y="176">1 Collection</text>
+        <text class="light" x="484" y="176">2 Copper Red</text>
+        <text x="284" y="366">3 Wheel and</text>
+        <text x="284" y="404">handling table</text>
+        <text x="40" y="384">Front desk</text>
+        <text x="40" y="516">Linden Street entrance</text>
+      </svg>
+    </div>
+    <div class="facts">
+      <table>
+        <caption>Hours</caption>
+        <tr><th scope="row">Wednesday to Friday</th><td>10 to 5</td></tr>
+        <tr><th scope="row">Saturday</th><td>10 to 6</td></tr>
+        <tr><th scope="row">Sunday</th><td>12 to 5</td></tr>
+        <tr><th scope="row">Monday, Tuesday and January 1</th><td>Closed</td></tr>
+      </table>
+      <table>
+        <caption>Admission</caption>
+        <tr><th scope="row">Adults</th><td>$9</td></tr>
+        <tr><th scope="row">Students and 65+</th><td>$6</td></tr>
+        <tr><th scope="row">Under 12</th><td>Free</td></tr>
+      </table>
+      <p>Buy tickets at the front desk. The entrance has no steps, and parking behind the building is free.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>A foot ring is the raised circle a pot stands on. Turn a pot over and you will often find the maker’s mark beside it.</p>
+    <address>48 Linden Street<br>Zanesville, Ohio 43701</address>
+    <p><a class="keep" href="tel:+17405550142">(740) 555-0142</a><br><a href="mailto:hello@footring.example">hello@footring.example</a></p>
+  </div>
+  <p class="big">Footring</p>
+</footer>
+
+<script>
+  // Says whether the museum is open now, in Ohio time. Without it, the plain opening days stay in place.
+  (function () {
+    var hours = { Wed: [10, 17], Thu: [10, 17], Fri: [10, 17], Sat: [10, 18], Sun: [12, 17] };
+    var names = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+    function parts(date) {
+      var out = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
+        .formatToParts(date).forEach(function (p) { out[p.type] = p.value; });
+      return out;
+    }
+    function open(p) { return p.month === '1' && p.day === '1' ? null : hours[p.weekday]; }
+    function clock(h) { return h === 12 ? 'noon' : h > 12 ? (h - 12) + ' p.m.' : h + ' a.m.'; }
+    try {
+      var now = new Date(), today = parts(now), slot = open(today), hour = Number(today.hour), text = '';
+      if (slot && hour >= slot[0] && hour < slot[1]) text = 'Open now until ' + clock(slot[1]);
+      else if (slot && hour < slot[0]) text = 'Opens today at ' + clock(slot[0]);
+      else for (var i = 1; i < 8 && !text; i++) {
+        var next = parts(new Date(now.getTime() + i * 864e5)), s = open(next);
+        if (s) text = 'Closed now, opens ' + names[next.weekday] + ' at ' + clock(s[0]);
+      }
+      if (text) document.getElementById('status').textContent = text;
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>

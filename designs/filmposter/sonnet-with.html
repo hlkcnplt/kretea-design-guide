@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Light Outdoor Film Festival, July 9–11, 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,700..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+  :root {
+    --sky: #ff6a3d;
+    --lawn: #102f27;
+    --reel: #ffd23f;
+    --cream: #fff3d6;
+    --ink: #1c130f;
+    --display: 'Big Shoulders', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    --text: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  }
+  body { margin: 0; background: var(--lawn); }
+  svg { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
+  .display { font-family: var(--display); font-weight: 900; font-optical-sizing: auto; }
+  .text { font-family: var(--text); font-size: 30px; font-weight: 500; fill: var(--cream); font-variant-numeric: tabular-nums; }
+  .day { font-weight: 800; fill: var(--reel); }
+  .film { font-weight: 800; }
+  @media print {
+    @page { size: 1080px 1350px; margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1350" role="img" aria-labelledby="t d">
+  <title id="t">Last Light Outdoor Film Festival</title>
+  <desc id="d">A giant yellow film reel sets like the sun behind a row of lawn chairs. July 9 to 11, 2027, Alder Park Great Lawn. Friday: The General. Saturday: His Girl Friday. Sunday: Charade. Gates 7 pm, films 9 pm. Free entry.</desc>
+
+  <rect width="1080" height="1350" fill="var(--sky)"/>
+
+  <!-- name and dates -->
+  <text class="display" x="60" y="352" font-size="270" textLength="960" lengthAdjust="spacingAndGlyphs" fill="var(--ink)">LAST LIGHT</text>
+  <text class="display" x="64" y="446" font-size="84" fill="var(--ink)">July 9–11, 2027</text>
+  <text x="1016" y="410" text-anchor="end" fill="var(--ink)" style="font: 800 28px var(--text)">Outdoor film</text>
+  <text x="1016" y="446" text-anchor="end" fill="var(--ink)" style="font: 800 28px var(--text)">festival</text>
+
+  <!-- the reel, setting like the sun -->
+  <g>
+    <circle cx="540" cy="930" r="440" fill="var(--reel)"/>
+    <circle cx="540" cy="930" r="410" fill="none" stroke="var(--sky)" stroke-width="8"/>
+    <!-- windows in the reel, showing sky -->
+    <g fill="var(--sky)">
+      <circle cx="540" cy="662" r="115"/>
+      <circle cx="772" cy="796" r="115"/>
+      <circle cx="308" cy="796" r="115"/>
+    </g>
+    <circle cx="540" cy="930" r="92" fill="var(--sky)"/>
+    <circle cx="540" cy="930" r="64" fill="var(--reel)"/>
+    <circle cx="540" cy="897" r="11" fill="var(--ink)"/>
+  </g>
+
+  <!-- lawn -->
+  <path d="M0 920 Q270 896 540 912 T1080 904 V1350 H0 Z" fill="var(--lawn)"/>
+
+  <!-- lawn chairs, seen from behind -->
+  <defs>
+    <g id="chair" fill="var(--lawn)" stroke="var(--lawn)" stroke-linecap="round">
+      <path d="M-34 -70 Q0 -82 34 -70 L30 -20 Q0 -10 -30 -20 Z" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-36 -68 L30 18 M36 -68 L-30 18" fill="none" stroke-width="8"/>
+      <path d="M-42 -30 H-30 M30 -30 H42" fill="none" stroke-width="7"/>
+    </g>
+  </defs>
+  <use href="#chair" transform="translate(92 906) rotate(-4)"/>
+  <use href="#chair" transform="translate(196 900) scale(.86)"/>
+  <use href="#chair" transform="translate(352 902) rotate(3) scale(1.05)"/>
+  <use href="#chair" transform="translate(456 908) scale(.9)"/>
+  <use href="#chair" transform="translate(664 906) rotate(-3)"/>
+  <use href="#chair" transform="translate(830 901) scale(.88)"/>
+  <use href="#chair" transform="translate(932 903) rotate(4) scale(1.04)"/>
+
+  <!-- program -->
+  <g class="text">
+    <text x="64" y="1016" class="day">Fri 9</text>
+    <text x="204" y="1016"><tspan class="film">The General</tspan> (1926), with live piano</text>
+    <rect x="64" y="1038" width="952" height="2" fill="var(--cream)" opacity=".3"/>
+    <text x="64" y="1084" class="day">Sat 10</text>
+    <text x="204" y="1084"><tspan class="film">His Girl Friday</tspan> (1940)</text>
+    <rect x="64" y="1106" width="952" height="2" fill="var(--cream)" opacity=".3"/>
+    <text x="64" y="1152" class="day">Sun 11</text>
+    <text x="204" y="1152"><tspan class="film">Charade</tspan> (1963)</text>
+
+    <text x="64" y="1238" class="film">Free entry. Alder Park, Great Lawn.</text>
+    <text x="64" y="1280">Gates 7:00 pm, films 9:00 pm. Bring a blanket.</text>
+    <text x="1016" y="1280" text-anchor="end">lastlight.example</text>
+  </g>
+</svg>
+</body>
+</html>

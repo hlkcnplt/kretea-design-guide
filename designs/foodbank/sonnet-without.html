@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Table Food Bank: Impact Report, Fiscal Year 2026</title>
+<!--
+  All names, figures, and quotes in this file are invented sample content.
+  Replace them, then delete the elements with class="sample".
+  To print: A4 paper, margins None, scale 100%, Background graphics on.
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --green:#17453a; --leaf:#5c8f4e; --tomato:#c8462c; --squash:#eaa63a; --cream:#faf5ea; --ink:#22302c; --muted:#5d6b66; --line:#ddd5c3; }
+  body { background:#777; color:var(--ink); font:10.5pt/1.5 "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .page { width:210mm; height:297mm; margin:8mm auto; padding:16mm 16mm 20mm; background:var(--cream); position:relative; overflow:hidden; break-after:page; }
+  .page:last-child { break-after:auto; }
+  @media print { body { background:none; } .page { margin:0; } }
+  h1, h2, h3, .num { font-family:Georgia, "Times New Roman", serif; line-height:1.1; }
+  h2 { font-size:27pt; color:var(--green); margin-bottom:5mm; }
+  h3 { font-size:14pt; color:var(--green); margin-bottom:3mm; }
+  .kicker { font-size:8.5pt; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--tomato); margin-bottom:2mm; }
+  footer { position:absolute; left:16mm; right:16mm; bottom:8mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:2mm; }
+  .sample { color:var(--tomato); font-weight:700; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:9mm; }
+  section { margin-top:8mm; }
+
+  /* Cover */
+  .cover { background:var(--green); color:var(--cream); padding:0; }
+  .cover .top { padding:18mm 18mm 0; }
+  .brand { font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:10pt; }
+  .cover h1 { font-size:50pt; margin:20mm 0 6mm; font-weight:700; }
+  .cover h1 em { color:var(--squash); }
+  .cover p { font-size:13pt; max-width:125mm; }
+  .cover svg { position:absolute; left:0; bottom:0; width:210mm; height:140mm; }
+  .cover .sample { position:absolute; top:6mm; right:8mm; color:var(--squash); font-size:8pt; }
+
+  /* Page 2 */
+  .hero { background:var(--tomato); color:#fff; border-radius:4mm; padding:7mm 9mm; display:flex; align-items:center; gap:8mm; }
+  .hero .num { font-size:54pt; white-space:nowrap; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:4mm; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:3mm; padding:4mm 5mm; }
+  .stat .num { font-size:23pt; color:var(--green); display:block; margin-bottom:1mm; }
+  .stat span:last-child { font-size:9pt; color:var(--muted); display:block; line-height:1.35; }
+  .letter p { margin-bottom:3mm; }
+
+  /* Charts */
+  .bar { display:grid; grid-template-columns:48mm 1fr 30mm; gap:4mm; align-items:center; margin-bottom:2.5mm; }
+  .track { height:6mm; background:#ece4d2; border-radius:1mm; overflow:hidden; }
+  .track i { display:block; height:100%; background:var(--leaf); }
+  .bar b { text-align:right; font-weight:600; font-size:9.5pt; }
+  .quarters { display:flex; gap:6mm; align-items:flex-end; height:47mm; border-bottom:1px solid var(--ink); }
+  .quarters div { flex:1; background:var(--green); border-radius:1mm 1mm 0 0; position:relative; }
+  .quarters .peak { background:var(--squash); }
+  .quarters span { position:absolute; top:1.5mm; width:100%; text-align:center; color:#fff; font-weight:700; }
+  .quarters .peak span { color:var(--ink); }
+  .labels { display:flex; gap:6mm; font-size:8.5pt; color:var(--muted); text-align:center; margin-top:1.5mm; }
+  .labels span { flex:1; }
+  .stack { display:flex; height:11mm; border-radius:2mm; overflow:hidden; color:#fff; font-weight:700; text-align:center; line-height:11mm; }
+  .key { display:flex; flex-wrap:wrap; gap:2mm 6mm; margin-top:3mm; font-size:9pt; }
+  .key i { display:inline-block; width:3mm; height:3mm; margin-right:1.5mm; border-radius:.6mm; }
+  blockquote { border-left:2mm solid var(--squash); padding-left:6mm; font:italic 14pt/1.4 Georgia, serif; color:var(--green); }
+  blockquote cite { display:block; margin-top:2mm; font:normal 8.5pt "Segoe UI", Arial, sans-serif; color:var(--muted); }
+
+  /* Page 4 */
+  table { width:100%; border-collapse:collapse; font-size:9.5pt; font-variant-numeric:tabular-nums; }
+  td { padding:1.6mm 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; white-space:nowrap; padding-left:2mm; }
+  tr.total td { font-weight:700; border-bottom:2px solid var(--green); }
+  .note { font-size:8.5pt; color:var(--muted); margin-top:3mm; }
+  .cta { background:var(--green); color:var(--cream); border-radius:4mm; padding:7mm 8mm; }
+  .cta h3 { color:var(--squash); }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; font-size:9.5pt; }
+</style>
+</head>
+<body>
+
+<!-- 1: Cover -->
+<div class="page cover">
+  <div class="sample">SAMPLE CONTENT: NOT REAL DATA</div>
+  <div class="top">
+    <div class="brand">Harbor Table Food Bank</div>
+    <h1>A place at<br>the table <em>for<br>every neighbor.</em></h1>
+    <p>Impact Report · Fiscal Year 2026<br>July 1, 2025 to June 30, 2026</p>
+  </div>
+  <svg viewBox="0 0 210 140" aria-label="Illustration of a crate filled with vegetables and bread">
+    <rect y="118" width="210" height="22" fill="#0f332b"/>
+    <!-- greens -->
+    <g fill="#7fae5c"><ellipse cx="62" cy="45" rx="11" ry="27" transform="rotate(-22 62 45)"/><ellipse cx="76" cy="39" rx="10" ry="29"/><ellipse cx="89" cy="46" rx="10" ry="25" transform="rotate(22 89 46)"/></g>
+    <!-- bread -->
+    <rect x="135" y="22" width="22" height="66" rx="11" fill="#d9a05b" transform="rotate(20 146 55)"/>
+    <path d="M143 34l12 7M139 46l12 7M135 58l12 7" stroke="#f6d9a8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- squash, tomatoes, carrot -->
+    <circle cx="112" cy="58" r="21" fill="#eaa63a"/><path d="M112 38q-10 20 0 40M112 38q10 20 0 40" fill="none" stroke="#c98722" stroke-width="1.5"/><rect x="110" y="31" width="4" height="9" rx="2" fill="#7fae5c"/>
+    <circle cx="83" cy="67" r="14" fill="#c8462c"/><circle cx="141" cy="69" r="13" fill="#c8462c"/><path d="M78 55l5 4 6-4-3 6h-5zM137 57l4 4 5-4-2 6h-5z" fill="#7fae5c"/>
+    <path d="M55 52l19 27-6 4z" fill="#e47b2f"/>
+    <!-- crate -->
+    <path d="M45 70h120l-8 55H53z" fill="#b98550"/>
+    <path d="M47 83h116M50 103h110" stroke="#17453a" stroke-width="4"/>
+    <path d="M60 70l5 55M150 70l-5 55" stroke="#8d5f33" stroke-width="5"/>
+  </svg>
+</div>
+
+<!-- 2: Year at a glance -->
+<div class="page">
+  <div class="kicker">The year at a glance</div>
+  <h2>More food, to more neighbors</h2>
+  <div class="hero">
+    <div class="num">4.0 million</div>
+    <div><strong>meals provided</strong><br>from 4.8 million pounds of food, up 10% from last year</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="num">46,200</span><span>people served</span></div>
+    <div class="stat"><span class="num">18,400</span><span>households reached</span></div>
+    <div class="stat"><span class="num">1.8M</span><span>pounds of fresh produce, 37% of all food</span></div>
+    <div class="stat"><span class="num">64</span><span>partner pantries, kitchens, and schools</span></div>
+    <div class="stat"><span class="num">2,150</span><span>volunteers</span></div>
+    <div class="stat"><span class="num">38,700</span><span>volunteer hours given</span></div>
+  </div>
+  <section class="letter">
+    <h3>A letter from our director</h3>
+    <div class="cols">
+      <div>
+        <p>Dear neighbors,</p>
+        <p>This year, more families came through our partners’ doors than the year before. Many were working households whose paychecks could not stretch to cover rent, child care, and groceries in the same month.</p>
+        <p>You answered. Grocers set aside good food, farmers shared their harvests, and volunteers sorted it late into the evening. Together we moved 450,000 more pounds than last year.</p>
+      </div>
+      <div>
+        <p>We also changed how we work. More of what we distribute is now fresh, and more of our partners let people choose their own food, because choice is a matter of dignity.</p>
+        <p>There is still work ahead. No one should have to skip a meal so a child can eat. Thank you for standing with us.</p>
+        <p>With gratitude,<br><strong>[Director name]</strong><br>Executive Director</p>
+      </div>
+    </div>
+  </section>
+  <footer><span>Harbor Table Food Bank · FY2026</span><span class="sample">Sample data: replace before publishing</span><span>2</span></footer>
+</div>
+
+<!-- 3: Food and people -->
+<div class="page">
+  <div class="kicker">From source to supper</div>
+  <h2>Where our food comes from</h2>
+  <div class="bar"><span>Grocery and retail rescue</span><div class="track"><i style="width:40%"></i></div><b>1.92M lb · 40%</b></div>
+  <div class="bar"><span>Federal food programs</span><div class="track"><i style="width:25%"></i></div><b>1.20M lb · 25%</b></div>
+  <div class="bar"><span>Farms and growers</span><div class="track"><i style="width:17%"></i></div><b>0.82M lb · 17%</b></div>
+  <div class="bar"><span>Purchased food</span><div class="track"><i style="width:13%"></i></div><b>0.62M lb · 13%</b></div>
+  <div class="bar"><span>Community food drives</span><div class="track"><i style="width:5%"></i></div><b>0.24M lb · 5%</b></div>
+
+  <section>
+    <h3>Pounds distributed by quarter</h3>
+    <div class="quarters">
+      <div style="height:74%"><span>1.12M</span></div>
+      <div class="peak" style="height:92%"><span>1.38M</span></div>
+      <div style="height:76%"><span>1.14M</span></div>
+      <div style="height:77.3%"><span>1.16M</span></div>
+    </div>
+    <div class="labels"><span>Jul–Sep 2025</span><span>Oct–Dec 2025</span><span>Jan–Mar 2026</span><span>Apr–Jun 2026</span></div>
+  </section>
+
+  <section>
+    <h3>Who we serve</h3>
+    <div class="stack">
+      <div style="width:34%;background:var(--tomato)">34%</div>
+      <div style="width:49%;background:var(--green)">49%</div>
+      <div style="width:17%;background:var(--squash);color:var(--ink)">17%</div>
+    </div>
+    <div class="key">
+      <span><i style="background:var(--tomato)"></i>Children under 18: 15,708</span>
+      <span><i style="background:var(--green)"></i>Adults 18–59: 22,638</span>
+      <span><i style="background:var(--squash)"></i>Adults 60 and over: 7,854</span>
+    </div>
+  </section>
+
+  <section>
+    <blockquote>“I came in for a box of food. I left with vegetables my kids actually like and someone who remembered my name.”
+      <cite>Illustrative quote. Replace with a real one, used with the speaker’s permission.</cite>
+    </blockquote>
+  </section>
+  <footer><span>Harbor Table Food Bank · FY2026</span><span class="sample">Sample data: replace before publishing</span><span>3</span></footer>
+</div>
+
+<!-- 4: Finances and get involved -->
+<div class="page">
+  <div class="kicker">Stewardship</div>
+  <h2>How your support was used</h2>
+  <div class="cols">
+    <div>
+      <h3>Revenue and support</h3>
+      <table>
+        <tr><td>Donated food (in-kind value)</td><td>$8,020,000</td></tr>
+        <tr><td>Individual gifts</td><td>$2,140,000</td></tr>
+        <tr><td>Foundations and businesses</td><td>$1,310,000</td></tr>
+        <tr><td>Government grants</td><td>$890,000</td></tr>
+        <tr><td>Events and other</td><td>$240,000</td></tr>
+        <tr class="total"><td>Total</td><td>$12,600,000</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Expenses</h3>
+      <table>
+        <tr><td>Food programs</td><td>$11,408,000</td></tr>
+        <tr><td>Fundraising</td><td>$620,000</td></tr>
+        <tr><td>Management and general</td><td>$372,000</td></tr>
+        <tr class="total"><td>Total</td><td>$12,400,000</td></tr>
+      </table>
+      <p class="note">$200,000 surplus added to operating reserves.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="stack">
+      <div style="width:92%;background:var(--leaf)">92% to food programs</div>
+      <div style="width:5%;background:var(--tomato)"></div>
+      <div style="width:3%;background:var(--squash)"></div>
+    </div>
+    <div class="key">
+      <span><i style="background:var(--leaf)"></i>Programs 92%</span>
+      <span><i style="background:var(--tomato)"></i>Fundraising 5%</span>
+      <span><i style="background:var(--squash)"></i>Management 3%</span>
+    </div>
+    <p class="note">Percentages include the value of donated food. Figures are unaudited sample values.</p>
+  </section>
+
+  <section>
+    <h3>With thanks</h3>
+    <p>To every donor, grocer, grower, volunteer, and partner agency: you made this year possible. Special thanks to <strong>[major supporters, listed with their permission]</strong>.</p>
+  </section>
+
+  <section class="cta">
+    <h3>Pull up a chair</h3>
+    <div class="three">
+      <div><strong>Give</strong><br>A monthly gift helps us plan and buy food ahead.<br>[donation web address]</div>
+      <div><strong>Volunteer</strong><br>Sort, pack, or drive. A single shift makes a difference.<br>[volunteer web address]</div>
+      <div><strong>Host a drive</strong><br>Rally your school, workplace, or congregation.<br>[email address]</div>
+    </div>
+  </section>
+
+  <section class="note">
+    <p><strong>Need food?</strong> Help is free and confidential. Find a pantry near you at [web address] or call [phone number].</p>
+    <p>Harbor Table Food Bank · [street address, city, state ZIP] · EIN [number]</p>
+  </section>
+  <footer><span>Harbor Table Food Bank · FY2026</span><span class="sample">Sample data: replace before publishing</span><span>4</span></footer>
+</div>
+
+</body>
+</html>

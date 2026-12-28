@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dutaltı Kitabevi, Dut Sokak 14, Yeldeğirmeni</title>
+<meta name="description" content="Dut ağacının altında altı bin kitap: yeni çıkanlar, ikinci el sandıkları, salı akşamı okuma grubu ve cumartesi masal saati.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%237a1f4b'/><circle cx='16' cy='16' r='5' fill='%23f3c84b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ground: #f3c84b;      /* vitrin sarısı */
+    --ink: #2a2415;
+    --main: #1f6b45;        /* dut yaprağı */
+    --main-shade: #17523a;
+    --on-main: #ffffff;
+    --second: #f0906a;      /* pembe dut */
+    --on-second: #2a2415;
+    --signal: #7a1f4b;      /* karadut */
+    --on-signal: #ffffff;
+    --paper: #fdf3d3;       /* kitap kâğıdı */
+    --display: 'Besley', Rockwell, 'Roboto Slab', Georgia, serif;
+    --text: 'Alegreya Sans', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+    --edge: clamp(20px, 4.5vw, 72px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-weight: 500; font-size: 1.125rem; line-height: 1.45; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1; text-wrap: balance; }
+  h1 { font-size: clamp(2.75rem, 6.2vw, 5.75rem); }
+  h2 { font-size: clamp(2rem, 4.4vw, 3.75rem); }
+  p { text-wrap: pretty; max-width: 62ch; }
+  p, li, td, dd { overflow-wrap: break-word; }
+  a { color: inherit; text-underline-offset: 0.18em; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  ::selection { background: var(--ink); color: var(--ground); }
+  .nowrap { white-space: nowrap; }
+
+  .section { padding: clamp(56px, 8vw, 128px) var(--edge); }
+  .lead { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); margin-top: 20px; }
+
+  /* Üst bant */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding: 8px var(--edge); min-height: 64px; }
+  .top .name { font-family: var(--display); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; text-decoration: none; padding-block: 10px; }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .top nav a { display: inline-block; padding-block: 11px; font-weight: 700; text-decoration: none; }
+  .top nav a:hover, .top .name:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  /* İlk ekran: solda söz, sağda raftaki kitap */
+  .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(800px, calc(100svh - 64px)); }
+  .hero-words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px; padding: clamp(32px, 5vw, 80px) clamp(24px, 4vw, 64px) clamp(40px, 5vw, 80px) var(--edge); }
+  .hero-words .lead { margin-top: 0; }
+  .hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .status { font-size: 1rem; line-height: 1.35; }
+  .status strong { display: block; font-weight: 700; }
+  .hero-shelf { --pad: clamp(20px, 4vw, 56px); background: var(--main); color: var(--on-main); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(32px, 4vw, 56px) var(--pad) 0; }
+  .hero-shelf .book { width: min(100%, 460px); margin-inline: auto; }
+  .hero-shelf .board { margin-inline: calc(-1 * var(--pad)); background: var(--main-shade); }
+  .hero-shelf .where { padding-block: 14px 22px; font-size: 1rem; max-width: none; }
+
+  .action { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.7em 1.5em; background: var(--signal); color: var(--on-signal); font-weight: 700; text-decoration: none; transition: background-color 150ms; }
+  .action:hover { background: var(--ink); color: var(--ground); }
+  .action:active { translate: 0 1px; }
+
+  /* Kitap: üstte resim, dolu bantta ad, altta üç bilgi */
+  .book { --band: var(--main); --on-band: var(--on-main); display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-left: 14px solid var(--ink); border-left-color: color-mix(in oklab, var(--band) 72%, #000); }
+  .book .cover { width: 100%; height: auto; aspect-ratio: var(--ratio, 1 / 1); }
+  .book .band { background: var(--band); color: var(--on-band); padding: 14px 16px 16px; }
+  .book .band h2, .book .band h3 { font-size: 1.3125rem; line-height: 1.08; }
+  .book .band h2 { font-size: clamp(1.5rem, 2.4vw, 2.125rem); }
+  .book .band p { margin-top: 6px; font-size: 1rem; line-height: 1.25; }
+  .facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  .facts > div { padding: 8px 8px 10px; }
+  .facts > div + div { border-left: 2px solid var(--ink); }
+  .facts dt { font-size: 0.875rem; line-height: 1.2; }
+  .facts dd { font-family: var(--display); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .facts small { font-family: var(--text); font-size: 0.8125rem; font-weight: 700; }
+  .hero-shelf .facts > div { padding: 10px 14px 12px; }
+  .hero-shelf .facts dd { font-size: clamp(1.125rem, 1.7vw, 1.5rem); }
+  .b-signal { --band: var(--signal); --on-band: var(--on-signal); }
+  .b-second { --band: var(--second); --on-band: var(--on-second); }
+  .b-ink { --band: var(--ink); --on-band: var(--paper); }
+  .board { height: 18px; background: var(--main); }
+
+  /* Resim renkleri */
+  .c-ground { fill: var(--ground); } .c-ink { fill: var(--ink); } .c-main { fill: var(--main); } .c-shade { fill: var(--main-shade); }
+  .c-second { fill: var(--second); } .c-signal { fill: var(--signal); } .c-paper { fill: var(--paper); }
+  .rim { stroke: var(--ink); stroke-width: 7; }
+  .hand { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; fill: none; }
+  .wave { stroke: var(--paper); stroke-width: 4; stroke-linecap: round; fill: none; }
+
+  /* Raflar */
+  .shelves { padding-inline: 0; }
+  .shelves > header { padding-inline: var(--edge); }
+  .strip { margin-top: clamp(32px, 5vw, 64px); overflow-x: auto; min-width: 0; }
+  .strip-inner { min-width: calc(5 * 220px + 4 * 20px + 2 * var(--edge)); }
+  .strip .row { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 20px; align-items: end; padding-inline: var(--edge); }
+  .shelves .note { padding: 18px var(--edge) 0; font-size: 1rem; }
+
+  /* Dükkân planı */
+  .plan { background: var(--signal); color: var(--paper); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: center; }
+  .plan > * { min-width: 0; }
+  .plan-words { grid-column: 1 / span 5; }
+  .plan-draw { grid-column: 7 / -1; }
+  .plan-draw svg { width: 100%; height: auto; }
+  .walls { fill: none; stroke: var(--paper); stroke-width: 10; stroke-linejoin: miter; }
+  .thin { fill: none; stroke: var(--paper); stroke-width: 2; }
+  .glass { stroke: var(--signal); stroke-width: 4; }
+  .pl-t { font-family: var(--text); font-size: 18px; font-weight: 500; fill: var(--paper); }
+  .pl-l { font-family: var(--display); font-size: 22px; font-weight: 800; fill: var(--signal); text-anchor: middle; }
+  .pl-k { font-family: var(--text); font-size: 18px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+  .racks { margin-top: 32px; }
+  .racks li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding-block: 12px; border-top: 2px solid var(--paper); }
+  .racks .letter { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1; color: var(--ground); }
+  .racks .what strong { display: block; font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+  .racks .what span { font-size: 1rem; }
+  .racks .count { font-family: var(--display); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ground); }
+  .racks .count small { font-family: var(--text); font-size: 0.875rem; font-weight: 500; }
+  .plan-words .key { margin-top: 20px; font-size: 1rem; }
+
+  /* Hafta */
+  .week table { width: 100%; border-collapse: collapse; margin-top: clamp(32px, 5vw, 56px); }
+  .week th, .week td { text-align: left; vertical-align: baseline; padding: 16px; border-top: 2px solid var(--ink); }
+  .week thead th { border-top: 0; font-size: 0.875rem; font-weight: 700; padding-block: 0 8px; }
+  .week tbody th { width: 27%; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.8vw, 2.375rem); letter-spacing: -0.02em; line-height: 1.05; white-space: nowrap; }
+  .week td.hours { width: 19%; font-family: var(--display); font-weight: 700; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .week tr.today th, .week tr.today td { background: var(--ink); color: var(--paper); }
+  .week .mark { display: block; font-family: var(--text); font-size: 0.875rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; }
+
+  /* Sorular */
+  .asks { background: var(--second); color: var(--on-second); }
+  .qa { margin-top: clamp(32px, 5vw, 56px); }
+  .qa > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; padding-block: 26px; border-top: 2px solid var(--ink); }
+  .qa dt { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 2.2vw, 1.875rem); letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+  .qa dd { max-width: 60ch; font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
+
+  /* Alt bant */
+  .foot { background: var(--main); color: var(--on-main); padding: clamp(48px, 7vw, 104px) var(--edge) 32px; }
+  .foot .big { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 17vw, 16rem); letter-spacing: -0.04em; line-height: 0.85; color: var(--ground); }
+  .foot .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: clamp(32px, 5vw, 64px); }
+  .foot h3 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .foot a:hover { color: var(--ground); }
+  .foot .fine { margin-top: 48px; font-size: 0.875rem; max-width: none; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-words { padding: 28px var(--edge) 44px; gap: 22px; }
+    .hero-shelf { padding-top: 40px; }
+    .plan-words, .plan-draw { grid-column: 1 / -1; }
+    .foot .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .action { width: 100%; }
+    .hero-act { width: 100%; }
+    .week thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .week table, .week tbody { display: block; }
+    .week tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 2px solid var(--ink); }
+    .week th, .week td { border-top: 0; padding: 14px 12px; }
+    .week tbody th, .week td.hours { width: auto; }
+    .week td.hours { text-align: right; align-self: end; }
+    .week td.what { grid-column: 1 / -1; padding-top: 0; }
+    .week td.what:empty { display: none; }
+    .qa > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Kapak desenleri -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="tik">
+      <path class="hand" d="M0-42V-36M42 0H36M0 42V36M-42 0H-36" style="stroke-width:4"/>
+    </g>
+    <pattern id="p-yildiz" width="75" height="75" patternUnits="userSpaceOnUse">
+      <circle class="c-ground" cx="12" cy="18" r="3"/>
+      <circle class="c-ground" cx="50" cy="40" r="5"/>
+      <circle class="c-ground" cx="30" cy="62" r="2.5"/>
+    </pattern>
+    <pattern id="p-kemer" width="120" height="100" patternUnits="userSpaceOnUse" patternTransform="translate(-14 -30)">
+      <path class="c-main" d="M8 100V45a22 22 0 0 1 44 0V100z"/>
+      <path class="c-signal" d="M68 100V68a22 22 0 0 1 44 0V100z"/>
+      <circle class="c-paper" cx="30" cy="48" r="6"/>
+      <circle class="c-paper" cx="90" cy="70" r="6"/>
+    </pattern>
+    <pattern id="p-portakal" width="110" height="110" patternUnits="userSpaceOnUse" patternTransform="translate(-12 -8)">
+      <circle class="c-second" cx="30" cy="34" r="24"/>
+      <path class="c-main" d="M30 10c8-10 18-8 22-4-6 8-14 8-22 4z"/>
+      <circle class="c-ink" cx="30" cy="40" r="2.5"/>
+      <circle class="c-second" cx="83" cy="86" r="22"/>
+      <path class="c-main" d="M83 64c8-10 18-8 22-4-6 8-14 8-22 4z"/>
+      <circle class="c-ink" cx="83" cy="92" r="2.5"/>
+    </pattern>
+    <pattern id="p-dalga" width="60" height="26" patternUnits="userSpaceOnUse">
+      <path class="wave" d="M0 13q15-12 30 0t30 0"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="name" href="#ust">Dutaltı Kitabevi</a>
+  <nav aria-label="Sayfa içi">
+    <ul>
+      <li><a href="#raflar">Raflar</a></li>
+      <li><a href="#plan">Plan</a></li>
+      <li><a href="#hafta">Hafta</a></li>
+      <li><a href="#sorular">Sorular</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="ust">
+
+  <section class="hero">
+    <div class="hero-words">
+      <h1>Dut ağacının altında altı bin kitap</h1>
+      <p class="lead">Dutaltı, Yeldeğirmeni'nde Dut Sokak 14'te 42 metrekarelik bir kitapçı. Yeni çıkanlar duvarlarda, ikinci el kitaplar vitrinin önündeki sandıklarda, okuma grubu her salı 19:00'da.</p>
+      <div class="hero-act">
+        <a class="action" href="tel:+902165550142">Haftanın kitabını telefonla ayırt</a>
+        <p class="status" id="durum"><strong>Salıdan pazara açığız.</strong> Pazartesi kapalıyız. <span class="nowrap">0216 555 01 42</span></p>
+      </div>
+    </div>
+
+    <div class="hero-shelf">
+      <article class="book b-signal" style="--ratio: 6 / 5">
+        <svg class="cover" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Her biri başka bir saati gösteren on iki saat">
+          <rect class="c-ground" width="600" height="500"/>
+          <g transform="translate(90 80) scale(1.3)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(300)"/><path class="hand" d="M0 0V-36" transform="rotate(60)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(270 60) scale(0.8)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(45)"/><path class="hand" d="M0 0V-36" transform="rotate(180)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(430 110) scale(1.6)"><circle class="c-second rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(200)"/><path class="hand" d="M0 0V-36" transform="rotate(330)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(590 40) scale(0.9)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(120)"/><path class="hand" d="M0 0V-36" transform="rotate(270)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(40 270) scale(0.9)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(15)"/><path class="hand" d="M0 0V-36" transform="rotate(240)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(210 230) scale(1.5)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(330)"/><path class="hand" d="M0 0V-36" transform="rotate(90)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(385 300) scale(0.9)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(90)"/><path class="hand" d="M0 0V-36"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(540 300) scale(1.3)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(250)"/><path class="hand" d="M0 0V-36" transform="rotate(150)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(100 440) scale(1.4)"><circle class="c-second rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(160)"/><path class="hand" d="M0 0V-36" transform="rotate(300)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(300 440)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(60)"/><path class="hand" d="M0 0V-36" transform="rotate(210)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(450 460) scale(1.2)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24" transform="rotate(280)"/><path class="hand" d="M0 0V-36" transform="rotate(30)"/><circle class="c-ink" r="5"/></g>
+          <g transform="translate(610 480) scale(0.8)"><circle class="c-paper rim" r="50"/><use href="#tik"/><path class="hand" d="M0 0V-24"/><path class="hand" d="M0 0V-36" transform="rotate(120)"/><circle class="c-ink" r="5"/></g>
+        </svg>
+        <div class="band">
+          <h2>Saatleri Ayarlama Enstitüsü</h2>
+          <p>Ahmet Hamdi Tanpınar. Haftanın kitabı, salı grubunun bu ay okuduğu roman.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Sayfa</dt><dd>382</dd></div>
+          <div><dt>Fiyat</dt><dd>290 <small>TL</small></dd></div>
+          <div><dt>Raf</dt><dd>A2</dd></div>
+        </dl>
+      </article>
+      <div class="board"></div>
+      <p class="where">Raf A2: kapıdan girince soldaki duvar, yukarıdan ikinci raf.</p>
+    </div>
+  </section>
+
+  <section class="section shelves" id="raflar">
+    <header>
+      <h2>Bu hafta rafa giren beş kitap</h2>
+      <p class="lead">Her kitabın altında üç bilgi var: kaç sayfa, kaç lira, hangi rafta. Raf kodunu aşağıdaki planda bulursunuz.</p>
+    </header>
+
+    <div class="strip" tabindex="0" role="region" aria-label="Bu haftanın kitapları, yana kaydırılabilir">
+      <div class="strip-inner">
+        <div class="row">
+
+          <article class="book b-signal" style="--ratio: 1 / 1">
+            <svg class="cover" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yıldızlı gökte birbirinin ayı olan iki gezegen">
+              <rect class="c-ink" width="300" height="300"/>
+              <rect width="300" height="300" fill="url(#p-yildiz)"/>
+              <circle class="c-second" cx="105" cy="190" r="120"/>
+              <circle class="c-paper" cx="225" cy="88" r="58"/>
+            </svg>
+            <div class="band"><h3>Mülksüzler</h3><p>Ursula K. Le Guin</p></div>
+            <dl class="facts">
+              <div><dt>Sayfa</dt><dd>344</dd></div>
+              <div><dt>Fiyat</dt><dd>320 <small>TL</small></dd></div>
+              <div><dt>Raf</dt><dd>B4</dd></div>
+            </dl>
+          </article>
+
+          <article class="book" style="--ratio: 5 / 6">
+            <svg class="cover" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Üst üste dizilmiş kemerli yapılar">
+              <rect class="c-second" width="300" height="360"/>
+              <rect width="300" height="360" fill="url(#p-kemer)"/>
+            </svg>
+            <div class="band"><h3>Görünmez Kentler</h3><p>Italo Calvino</p></div>
+            <dl class="facts">
+              <div><dt>Sayfa</dt><dd>168</dd></div>
+              <div><dt>Fiyat</dt><dd>210 <small>TL</small></dd></div>
+              <div><dt>Raf</dt><dd>B1</dd></div>
+            </dl>
+          </article>
+
+          <article class="book b-ink" style="--ratio: 6 / 5">
+            <svg class="cover" viewBox="0 0 300 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yapraklı portakallar">
+              <rect class="c-ground" width="300" height="250"/>
+              <rect width="300" height="250" fill="url(#p-portakal)"/>
+            </svg>
+            <div class="band"><h3>Şeker Portakalı</h3><p>José Mauro de Vasconcelos</p></div>
+            <dl class="facts">
+              <div><dt>Sayfa</dt><dd>182</dd></div>
+              <div><dt>Fiyat</dt><dd>190 <small>TL</small></dd></div>
+              <div><dt>Raf</dt><dd>D</dd></div>
+            </dl>
+          </article>
+
+          <article class="book b-second" style="--ratio: 4 / 5">
+            <svg class="cover" viewBox="0 0 300 375" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yıldızlı gece ve hilal">
+              <rect class="c-signal" width="300" height="375"/>
+              <rect width="300" height="375" fill="url(#p-yildiz)"/>
+              <circle class="c-paper" cx="190" cy="130" r="62"/>
+              <circle class="c-signal" cx="216" cy="110" r="56"/>
+            </svg>
+            <div class="band"><h3>Göğe Bakma Durağı</h3><p>Turgut Uyar</p></div>
+            <dl class="facts">
+              <div><dt>Sayfa</dt><dd>160</dd></div>
+              <div><dt>Fiyat</dt><dd>240 <small>TL</small></dd></div>
+              <div><dt>Raf</dt><dd>C3</dd></div>
+            </dl>
+          </article>
+
+          <article class="book b-signal" style="--ratio: 1 / 1">
+            <svg class="cover" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dalgalı deniz ve ufukta batan güneş">
+              <rect class="c-second" width="300" height="300"/>
+              <circle class="c-ground" cx="205" cy="112" r="62"/>
+              <rect class="c-main" y="112" width="300" height="188"/>
+              <rect y="125" width="300" height="182" fill="url(#p-dalga)"/>
+            </svg>
+            <div class="band"><h3>Aganta Burina Burinata</h3><p>Halikarnas Balıkçısı</p></div>
+            <dl class="facts">
+              <div><dt>Sayfa</dt><dd>236</dd></div>
+              <div><dt>Fiyat</dt><dd>230 <small>TL</small></dd></div>
+              <div><dt>Raf</dt><dd>A5</dd></div>
+            </dl>
+          </article>
+
+        </div>
+        <div class="board"></div>
+      </div>
+    </div>
+    <p class="note">Telefonla ayırttığınız kitabı üç gün kasada bekletiriz.</p>
+  </section>
+
+  <section class="section plan" id="plan">
+    <div class="plan-words">
+      <h2>Kırk iki metrekarede beş raf</h2>
+      <p class="lead">Dükkân küçük, aradığınızı bulmanız bir dakika sürer. Bulamazsanız kasaya sorun.</p>
+      <ul class="racks">
+        <li><span class="letter">A</span><span class="what"><strong>Türk edebiyatı</strong><span>Roman ve öykü, sol duvar</span></span><span class="count">1.400 <small>kitap</small></span></li>
+        <li><span class="letter">B</span><span class="what"><strong>Dünya edebiyatı</strong><span>Çeviri roman, arka duvar</span></span><span class="count">1.900 <small>kitap</small></span></li>
+        <li><span class="letter">C</span><span class="what"><strong>Şiir ve deneme</strong><span>Sağ duvar, kasanın yanı</span></span><span class="count">800 <small>kitap</small></span></li>
+        <li><span class="letter">D</span><span class="what"><strong>Çocuk masası</strong><span>3–12 yaş, ortadaki alçak masa</span></span><span class="count">700 <small>kitap</small></span></li>
+        <li><span class="letter">E</span><span class="what"><strong>İkinci el sandıkları</strong><span>Vitrinin önü, tanesi 40 TL'den başlar</span></span><span class="count">1.200 <small>kitap</small></span></li>
+      </ul>
+      <p class="key">Raf kodunda harf duvarı, rakam yukarıdan kaçıncı raf olduğunu gösterir. B4, arka duvarın dördüncü rafıdır.</p>
+    </div>
+
+    <figure class="plan-draw">
+      <svg viewBox="0 0 480 492" role="img" aria-label="Dükkânın planı: sol duvarda A, arka duvarda B, sağ duvarda C rafı, ortada D çocuk masası, vitrinin önünde E ikinci el sandıkları. Kapı sağ altta, dut ağacı kapının yanında.">
+        <!-- ölçüler -->
+        <path class="thin" d="M50 24H172M228 24H350M50 17V31M350 17V31"/>
+        <text class="pl-t" x="200" y="30" text-anchor="middle">6 m</text>
+        <path class="thin" d="M374 46V198M374 246V396M367 46H381M367 396H381"/>
+        <text class="pl-t" x="374" y="228" text-anchor="middle">7 m</text>
+        <!-- duvarlar, kapı, vitrin -->
+        <path class="walls" d="M250 396H50V46H350V396H310"/>
+        <path class="glass" d="M70 396H220"/>
+        <path class="thin" d="M310 396V336A60 60 0 0 0 250 396"/>
+        <!-- raflar -->
+        <rect class="c-paper" x="60" y="56" width="28" height="250"/>
+        <text class="pl-l" x="74" y="189">A</text>
+        <rect class="c-paper" x="96" y="56" width="246" height="28"/>
+        <text class="pl-l" x="219" y="78">B</text>
+        <rect class="c-paper" x="314" y="92" width="28" height="170"/>
+        <text class="pl-l" x="328" y="185">C</text>
+        <rect class="c-paper" x="150" y="160" width="100" height="70"/>
+        <text class="pl-l" x="200" y="203">D</text>
+        <rect class="c-paper" x="70" y="352" width="150" height="30"/>
+        <text class="pl-l" x="145" y="375">E</text>
+        <!-- kasa ve koltuk -->
+        <rect class="c-second" x="262" y="280" width="74" height="36"/>
+        <text class="pl-k" x="299" y="304">Kasa</text>
+        <circle class="c-second" cx="118" cy="318" r="17"/>
+        <text class="pl-t" x="142" y="324">Koltuk</text>
+        <!-- sokak -->
+        <text class="pl-t" x="145" y="424" text-anchor="middle">Vitrin</text>
+        <text class="pl-t" x="280" y="424" text-anchor="middle">Kapı</text>
+        <text class="pl-t" x="50" y="466">Dut Sokak</text>
+        <text class="pl-t" x="356" y="466" text-anchor="end">Dut ağacı</text>
+        <circle class="c-main" cx="410" cy="440" r="44" stroke="#fdf3d3" stroke-width="3"/>
+        <circle class="c-shade" cx="417" cy="447" r="31"/>
+        <circle class="c-second" cx="392" cy="420" r="4"/>
+        <circle class="c-second" cx="428" cy="418" r="4"/>
+        <circle class="c-second" cx="400" cy="456" r="4"/>
+        <circle class="c-second" cx="438" cy="446" r="4"/>
+        <circle class="c-second" cx="424" cy="470" r="4"/>
+        <circle class="c-second" cx="384" cy="442" r="4"/>
+        <circle class="c-ink" cx="410" cy="440" r="5"/>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="section week" id="hafta">
+    <h2>Altı gün açık, salı akşamı okuma grubu</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Gün</th><th scope="col">Saatler</th><th scope="col">Dükkânda ne var</th></tr>
+      </thead>
+      <tbody>
+        <tr data-day="1"><th scope="row">Pazartesi</th><td class="hours">Kapalı</td><td class="what">Koliler açılır, raflar dizilir.</td></tr>
+        <tr data-day="2"><th scope="row">Salı</th><td class="hours">10:00–21:00</td><td class="what">19:00'da okuma grubu. Bu ay Saatleri Ayarlama Enstitüsü, 12 sandalye.</td></tr>
+        <tr data-day="3"><th scope="row">Çarşamba</th><td class="hours">10:00–20:00</td><td class="what">Yeni çıkanlar öğlene kadar rafa girer.</td></tr>
+        <tr data-day="4"><th scope="row">Perşembe</th><td class="hours">10:00–20:00</td><td class="what">14:00–18:00 arası ikinci el kitap alıyoruz.</td></tr>
+        <tr data-day="5"><th scope="row">Cuma</th><td class="hours">10:00–20:00</td><td class="what">Sipariş edilen kitaplar gelir, sahiplerini ararız.</td></tr>
+        <tr data-day="6"><th scope="row">Cumartesi</th><td class="hours">10:00–20:00</td><td class="what">11:00'de masal saati, 4–8 yaş, ücretsiz.</td></tr>
+        <tr data-day="0"><th scope="row">Pazar</th><td class="hours">11:00–18:00</td><td class="what">Hava güzelse dut ağacının altında çay.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section asks" id="sorular">
+    <h2>Kasada en çok sorulan dört şey</h2>
+    <dl class="qa">
+      <div>
+        <dt>Aradığım kitap rafta yoksa?</dt>
+        <dd>Sipariş ederiz. Çoğu kitap üç iş gününde gelir, geldiği gün sizi ararız. Kapora almıyoruz.</dd>
+      </div>
+      <div>
+        <dt>Eski kitaplarımı alır mısınız?</dt>
+        <dd>Perşembe günleri 14:00–18:00 arası getirin. Roman, şiir ve çocuk kitabı alıyoruz; ders kitabı ve ansiklopedi almıyoruz. Karşılığını nakit ya da dükkân kredisi olarak veririz.</dd>
+      </div>
+      <div>
+        <dt>Okuma grubuna nasıl katılırım?</dt>
+        <dd>Salı 19:00'da gelmeniz yeter. 12 sandalyemiz var, yerinizi ayırtmak için önceden arayın. Ayın kitabı grupta %10 indirimli.</dd>
+      </div>
+      <div>
+        <dt>Hediye paketi yapıyor musunuz?</dt>
+        <dd>Evet, ücretsiz. Kitabı ambalaj kâğıdına sarar, içine isterseniz el yazısıyla bir not koyarız.</dd>
+      </div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="big">Dutaltı</p>
+  <div class="cols">
+    <div>
+      <h3>Adres</h3>
+      <p>Dut Sokak No: 14<br>Yeldeğirmeni, Kadıköy<br>İstanbul</p>
+    </div>
+    <div>
+      <h3>Nasıl gelinir</h3>
+      <p>Kadıköy iskelesinden yürüyerek 12 dakika, Ayrılık Çeşmesi durağından 6 dakika. Kapının önündeki dut ağacını arayın.</p>
+    </div>
+    <div>
+      <h3>Bize ulaşın</h3>
+      <p><a class="nowrap" href="tel:+902165550142">0216 555 01 42</a><br><a href="mailto:merhaba@dutalti.example">merhaba@dutalti.example</a><br>Salı–cumartesi 10:00'dan, pazar 11:00'den itibaren</p>
+    </div>
+  </div>
+  <p class="fine">Dutaltı Kitabevi, Dut Sokak'taki dut ağacının altında.</p>
+</footer>
+
+<script>
+(function () {
+  // Dükkânın saatleri: 0 pazar ... 6 cumartesi. Pazartesi kapalı.
+  var hours = { 0: [11, 18], 1: null, 2: [10, 21], 3: [10, 20], 4: [10, 20], 5: [10, 20], 6: [10, 20] };
+  var names = ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'];
+  var short = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var day, now;
+  try {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var get = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; };
+    day = short[get('weekday')];
+    now = parseInt(get('hour'), 10) + parseInt(get('minute'), 10) / 60;
+  } catch (e) { return; }
+  if (day === undefined || isNaN(now)) return;
+
+  var hh = function (n) { return (n < 10 ? '0' : '') + n + ':00'; };
+  var today = hours[day], head, rest;
+  if (today && now >= today[0] && now < today[1]) {
+    head = 'Şu an açığız.';
+    rest = 'Bugün kapanış ' + hh(today[1]) + '.';
+  } else if (today && now < today[0]) {
+    head = 'Henüz kapalıyız.';
+    rest = 'Bugün açılış ' + hh(today[0]) + '.';
+  } else {
+    var d = day, steps = 0;
+    do { d = (d + 1) % 7; steps++; } while (!hours[d]);
+    head = 'Şu an kapalıyız.';
+    rest = 'Açılış ' + (steps === 1 ? 'yarın' : names[d]) + ' ' + hh(hours[d][0]) + '.';
+  }
+  var el = document.getElementById('durum');
+  if (el) {
+    el.textContent = '';
+    var s = document.createElement('strong'); s.textContent = head; el.appendChild(s);
+    el.appendChild(document.createTextNode(rest + ' '));
+    var t = document.createElement('span'); t.className = 'nowrap'; t.textContent = '0216 555 01 42'; el.appendChild(t);
+  }
+  var row = document.querySelector('.week tr[data-day="' + day + '"]');
+  if (row) {
+    row.classList.add('today');
+    var m = document.createElement('span'); m.className = 'mark'; m.textContent = 'Bugün';
+    row.querySelector('th').appendChild(m);
+  }
+})();
+</script>
+</body>
+</html>

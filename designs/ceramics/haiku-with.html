@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay House Museum of Ceramics</title>
+<meta name="description" content="A small museum of hand-made ceramics: 1,200 objects, four galleries, open Tuesday to Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Commissioner:wght@400..800&display=swap">
+<style>
+/* Direction: Kilim (warm). Colors and fonts are roles, not decoration. */
+:root {
+  --ground: #982a32;      /* oxblood, the page */
+  --ink: #fdeed8;         /* cream text on oxblood */
+  --main: #1f3a5f;        /* indigo: bands, footer, drawn parts */
+  --on-main: #fdeed8;
+  --second: #dd9c36;      /* ochre: exhibition field, pot body */
+  --on-second: #000000;
+  --signal: #ffd98f;      /* pale gold: the action */
+  --on-signal: #982a32;
+  --display: 'Rozha One', 'Bodoni MT', Didot, Georgia, serif;
+  --text: 'Commissioner', 'Helvetica Neue', Arial, sans-serif;
+  --pad: clamp(20px, 5vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--text); font-weight: 400; line-height: 1.5; }
+p, li, td { overflow-wrap: break-word; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; letter-spacing: -0.005em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(3rem, 8.4vw, 8rem); line-height: 0.95; }
+h2 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); }
+h3 { font-size: 1.5rem; line-height: 1.15; }
+p { margin: 0; text-wrap: pretty; }
+
+.section { padding: clamp(56px, 8vw, 128px) var(--pad); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.grid > * { min-width: 0; grid-column: 1 / -1; }
+.c-text { grid-column: 1 / span 6; }
+.c-fig  { grid-column: 7 / span 6; }
+
+.eyebrow { font-size: 0.875rem; letter-spacing: 0.01em; opacity: 1; }
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.375rem); max-width: 34em; }
+
+.btn {
+  display: inline-block; min-height: 48px; padding: 12px 24px; border-radius: 4px;
+  background: var(--signal); color: var(--on-signal); text-decoration: none;
+  font-weight: 700; font-size: 1rem; line-height: 24px; border: 0; cursor: pointer;
+}
+.btn:hover { background: #fff; }
+.btn:focus-visible { outline-color: #fff; }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn--ghost:hover { background: rgba(253, 238, 216, 0.12); }
+
+/* Header */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 20px var(--pad); }
+.brand { font-family: var(--display); font-size: 1.5rem; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.nav a { text-decoration: none; font-weight: 600; padding: 8px 0; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Hero */
+.hero { padding-top: clamp(32px, 6vw, 80px); align-items: center; }
+.hero h1 { margin-bottom: 28px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero svg { width: 100%; height: auto; }
+
+/* Kilim band divider */
+.band { width: 100%; height: 56px; }
+
+/* Exhibition: second field */
+.exhibit { background: var(--second); color: var(--on-second); }
+.exhibit .eyebrow { font-weight: 700; }
+.exhibit h2 { margin: 12px 0 24px; }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 0; margin-top: 8px; }
+.swatch { padding: 18px 14px 16px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+.swatch b { font-size: 1.0625rem; line-height: 1.2; }
+.swatch span { font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.swatch--1 { background: #1f3a5f; }
+.swatch--2 { background: #3e7a6e; }
+.swatch--3 { background: #7a2c1c; }
+.swatch--4 { background: #e9e1cf; color: #000; }
+.swatch--5 { background: #5d4a7c; }
+.swatch--6 { background: #2b2b2b; }
+.swatch--7 { background: #c7d6d0; color: #000; }
+.swatch--8 { background: #b4612b; }
+.caption { font-size: 0.875rem; margin-top: 12px; }
+
+/* Collection index */
+.collection h2 { margin-bottom: 40px; }
+.rooms { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.rooms li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; gap: 8px 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid rgba(253, 238, 216, 0.35); }
+.rooms .name { font-family: var(--display); font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.05; }
+.rooms .detail { font-size: 1.0625rem; }
+.rooms .count { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; white-space: nowrap; }
+
+/* Visit: table first */
+.visit { background: var(--main); color: var(--on-main); }
+.visit h2 { margin-bottom: 28px; }
+.table-wrap { min-width: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid rgba(253, 238, 216, 0.3); vertical-align: top; }
+th { font-weight: 700; }
+td.num, th.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.visit .note { font-size: 0.875rem; margin-top: 16px; opacity: 0.9; }
+
+/* Footer */
+.site-footer { background: var(--main); color: var(--on-main); padding-top: 56px; padding-bottom: 40px; border-top: 0; }
+.site-footer .grid > div { font-size: 0.9375rem; }
+.site-footer h3 { font-family: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+.site-footer a { text-underline-offset: 4px; }
+.legal { margin-top: 40px; font-size: 0.875rem; opacity: 0.85; }
+
+/* Phone */
+@media (max-width: 760px) {
+  .c-text, .c-fig { grid-column: 1 / -1 !important; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rooms li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .rooms .count { text-align: left; }
+  .f-col { grid-column: 1 / -1 !important; }
+}
+@media (min-width: 761px) { .f-col { grid-column: span 4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">Clay House</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#exhibition">Exhibition</a>
+    <a href="#collection">Collection</a>
+    <a href="#visit">Visit</a>
+    <a href="#shop">Shop</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero: one large headline, one real picture -->
+  <section class="section hero grid" aria-labelledby="hero-title">
+    <div class="c-text">
+      <p class="eyebrow">Museum of ceramics, est. 1961 · 1,200 objects</p>
+      <h1 id="hero-title">Every pot here was shaped by hand.</h1>
+      <p class="lead">Four galleries of stoneware, porcelain and earthenware, from village kilns to studio benches. Free entry on the first Sunday of each month.</p>
+      <div class="actions">
+        <a class="btn" href="#visit">Plan your visit</a>
+        <a class="btn btn--ghost" href="#collection">Browse the collection</a>
+      </div>
+    </div>
+
+    <div class="c-fig">
+      <svg viewBox="0 0 600 500" role="img" aria-label="Drawing of an ochre bowl with an indigo band of kilim pattern and a cream glaze drip on the rim">
+        <defs>
+          <clipPath id="bowl-body">
+            <path d="M70 190 H530 C530 360 430 450 300 450 C170 450 70 360 70 190 Z"/>
+          </clipPath>
+          <pattern id="bowl-band" width="44" height="44" patternUnits="userSpaceOnUse">
+            <rect width="44" height="44" fill="#dd9c36"/>
+            <path d="M22 4 L40 22 L22 40 L4 22 Z" fill="#1f3a5f"/>
+            <path d="M22 13 L31 22 L22 31 L13 22 Z" fill="#982a32"/>
+          </pattern>
+        </defs>
+        <!-- foot -->
+        <path d="M200 446 H400 L392 482 H208 Z" fill="#1f3a5f"/>
+        <!-- body -->
+        <path d="M70 190 H530 C530 360 430 450 300 450 C170 450 70 360 70 190 Z" fill="#dd9c36"/>
+        <g clip-path="url(#bowl-body)">
+          <rect x="60" y="262" width="480" height="88" fill="url(#bowl-band)"/>
+        </g>
+        <!-- glaze drip -->
+        <path d="M120 190 H168 V258 C168 282 150 292 144 276 C138 262 120 262 120 282 V190 Z" fill="#fdeed8"/>
+        <!-- rim -->
+        <ellipse cx="300" cy="190" rx="230" ry="36" fill="#1f3a5f"/>
+        <ellipse cx="300" cy="190" rx="196" ry="25" fill="#3b5f86"/>
+        <ellipse cx="300" cy="190" rx="196" ry="25" fill="none" stroke="#fdeed8" stroke-width="3" opacity="0.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Kilim band divider -->
+  <svg class="band" viewBox="0 0 1200 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="kilim" width="56" height="56" patternUnits="userSpaceOnUse">
+        <rect width="56" height="56" fill="#1f3a5f"/>
+        <path d="M28 4 L52 28 L28 52 L4 28 Z" fill="#dd9c36"/>
+        <path d="M28 16 L40 28 L28 40 L16 28 Z" fill="#982a32"/>
+        <rect x="26" y="26" width="4" height="4" fill="#fdeed8"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="56" fill="url(#kilim)"/>
+  </svg>
+
+  <!-- Current exhibition: second field, picture is a glaze chart -->
+  <section class="section exhibit grid" id="exhibition" aria-labelledby="ex-title">
+    <div class="c-text">
+      <p class="eyebrow">Now showing until 30 August 2027</p>
+      <h2 id="ex-title">Ash, iron and copper: eight glazes from one kiln yard</h2>
+      <p class="lead">A room of test tiles and finished bowls, fired in the same kiln over six seasons. Each label gives the glaze, the firing temperature and the atmosphere.</p>
+      <p style="margin-top:28px"><a class="btn" href="#visit" style="background:#000;color:#fff">Book a timed ticket</a></p>
+    </div>
+    <div class="c-fig">
+      <div class="swatches" role="list" aria-label="Eight glazes in the exhibition">
+        <div class="swatch swatch--1" role="listitem"><b>Wood ash blue</b><span>1280 °C · reduction</span></div>
+        <div class="swatch swatch--2" role="listitem"><b>Celadon green</b><span>1260 °C · reduction</span></div>
+        <div class="swatch swatch--3" role="listitem"><b>Iron oxblood</b><span>1240 °C · oxidation</span></div>
+        <div class="swatch swatch--4" role="listitem"><b>Salt white</b><span>1300 °C · salt</span></div>
+        <div class="swatch swatch--5" role="listitem"><b>Copper red</b><span>1220 °C · reduction</span></div>
+        <div class="swatch swatch--6" role="listitem"><b>Tenmoku black</b><span>1290 °C · oxidation</span></div>
+        <div class="swatch swatch--7" role="listitem"><b>Ash grey</b><span>1270 °C · wood</span></div>
+        <div class="swatch swatch--8" role="listitem"><b>Rutile tan</b><span>1250 °C · oxidation</span></div>
+      </div>
+      <p class="caption">Test tiles from the kiln log, 2021–2026. Temperatures are the cone 10 targets recorded for each firing.</p>
+    </div>
+  </section>
+
+  <!-- Collection: an index, the list is the page -->
+  <section class="section collection" id="collection" aria-labelledby="col-title">
+    <div class="grid">
+      <div class="c-text" style="grid-column: 1 / -1">
+        <h2 id="col-title">Four galleries, in the order they were made</h2>
+      </div>
+      <div style="grid-column: 1 / -1">
+        <ul class="rooms">
+          <li>
+            <span class="name">Village stoneware</span>
+            <span class="detail">Storage jars, butter pots and mugs from the 1700s to 1880s, most glazed with salt.</span>
+            <span class="count">312 objects</span>
+          </li>
+          <li>
+            <span class="name">Porcelain and the workshop</span>
+            <span class="detail">Cups, plates and figures from the regional works, with moulds and the tools used to make them.</span>
+            <span class="count">284 objects</span>
+          </li>
+          <li>
+            <span class="name">Studio century</span>
+            <span class="detail">Pieces by potters working between 1900 and 1990, including the wheel and bench from the founding studio.</span>
+            <span class="count">371 objects</span>
+          </li>
+          <li>
+            <span class="name">Kiln yard</span>
+            <span class="detail">Test tiles, firing logs and glaze recipes. The room is open to visitors and used for weekend demonstrations.</span>
+            <span class="count">233 objects</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit: table first -->
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="grid">
+      <div class="c-text">
+        <h2 id="visit-title">Open Tuesday to Sunday</h2>
+        <p class="lead">Last entry is 45 minutes before closing. Groups of ten or more should book ahead.</p>
+      </div>
+      <div class="c-fig table-wrap">
+        <table>
+          <caption style="text-align:left; font-weight:700; padding-bottom:12px; font-size:1.0625rem;">Hours and tickets</caption>
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Hours</th><th scope="col" class="num">Adult</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tuesday to Friday</th><td>10:00 to 17:00</td><td class="num">$12</td></tr>
+            <tr><th scope="row">Saturday and Sunday</th><td>10:00 to 18:00</td><td class="num">$14</td></tr>
+            <tr><th scope="row">Monday</th><td>Closed</td><td class="num">–</td></tr>
+            <tr><th scope="row">Under 16</th><td>All days</td><td class="num">Free</td></tr>
+          </tbody>
+        </table>
+        <p class="note">First Sunday of each month: free entry, 10:00 to 18:00.</p>
+        <p style="margin-top:28px"><a class="btn" href="#visit">Book a timed ticket</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="shop">
+  <div class="section" style="padding-top:0; padding-bottom:0">
+    <div class="grid">
+      <div class="f-col"><h3>Clay House Museum of Ceramics</h3><p>14 Potter’s Row<br>Your City, ST 00000</p></div>
+      <div class="f-col"><h3>Contact</h3><p>Phone (000) 000-0000<br><a href="#visit">Ask a question</a></p></div>
+      <div class="f-col"><h3>Shop</h3><p>Glaze tiles, books and a small range of seconds from the kiln yard. <a href="#shop">Visit the shop</a>.</p></div>
+    </div>
+    <p class="legal">© 2026 Clay House Museum of Ceramics. Address, phone, prices and collection figures are placeholders to replace.</p>
+  </div>
+</footer>
+
+</body>
+</html>

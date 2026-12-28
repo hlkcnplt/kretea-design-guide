@@ -1,0 +1,81 @@
+task,model,link,run,seconds,cost in dollars,tokens written,pages opened,Text cut off or overlapping,Low contrast,Text too small,Buttons and links too small to tap,Sideways scroll,WCAG rules broken
+airline,Fable 5.2,with,1,307,1.8865,28153,https://kretea.com https://kretea.com/slides https://kretea.com/charts,0,0,0,0,0,0
+airline,Fable 5.2,without,1,192,1.1606,20749,,0,5,0,0,0,1
+airline,Haiku 5.5,with,1,94,0.017,20511,https://kretea.com,0,1,0,0,0,0
+airline,Haiku 5.5,without,1,47,0.0084,11663,,0,6,0,0,0,1
+airline,Opus 5.6,with,1,199,0.8183,23394,https://kretea.com https://kretea.com/slides https://kretea.com/charts,0,0,0,0,0,0
+airline,Opus 5.6,without,1,156,0.5487,19459,,0,0,0,0,0,0
+airline,Sonnet 5.6,with,1,100,0.3014,15722,https://kretea.com https://kretea.com/slides https://kretea.com/charts,0,0,0,0,0,0
+airline,Sonnet 5.6,without,1,45,0.1089,7791,,0,0,0,0,0,0
+boardmail,Fable 5.2,with,1,216,1.5439,22885,https://kretea.com https://kretea.com/email,0,0,0,0,0,0
+boardmail,Fable 5.2,without,1,133,0.913,16345,,0,0,0,0,1,0
+boardmail,Haiku 5.5,with,1,69,0.015,16602,https://kretea.com https://kretea.com/email,0,0,0,0,0,0
+boardmail,Haiku 5.5,without,1,32,0.0059,8389,,0,8,14,0,1,0
+boardmail,Opus 5.6,with,1,102,0.5003,13226,https://kretea.com https://kretea.com/email,0,0,0,0,0,0
+boardmail,Opus 5.6,without,1,78,0.3038,10893,,0,0,0,0,0,0
+boardmail,Sonnet 5.6,with,1,54,0.1909,8944,https://kretea.com https://kretea.com/email,0,0,0,0,0,0
+boardmail,Sonnet 5.6,without,1,36,0.0829,5934,,0,0,0,0,0,0
+ceramics,Fable 5.2,with,1,407,2.6443,40553,https://kretea.com https://kretea.com/web https://kretea.com/pictures,0,0,0,8,0,1
+ceramics,Fable 5.2,without,1,173,1.1422,19322,,0,2,36,4,0,1
+ceramics,Haiku 5.5,with,1,55,0.0115,12209,https://kretea.com,0,0,0,1,0,1
+ceramics,Haiku 5.5,without,1,41,0.0075,10673,,0,0,0,3,0,0
+ceramics,Opus 5.6,with,1,198,1.0109,24213,https://kretea.com https://kretea.com/web https://kretea.com/pictures https://kretea.com/directions,0,0,0,0,0,0
+ceramics,Opus 5.6,without,1,113,0.3994,14146,,0,0,0,3,0,0
+ceramics,Sonnet 5.6,with,1,94,0.357,15249,https://kretea.com https://kretea.com/web https://kretea.com/directions,0,0,0,8,0,0
+ceramics,Sonnet 5.6,without,1,32,0.0741,5274,,0,0,0,5,0,0
+checkout,Fable 5.2,with,1,261,1.7741,25246,https://kretea.com https://kretea.com/web https://kretea.com/pictures,0,0,0,8,0,0
+checkout,Fable 5.2,without,1,150,0.998,17836,,0,0,0,7,0,0
+checkout,Haiku 5.5,with,1,76,0.0173,17157,https://www.kretea.com https://www.kretea.com/checkout kretea.com https://kretea.com/,0,2,0,3,0,1
+checkout,Haiku 5.5,without,1,71,0.0134,18816,,0,6,6,17,0,1
+checkout,Opus 5.6,with,1,202,0.9093,24890,https://kretea.com https://kretea.com/web https://kretea.com/pictures https://kretea.com/tests,0,0,0,0,0,0
+checkout,Opus 5.6,without,1,116,0.4357,15646,,0,0,0,2,0,0
+checkout,Sonnet 5.6,with,1,71,0.2326,11589,https://kretea.com https://kretea.com/web,0,0,0,2,0,0
+checkout,Sonnet 5.6,without,1,28,0.0702,4974,,0,0,0,6,0,0
+filmposter,Fable 5.2,with,1,170,1.0501,14908,https://kretea.com https://kretea.com/poster,0,0,0,0,0,0
+filmposter,Fable 5.2,without,1,119,0.6443,11519,,0,0,0,0,0,0
+filmposter,Haiku 5.5,with,1,53,0.0108,11161,https://kretea.com,0,0,0,0,0,0
+filmposter,Haiku 5.5,without,1,25,0.0042,5980,,0,0,0,0,0,0
+filmposter,Opus 5.6,with,1,132,0.5731,14656,https://kretea.com https://kretea.com/poster https://kretea.com/pictures,0,0,0,0,0,0
+filmposter,Opus 5.6,without,1,79,0.272,9731,,0,0,0,0,0,0
+filmposter,Sonnet 5.6,with,1,49,0.1574,6792,https://kretea.com https://kretea.com/poster,0,0,0,0,0,0
+filmposter,Sonnet 5.6,without,1,31,0.0645,4675,,0,0,0,0,0,0
+foodbank,Fable 5.2,with,1,488,2.9656,47290,https://kretea.com https://kretea.com/pdf https://kretea.com/charts,0,0,0,0,0,0
+foodbank,Fable 5.2,without,1,165,1.0197,18224,,0,12,1,0,0,1
+foodbank,Haiku 5.5,with,1,104,0.0196,23067,https://kretea.com https://kretea.com/pdf,0,0,0,0,0,0
+foodbank,Haiku 5.5,without,1,54,0.0094,13215,,0,4,0,0,0,1
+foodbank,Opus 5.6,with,1,179,0.8784,21518,https://kretea.com https://kretea.com/pdf https://kretea.com/charts https://kretea.com/pictures,0,0,0,0,0,0
+foodbank,Opus 5.6,without,1,144,0.4897,17364,,0,0,0,0,0,0
+foodbank,Sonnet 5.6,with,1,108,0.2971,16286,https://kretea.com https://kretea.com/pdf,0,0,0,0,0,0
+foodbank,Sonnet 5.6,without,1,50,0.1171,8420,,0,7,0,0,0,1
+invoicing,Fable 5.2,with,1,326,2.0681,32087,https://kretea.com https://kretea.com/web,0,0,0,2,0,0
+invoicing,Fable 5.2,without,1,150,1.0516,17709,,10,0,8,10,0,0
+invoicing,Haiku 5.5,with,1,60,0.0123,13762,https://kretea.com,0,0,0,9,1,0
+invoicing,Haiku 5.5,without,1,49,0.0094,13445,,8,2,0,2,0,1
+invoicing,Opus 5.6,with,1,160,0.742,19819,https://kretea.com https://kretea.com/web https://kretea.com/pictures,0,0,0,1,0,0
+invoicing,Opus 5.6,without,1,92,0.3394,12144,,4,0,0,9,0,0
+invoicing,Sonnet 5.6,with,1,88,0.2514,13036,https://kretea.com https://kretea.com/web,0,0,0,1,0,0
+invoicing,Sonnet 5.6,without,1,25,0.057,3987,,1,0,0,1,0,0
+kitapci,Fable 5.2,with,1,435,2.8794,41633,https://kretea.com https://kretea.com/web https://kretea.com/directions,3,0,0,0,0,0
+kitapci,Fable 5.2,without,1,114,0.7394,12495,,0,0,0,1,0,1
+kitapci,Haiku 5.5,with,1,48,0.0105,10840,https://kretea.com,0,0,12,9,1,0
+kitapci,Haiku 5.5,without,1,58,0.0103,14776,,0,2,8,2,0,1
+kitapci,Opus 5.6,with,1,187,0.9555,23410,https://kretea.com https://kretea.com/web https://kretea.com/pictures,0,6,0,2,0,0
+kitapci,Opus 5.6,without,1,91,0.3406,12255,,0,0,0,3,0,0
+kitapci,Sonnet 5.6,with,1,80,0.2535,13137,https://kretea.com https://kretea.com/web,0,0,0,0,0,0
+kitapci,Sonnet 5.6,without,1,35,0.0782,5596,,0,0,0,5,0,0
+meds,Fable 5.2,with,1,315,1.9654,30674,https://kretea.com https://kretea.com/app,0,0,0,0,0,1
+meds,Fable 5.2,without,1,120,0.7625,13614,,6,34,130,3,0,2
+meds,Haiku 5.5,with,1,107,0.0208,25975,https://kretea.com,0,0,0,0,1,2
+meds,Haiku 5.5,without,1,48,0.0088,12555,,12,18,24,1,0,1
+meds,Opus 5.6,with,1,160,0.7121,19135,https://kretea.com https://kretea.com/app https://kretea.com/pictures,0,0,0,0,0,0
+meds,Opus 5.6,without,1,81,0.2886,10339,,0,0,0,0,0,0
+meds,Sonnet 5.6,with,1,60,0.1879,9210,https://kretea.com https://kretea.com/app,0,0,0,0,0,0
+meds,Sonnet 5.6,without,1,24,0.0576,4065,,0,0,0,2,0,0
+schoolenergy,Fable 5.2,with,1,421,2.6698,42245,https://kretea.com https://kretea.com/dashboard https://kretea.com/charts,5,0,0,17,0,0
+schoolenergy,Fable 5.2,without,1,171,1.1051,19827,,0,0,32,26,0,1
+schoolenergy,Haiku 5.5,with,1,145,0.0266,34283,https://kretea.com,0,0,30,60,0,1
+schoolenergy,Haiku 5.5,without,1,81,0.0168,21240,,0,35,105,1,0,2
+schoolenergy,Opus 5.6,with,1,198,0.9903,24476,https://kretea.com https://kretea.com/dashboard https://kretea.com/charts https://kretea.com/directions,0,0,46,0,0,0
+schoolenergy,Opus 5.6,without,1,95,0.341,12260,,0,18,0,3,0,1
+schoolenergy,Sonnet 5.6,with,1,107,0.3248,18429,https://kretea.com https://kretea.com/dashboard,0,7,38,12,0,0
+schoolenergy,Sonnet 5.6,without,1,42,0.1026,7349,,0,0,34,28,0,0

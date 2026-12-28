@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfork Air: third quarter 2026 results for the board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@400..900&family=Sofia+Sans:wght@400..800&display=swap">
+<style>
+  :root {
+    --ground: #edf1ef; --ink: #14221f; --main: #0a6b57; --on-main: #edf1ef;
+    --second: #f2b705; --on-second: #14221f; --signal: #cf2338; --on-signal: #edf1ef;
+    --quiet: #4d5f5a;          /* quiet text on the light ground */
+    --quiet-dark: #a9bab4;     /* quiet text on the dark ink */
+    --quiet-main: #cfe3dc;     /* quiet text on the green */
+    --display: 'Sofia Sans Extra Condensed', 'Arial Narrow', 'Helvetica Neue Condensed', Impact, sans-serif;
+    --text: 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+  @page { size: 1600px 900px; margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--text); }
+  @media screen { body { background: #6f7773; } .slide { margin: 0 auto 24px; } }
+
+  .slide {
+    position: relative; width: 1600px; height: 900px; padding: 88px 96px 44px; overflow: hidden; contain: strict; break-after: page;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    display: grid; grid-template: auto 1fr auto / repeat(12, minmax(0, 1fr)); gap: 40px 24px; isolation: isolate;
+    background: var(--ground); color: var(--ink); font: 400 30px/1.4 var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .slide > * { grid-column: 1 / -1; min-width: 0; }
+  .slide > .bleed { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .slide h1, .slide h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  .slide h1 { font-size: 124px; line-height: 0.95; }
+  .slide h2 { font-size: 68px; line-height: 1.04; }
+  .slide p { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  .slide > .proof { min-height: 0; }
+  .slide svg { display: block; }
+  .slide svg text { font-family: var(--text); }
+  .slide svg .d { font-family: var(--display); font-weight: 800; }
+  .source { grid-row: 3; display: flex; justify-content: space-between; gap: 24px; font-size: 18px; line-height: 1; color: var(--quiet); }
+
+  /* 1 cover */
+  .cover { background: var(--main); color: var(--on-main); }
+  .cover .words { grid-column: 1 / 7; grid-row: 1 / 3; align-self: end; }
+  .cover .words p { margin-top: 28px; color: var(--quiet-main); max-width: 40ch; }
+  .cover .source { grid-column: 1 / 7; color: var(--quiet-main); }
+
+  /* 2 giant number */
+  .number { background: var(--second); color: var(--on-second); }
+  .number .source { color: var(--ink); }
+  .number .proof { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-content: end; }
+  .number .big { grid-column: 1 / 9; font: 800 380px/0.8 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+  .number .big span { font-size: 0.5em; letter-spacing: 0; margin-left: 0.04em; }
+  .number .beside { grid-column: 9 / -1; align-self: end; }
+  .number .seats { grid-column: 1 / -1; width: 100%; height: auto; }
+
+  /* 3 chart */
+  .chart .proof { grid-column: 1 / 10; width: 100%; height: 100%; }
+  .chart aside { grid-column: 10 / -1; grid-row: 2; align-self: start; padding-top: 30px; }
+  .chart aside p + p { margin-top: 24px; }
+  .chart aside b { font-weight: 800; }
+
+  /* 4 lanes */
+  .lanes { background: var(--ink); color: var(--ground); }
+  .lanes .head p { margin-top: 16px; color: var(--quiet-dark); }
+  .lanes .proof { width: 100%; height: 100%; }
+  .lanes .source { color: var(--quiet-dark); }
+
+  /* 5 table */
+  .routes table { width: 100%; border-collapse: collapse; font-size: 34px; line-height: 1.2; align-self: start; }
+  .routes th { font-size: 22px; font-weight: 400; color: var(--quiet); text-align: right; padding: 0 20px 12px; white-space: nowrap; }
+  .routes th:first-child { text-align: left; }
+  .routes td { padding: 15px 20px; text-align: right; border-top: 1px solid color-mix(in oklab, var(--ink) 18%, var(--ground)); white-space: nowrap; }
+  .routes td:first-child { text-align: left; font-weight: 800; }
+  .routes .fill { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 16px; align-items: center; }
+  .routes .fill i { display: block; height: 26px; background: color-mix(in oklab, var(--ink) 28%, var(--ground)); }
+  .routes tr.on td { background: var(--main); color: var(--on-main); border-top-color: var(--main); font-weight: 800; }
+  .routes tr.on .fill i { background: var(--on-main); }
+
+  /* 6 the ask */
+  .slide.halves { grid-template: 1fr / 5fr 7fr; gap: 0; padding: 0; }
+  .halves > * { grid-column: auto; min-width: 0; }
+  .halves .ask { background: var(--main); color: var(--on-main); padding: 88px 72px 44px 96px; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; }
+  .halves .ask p { color: var(--quiet-main); }
+  .halves .ask .source { grid-row: auto; color: var(--quiet-main); }
+  .halves .buys { padding: 88px 96px 44px 72px; display: grid; grid-template-rows: auto 1fr auto; }
+  .buys dl > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid color-mix(in oklab, var(--ink) 18%, var(--ground)); }
+  .buys dl > div:first-child { border-top: 0; padding-top: 0; }
+  .buys dt { font: 800 116px/0.9 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+  .buys dt small { font-size: 0.42em; font-weight: 800; margin-left: 0.12em; }
+  .buys .cost dt { color: var(--signal); }
+  .buys .source { grid-row: 3; justify-content: flex-end; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover: full-bleed picture -->
+<section class="slide cover">
+  <svg class="bleed" viewBox="0 0 1600 900" role="img" aria-label="A twin turboprop seen from above, rolling past the number 28 on a runway">
+    <rect x="900" y="0" width="700" height="900" fill="#14221f"/>
+    <rect x="924" y="0" width="8" height="900" fill="#edf1ef"/>
+    <rect x="1309" y="0" width="10" height="38" fill="#edf1ef"/>
+    <text class="d" x="1314" y="868" font-size="340" text-anchor="middle" fill="#edf1ef">28</text>
+    <defs>
+      <g id="atr">
+        <!-- wing -->
+        <path d="M-249 280 L-75 264 H75 L249 280 V304 L75 320 H-75 L-249 304Z"/>
+        <!-- nacelles -->
+        <rect x="-86" y="226" width="22" height="106" rx="9"/>
+        <rect x="64" y="226" width="22" height="106" rx="9"/>
+        <!-- fuselage -->
+        <path d="M0 70 C16 70 26 100 26 135 V440 C26 500 8 560 0 572 C-8 560 -26 500 -26 440 V135 C-26 100 -16 70 0 70Z"/>
+        <!-- tailplane -->
+        <path d="M-67 548 L-10 532 H10 L67 548 V566 L0 574 L-67 566Z"/>
+      </g>
+    </defs>
+    <use href="#atr" transform="translate(1334 20)" fill="#000" opacity=".42"/>
+    <g transform="translate(1314 0)">
+      <!-- wing with de-icing boots on the leading edge -->
+      <path d="M-249 280 L-75 264 H75 L249 280 V304 L75 320 H-75 L-249 304Z" fill="#edf1ef"/>
+      <path d="M0 264 H75 L249 280 V304 L75 320 H0Z" fill="#cfd8d4"/>
+      <path d="M-249 280 L-75 264 H75 L249 280 V287 L75 271 H-75 L-249 287Z" fill="#46574f"/>
+      <path d="M-249 280 V304 M249 280 V304" stroke="#f2b705" stroke-width="6"/>
+      <!-- nacelles, spinners and propellers -->
+      <rect x="-86" y="226" width="22" height="106" rx="9" fill="#f2b705"/>
+      <rect x="64" y="226" width="22" height="106" rx="9" fill="#f2b705"/>
+      <path d="M-75 226 h11 v97 a9 9 0 0 1 -9 9 h-2Z M75 226 h11 v97 a9 9 0 0 1 -9 9 h-2Z" fill="#c99700"/>
+      <path d="M-83 228 L-75 208 L-67 228Z M67 228 L75 208 L83 228Z" fill="#edf1ef"/>
+      <path d="M-111 226 H-39 M39 226 H111" stroke="#edf1ef" stroke-width="5" stroke-linecap="round"/>
+      <!-- fuselage -->
+      <path d="M0 70 C16 70 26 100 26 135 V440 C26 500 8 560 0 572 C-8 560 -26 500 -26 440 V135 C-26 100 -16 70 0 70Z" fill="#edf1ef"/>
+      <path d="M0 70 C16 70 26 100 26 135 V440 C26 500 8 560 0 572Z" fill="#cfd8d4"/>
+      <path d="M-17 104 C-10 92 10 92 17 104 L13 114 C6 106 -6 106 -13 114Z" fill="#14221f"/>
+      <path d="M0 150 V250 M0 334 V470" stroke="#0a6b57" stroke-width="8"/>
+      <!-- fin and T-tail -->
+      <path d="M0 478 V560" stroke="#c99700" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-67 548 L-10 532 H10 L67 548 V566 L0 574 L-67 566Z" fill="#f2b705"/>
+      <path d="M0 532 H10 L67 548 V566 L0 574Z" fill="#c99700"/>
+      <path d="M-67 548 L-10 532 H10 L67 548 V554 L10 538 H-10 L-67 554Z" fill="#46574f"/>
+    </g>
+  </svg>
+  <div class="words">
+    <h1>The third quarter beat plan by <span class="nw">$2.1 million</span></h1>
+    <p>Northfork Air, July to September 2026. Revenue was $64.8 million and operating income $6.9 million.</p>
+  </div>
+  <p class="source"><span>Board pre-read. Figures are unaudited.</span></p>
+</section>
+
+<!-- 2. Giant number -->
+<section class="slide number">
+  <h2>Fuller aircraft, not higher fares, earned the extra $2.1 million</h2>
+  <div class="proof">
+    <div class="big">81.4<span>%</span></div>
+    <p class="beside">Of every 100 seats, 81 flew full. The plan assumed 78. Fares rose 1% on last year and capacity 4.4%.</p>
+    <svg class="seats" viewBox="0 0 1408 170" role="img" aria-label="A cabin of 100 seats with 81 filled and 19 empty">
+      <defs>
+        <pattern id="full" width="56.32" height="170" patternUnits="userSpaceOnUse">
+          <g fill="#14221f"><rect x="0" y="2" width="46" height="30" rx="7"/><rect x="0" y="38" width="46" height="30" rx="7"/><rect x="0" y="102" width="46" height="30" rx="7"/><rect x="0" y="138" width="46" height="30" rx="7"/></g>
+        </pattern>
+        <pattern id="empty" width="56.32" height="170" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#14221f" stroke-width="3"><rect x="1.5" y="3.5" width="43" height="27" rx="6"/><rect x="1.5" y="39.5" width="43" height="27" rx="6"/><rect x="1.5" y="103.5" width="43" height="27" rx="6"/><rect x="1.5" y="139.5" width="43" height="27" rx="6"/></g>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="1126.4" height="170" fill="url(#full)"/>
+      <rect x="1126.4" y="0" width="281.6" height="170" fill="url(#empty)"/>
+      <rect x="1126.4" y="2" width="46" height="30" rx="7" fill="#14221f"/>
+    </svg>
+  </div>
+  <p class="source"><span>Seats filled is revenue passenger miles over available seat miles. Third quarter 2025: 77.9%. Plan: 78.2%.</span><span>2</span></p>
+</section>
+
+<!-- 3. One chart -->
+<section class="slide chart">
+  <h2>Each seat mile now earns 2.3¢ more than it costs, the widest gap in two years</h2>
+  <svg class="proof" viewBox="0 0 1050 520" role="img" aria-label="Revenue per seat mile rose to 21.6 cents while cost fell to 19.3 cents in the third quarter of 2026">
+    <g stroke="#14221f" stroke-opacity=".15">
+      <path d="M60 450H830"/><path d="M60 345H830"/><path d="M60 240H830"/><path d="M60 135H830"/><path d="M60 30H830"/>
+    </g>
+    <g fill="#4d5f5a" font-size="22" text-anchor="end">
+      <text x="46" y="458">18¢</text><text x="46" y="353">19¢</text><text x="46" y="248">20¢</text><text x="46" y="143">21¢</text><text x="46" y="38">22¢</text>
+    </g>
+    <g fill="#4d5f5a" font-size="22" text-anchor="middle">
+      <text x="60" y="484">Q4</text><text x="170" y="484">Q1</text><text x="280" y="484">Q2</text><text x="390" y="484">Q3</text>
+      <text x="500" y="484">Q4</text><text x="610" y="484">Q1</text><text x="720" y="484">Q2</text><text x="830" y="484">Q3</text>
+      <text x="60" y="512">2024</text><text x="170" y="512">2025</text><text x="610" y="512">2026</text>
+    </g>
+    <!-- the gap -->
+    <path d="M668.2 246.2 L720 177 L830 72 V313.5 L720 261Z" fill="#f2b705" fill-opacity=".55"/>
+    <!-- cost -->
+    <path d="M60 229.5 L170 198 L280 219 L390 240 L500 208.5 L610 229.5 L720 261 L830 313.5" fill="none" stroke="#14221f" stroke-opacity=".45" stroke-width="4" stroke-linejoin="round"/>
+    <!-- revenue -->
+    <path d="M60 303 L170 387 L280 250.5 L390 208.5 L500 261 L610 324 L720 177 L830 72" fill="none" stroke="#0a6b57" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="830" cy="72" r="9" fill="#0a6b57"/><circle cx="830" cy="313.5" r="7" fill="#6f7b77"/>
+    <g fill="#14221f" font-size="24">
+      <text x="850" y="80" font-weight="800">Revenue 21.6¢</text>
+      <text x="850" y="201">Gap 2.3¢</text>
+      <text x="850" y="322">Cost 19.3¢</text>
+    </g>
+  </svg>
+  <aside>
+    <p><b>Revenue per seat mile rose 6%</b> on last year.</p>
+    <p><b>Cost fell 3.5%</b> as the E175s flew more hours a day.</p>
+  </aside>
+  <p class="source"><span>Operating revenue and operating cost per available seat mile, cents, by quarter, fourth quarter 2024 to third quarter 2026.</span><span>3</span></p>
+</section>
+
+<!-- 4. Lanes on a time axis -->
+<section class="slide lanes">
+  <div class="head">
+    <h2>Two engine faults kept ships 404 and 406 on the ground for 31 unplanned days</h2>
+    <p>148 flights were cancelled. Completion fell to 97.6%, against a plan of 98.5%.</p>
+  </div>
+  <svg class="proof" viewBox="0 0 1408 490" role="img" aria-label="Maintenance schedule for six ATR 72-600 aircraft from July to September. Ship 404 ran 10 days past its planned C-check and ship 406 was out 21 days for an engine removal.">
+    <g fill="#a9bab4" font-size="24">
+      <text x="150" y="30">July</text><text x="564.5" y="30">August</text><text x="978.9" y="30">September</text>
+    </g>
+    <g stroke="#a9bab4" stroke-width="2"><path d="M150 40V54"/><path d="M564.5 40V54"/><path d="M978.9 40V54"/><path d="M1380 40V54"/></g>
+    <g fill="#edf1ef" fill-opacity=".07">
+      <rect x="150" y="60" width="1230" height="66"/><rect x="150" y="130" width="1230" height="66"/><rect x="150" y="200" width="1230" height="66"/>
+      <rect x="150" y="270" width="1230" height="66"/><rect x="150" y="340" width="1230" height="66"/><rect x="150" y="410" width="1230" height="66"/>
+    </g>
+    <g class="d" fill="#edf1ef" font-size="42">
+      <text x="0" y="108">Ship 401</text><text x="0" y="178">Ship 402</text><text x="0" y="248">Ship 403</text>
+      <text x="0" y="318">Ship 404</text><text x="0" y="388">Ship 405</text><text x="0" y="458">Ship 406</text>
+    </g>
+    <!-- planned work -->
+    <g fill="#f2b705">
+      <rect x="684.8" y="70" width="93.6" height="46"/>
+      <rect x="216.9" y="140" width="93.5" height="46"/>
+      <rect x="1072.5" y="210" width="173.8" height="46"/>
+      <rect x="310.4" y="280" width="187.2" height="46"/>
+      <rect x="1152.8" y="350" width="93.5" height="46"/>
+    </g>
+    <!-- days beyond plan -->
+    <g fill="#cf2338">
+      <rect x="497.6" y="280" width="133.7" height="46"/>
+      <rect x="872" y="420" width="280.8" height="46"/>
+    </g>
+    <g font-size="22" font-weight="800" fill="#14221f">
+      <text x="696" y="101">Gear</text><text x="228" y="171">Props</text><text x="1084" y="241">C-check</text>
+      <text x="322" y="311">C-check</text><text x="1164" y="381">Props</text>
+    </g>
+    <g font-size="22" font-weight="800" fill="#edf1ef">
+      <text x="509" y="311">+10 days</text><text x="884" y="451">Engine, +21 days</text>
+    </g>
+  </svg>
+  <p class="source"><span>ATR 72-600 fleet, July 1 to September 30, 2026. Yellow is planned work, red is days beyond plan. The eight E175s had no unplanned days.</span><span>4</span></p>
+</section>
+
+<!-- 5. Table -->
+<section class="slide routes">
+  <h2>Idaho Falls lost $0.9 million, so its two daily flights move to Bozeman on February 15</h2>
+  <table>
+    <thead>
+      <tr><th>Route from Boise</th><th>Daily flights</th><th>Seats filled</th><th>Operating income, $ million</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Bozeman</td><td>4</td><td><div class="fill"><i style="width:88%"></i><span>88%</span></div></td><td>+2.6</td></tr>
+      <tr><td>Spokane</td><td>6</td><td><div class="fill"><i style="width:84%"></i><span>84%</span></div></td><td>+2.3</td></tr>
+      <tr><td>Reno</td><td>4</td><td><div class="fill"><i style="width:82%"></i><span>82%</span></div></td><td>+1.4</td></tr>
+      <tr><td>Missoula</td><td>3</td><td><div class="fill"><i style="width:79%"></i><span>79%</span></div></td><td>+0.8</td></tr>
+      <tr class="on"><td>Idaho Falls</td><td>2</td><td><div class="fill"><i style="width:61%"></i><span>61%</span></div></td><td>−0.9</td></tr>
+    </tbody>
+  </table>
+  <p class="source"><span>Third quarter 2026. Five of 11 routes shown. The other six earned $0.7 million together, for a total of $6.9 million.</span><span>5</span></p>
+</section>
+
+<!-- 6. The ask: two fields -->
+<section class="slide halves">
+  <div class="ask">
+    <h2>We ask the board to approve $4.2 million for a spare engine and a second maintenance line</h2>
+    <p>Vote by January 15, 2027, so the engine is in Boise by March.</p>
+    <p class="source"><span>Questions before the vote: cfo@northforkair.example</span></p>
+  </div>
+  <div class="buys">
+    <dl>
+      <div><dt>$2.9<small>M</small></dt><dd>Spare PW127 engine on a five-year lease, kept in Boise.</dd></div>
+      <div><dt>$1.3<small>M</small></dt><dd>Second overnight maintenance line: four mechanics and tooling.</dd></div>
+      <div class="cost"><dt>$1.6<small>M</small></dt><dd>What the 148 cancelled flights cost in the third quarter alone.</dd></div>
+    </dl>
+    <span></span>
+    <p class="source"><span>6</span></p>
+  </div>
+</section>
+
+</body>
+</html>

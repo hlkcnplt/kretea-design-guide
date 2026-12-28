@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Street Ceramics Museum</title>
+<meta name="description" content="A small museum of pots, plates and tiles. Open Wednesday to Sunday, 10 to 5.">
+<style>
+:root{
+  --celadon:#b5cabd; --celadon-deep:#8fab9b; --porcelain:#f5f8f6; --ink:#1b2723;
+  --soft:#47564f; --cobalt:#21409a; --tenmoku:#2b1914; --rust:#d98a55;
+  --display:Optima,Candara,"Gill Sans","Gill Sans MT","Noto Sans",sans-serif;
+  --text:"Gill Sans","Gill Sans MT",Candara,Calibri,"Noto Sans",sans-serif;
+  --pad:clamp(20px,4.5vw,72px);
+  --u:clamp(4.1px,.42vw,7px); /* pixels per centimeter on the shelf */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:1.125rem/1.55 var(--text)}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2{font-family:var(--display);font-weight:500;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.8vw,3.4rem)}
+h3{font:600 1.2rem/1.3 var(--text)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:2}
+section{padding:clamp(64px,8vw,120px) var(--pad);scroll-margin-top:0}
+
+/* Hero: the gallery wall */
+.wall,header{background:var(--celadon)}
+header{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:baseline;justify-content:space-between;padding:24px var(--pad)}
+.name{font:600 1.25rem/1.2 var(--display);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:0 26px}
+nav a{display:inline-block;padding:8px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding:clamp(20px,3vw,44px) var(--pad) clamp(36px,4vw,60px)}
+h1{font-size:clamp(2.6rem,6vw,5.6rem)}
+.intro p{max-width:36ch}
+.status{font-weight:600;margin-bottom:6px}
+
+.shelf-scroll{overflow-x:auto;padding-top:12px}
+.shelf{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(4*var(--u));min-width:max-content;padding:0 var(--pad);border-bottom:14px solid var(--porcelain);box-shadow:inset 0 -1px 0 var(--celadon-deep)}
+.pot{position:relative;flex:none;border:0;background:none;padding:0;cursor:pointer;color:inherit;min-width:48px;min-height:48px;display:flex;align-items:flex-end;justify-content:center}
+.pot svg{display:block;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));overflow:visible;transition:transform .25s ease-out}
+.pot:hover svg{transform:translateY(-5px)}
+.pot::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:transparent}
+.pot[aria-pressed=true]::after{background:var(--cobalt)}
+.pot:focus-visible{outline-offset:6px}
+.label{background:var(--porcelain);padding:26px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px 64px;min-height:150px}
+.label h2{font-size:clamp(1.5rem,2.2vw,2rem);margin-bottom:6px}
+.label p{color:var(--soft);max-width:58ch}
+.label .size{color:var(--ink)}
+
+/* Visit */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px 64px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.facts h3{padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--ink)}
+.facts dl div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.facts dd{font-variant-numeric:tabular-nums;text-align:right}
+.facts p+p,.facts dl+p{margin-top:10px}
+.quiet{color:var(--soft)}
+
+/* Exhibition */
+.show{background:var(--tenmoku);color:#f3e8df}
+.show :focus-visible{outline-color:var(--rust)}
+.show-head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.show-head p+p{margin-top:12px}
+.dates{color:#f0b086;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:32px clamp(12px,1.6vw,24px)}
+.tile{height:clamp(150px,17vw,250px);border-radius:8px 8px 3px 3px;position:relative;overflow:hidden;background:#b98e6d;margin-bottom:14px}
+.tile::before{content:"";position:absolute;inset:0 0 17% 0;background:var(--g);border-radius:0 0 46% 54%/0 0 16% 10%;box-shadow:inset 0 -9px 12px #0004,inset 7px 0 10px #fff3}
+.tile::after{content:"";position:absolute;top:12px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--tenmoku)}
+.tiles p{font-size:1rem;line-height:1.4;color:#dccabd}
+
+/* Touch + programs */
+.touch{background:var(--cobalt);color:#fff;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.touch :focus-visible{outline-color:#fff}
+.touch p+p{margin-top:12px}
+.programs h2{margin-bottom:36px}
+.programs li{display:grid;grid-template-columns:minmax(150px,.6fr) minmax(0,1.6fr) minmax(0,.7fr);gap:6px 40px;padding:22px 0;border-top:1px solid #aebdb5}
+.programs time{font-weight:600}
+.programs li p{color:var(--soft);max-width:56ch}
+footer{background:var(--celadon);padding:48px var(--pad);display:flex;flex-wrap:wrap;gap:28px 72px;justify-content:space-between}
+footer address{font-style:normal}
+
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{height:190px}}
+@media(max-width:760px){
+  .intro,.label,.visit,.show-head,.touch{grid-template-columns:minmax(0,1fr)}
+  .programs li{grid-template-columns:minmax(0,1fr)}
+  .label{min-height:260px;align-content:start}
+}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{gap:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pot svg{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="shade"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".28" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0c1a16" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="tea" x2="0" y2="1"><stop offset="0" stop-color="#a4552a"/><stop offset=".2" stop-color="#3a1c12"/><stop offset=".78" stop-color="#1d0f0b"/><stop offset=".84" stop-color="#a77b5a"/></linearGradient>
+    <path id="p-moon" d="M150 22Q150 8 160 8H260Q270 8 270 22L268 40C370 62 412 140 412 222C412 318 350 396 278 424L276 440H144L142 424C70 396 8 318 8 222C8 140 50 62 152 40Z"/>
+    <path id="p-crock" d="M86 10H194Q202 10 202 20V44C250 70 272 120 270 170C268 240 230 310 214 360H66C50 310 12 240 10 170C8 120 30 70 78 44V20Q78 10 86 10Z"/>
+    <path id="p-bowl" d="M4 6Q60 0 116 6C112 36 92 54 78 58L76 70H44L42 58C28 54 8 36 4 6Z"/>
+    <path id="p-bottle" d="M62 6Q80 0 98 6C92 30 90 60 92 110C96 140 152 160 152 220C152 262 124 284 112 290V300H48V290C36 284 8 262 8 220C8 160 64 140 68 110C70 60 68 30 62 6Z"/>
+    <path id="p-tea" d="M60 50C30 70 28 122 70 150H160C202 122 200 70 170 50Z"/>
+    <path id="p-amph" d="M92 8H168Q176 8 174 22L160 34C156 70 158 100 164 120C226 140 250 180 244 230C236 310 170 390 152 440L176 462V480H84V462L108 440C90 390 24 310 16 230C10 180 34 140 96 120C102 100 104 70 100 34L86 22Q84 8 92 8Z"/>
+    <clipPath id="c-amph"><use href="#p-amph"/></clipPath>
+  </defs>
+</svg>
+
+  <header>
+    <a class="name" href="#">Kiln Street Ceramics Museum</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#visit">Visit</a></li><li><a href="#on-view">On view</a></li><li><a href="#touch">Handling table</a></li><li><a href="#programs">Programs</a></li>
+    </ul></nav>
+  </header>
+
+<main id="main">
+<div class="wall">
+  <div class="intro">
+    <h1>A small museum of things made from clay</h1>
+    <div>
+      <p class="status" id="status">Open Wednesday to Sunday, 10 to 5</p>
+      <p>Here are seven pieces from the collection, drawn to the same scale. Choose one to read its label, then <a href="#visit">come see it in person</a>.</p>
+    </div>
+  </div>
+
+  <div class="shelf-scroll">
+    <div class="shelf" role="group" aria-label="Seven pieces from the collection">
+      <button class="pot" aria-pressed="false" aria-label="Amphora" data-size="19 in (48 cm) tall" data-text="Two handles for lifting, and a neck narrow enough to stopper. The dark bands were painted while the jar turned on a wheel.">
+        <svg style="--w:26;--h:48" viewBox="0 0 260 480" aria-hidden="true"><g fill="none" stroke="#a24f2d" stroke-width="15"><path d="M104 44C46 36 40 96 58 146"/><path d="M156 44C214 36 220 96 202 146"/></g><use href="#p-amph" fill="#c46a3f"/><g clip-path="url(#c-amph)" fill="#33201b"><path d="M0 0H260V26H0ZM0 176H260V190H0ZM0 200H260V206H0ZM0 268H260V282H0ZM0 440H260V480H0Z"/><path d="M0 238L20 218L40 238L60 218L80 238L100 218L120 238L140 218L160 238L180 218L200 238L220 218L240 238L260 218" fill="none" stroke="#33201b" stroke-width="8"/></g><use href="#p-amph" fill="url(#shade)"/></svg>
+      </button>
+      <button class="pot" aria-pressed="false" aria-label="Tea bowl" data-size="2¾ in (7 cm) tall" data-text="An iron-rich glaze, nearly black, breaking to rust where it runs thin at the rim. The potter left the foot bare so the bowl would not stick to the kiln shelf.">
+        <svg style="--w:12;--h:7" viewBox="0 0 120 70" aria-hidden="true"><use href="#p-bowl" fill="url(#tea)"/><use href="#p-bowl" fill="url(#shade)" opacity=".6"/></svg>
+      </button>
+      <button class="pot" aria-pressed="true" aria-label="Moon jar" data-size="17 in (44 cm) tall" data-text="Thrown as two bowls and joined at the middle. Look for the slight bulge along the seam: no moon jar is perfectly round, and that is much of the pleasure of one.">
+        <svg style="--w:42;--h:44" viewBox="0 0 420 440" aria-hidden="true"><use href="#p-moon" fill="#eef1ec"/><path d="M9 226Q210 246 411 226" fill="none" stroke="#9eaaa3" stroke-width="2" opacity=".6"/><use href="#p-moon" fill="url(#shade)"/></svg>
+      </button>
+      <button class="pot" aria-pressed="false" aria-label="Celadon bottle" data-size="12 in (30 cm) tall" data-text="The green comes from a trace of iron, fired in a kiln starved of oxygen. The glaze is deepest where it pooled, just above the foot.">
+        <svg style="--w:16;--h:30" viewBox="0 0 160 300" aria-hidden="true"><use href="#p-bottle" fill="#5f8f7b"/><path d="M68 112Q80 118 92 112M50 151Q80 162 110 151" fill="none" stroke="#3d6756" stroke-width="3"/><use href="#p-bottle" fill="url(#shade)"/></svg>
+      </button>
+      <button class="pot" aria-pressed="false" aria-label="Blue-and-white plate" data-size="10 in (26 cm) across" data-text="Cobalt brushed onto white and sealed under a clear glaze. The painter had one chance: raw clay soaks up pigment at once, and a stroke cannot be taken back.">
+        <svg style="--w:26;--h:26" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="128" fill="#f4f7f8"/><g fill="none" stroke="#21409a"><circle cx="130" cy="130" r="121" stroke-width="4"/><circle cx="130" cy="130" r="101" stroke-width="16" stroke-dasharray="13 8.15"/><circle cx="130" cy="130" r="82" stroke-width="3"/><path d="M130 190C126 150 132 120 130 82M130 160C104 158 90 142 86 122C108 124 126 138 130 160ZM130 138C156 134 168 118 172 98C150 102 134 116 130 138Z" stroke-width="5"/></g><circle cx="130" cy="78" r="13" fill="#21409a"/><circle cx="130" cy="130" r="128" fill="url(#shade)" opacity=".55"/></svg>
+      </button>
+      <button class="pot" aria-pressed="false" aria-label="Teapot" data-size="6 in (15 cm) tall" data-text="Five parts, made separately: body, lid, knob, spout and handle. Each has to dry at the same pace or the joins crack.">
+        <svg style="--w:24;--h:15" viewBox="0 0 240 150" aria-hidden="true"><path d="M48 68C0 50 0 126 46 118" fill="none" stroke="#7c2f22" stroke-width="11"/><path d="M182 98C210 94 214 60 228 44L239 50C234 82 222 124 180 128Z" fill="#86352a"/><use href="#p-tea" fill="#98402f"/><path d="M70 49Q115 14 160 49Z" fill="#a84a37"/><circle cx="115" cy="24" r="9" fill="#86352a"/><use href="#p-tea" fill="url(#shade)"/></svg>
+      </button>
+      <button class="pot" aria-pressed="false" aria-label="Salt-glazed crock" data-size="14 in (36 cm) tall" data-text="A kitchen jar for pickles or salt pork. Salt thrown into the hot kiln turned to vapor and left a surface dimpled like orange peel.">
+        <svg style="--w:28;--h:36" viewBox="0 0 280 360" aria-hidden="true"><g fill="none" stroke="#85817a" stroke-width="13"><path d="M50 66C10 60 6 108 22 126"/><path d="M230 66C270 60 274 108 258 126"/></g><use href="#p-crock" fill="#aaa59b"/><path d="M80 46H200" stroke="#77736b" stroke-width="4"/><g fill="none" stroke="#21409a" stroke-width="8" stroke-linecap="round"><path d="M140 270C132 220 146 180 138 132M139 226C108 224 88 204 84 176C112 180 134 198 139 226M141 196C170 192 190 174 194 148C166 152 146 168 141 196"/><path d="M138 132C118 122 120 100 138 98C156 100 158 122 138 132"/></g><use href="#p-crock" fill="url(#shade)"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="label" aria-live="polite">
+  <div><h2 id="l-name">Moon jar</h2><p id="l-text">Thrown as two bowls and joined at the middle. Look for the slight bulge along the seam: no moon jar is perfectly round, and that is much of the pleasure of one.</p></div>
+  <p class="size" id="l-size">17 in (44 cm) tall</p>
+</div>
+
+<section class="visit" id="visit">
+  <h2>Plan your visit</h2>
+  <div class="facts">
+    <div><h3>Hours</h3>
+      <dl><div><dt>Wednesday to Sunday</dt><dd>10 am–5 pm</dd></div><div><dt>Monday and Tuesday</dt><dd>Closed</dd></div></dl>
+      <p class="quiet">Closed Thanksgiving, Christmas Day and New Year’s Day.</p></div>
+    <div><h3>Admission</h3>
+      <dl><div><dt>Adults</dt><dd>$8</dd></div><div><dt>Students and seniors</dt><dd>$5</dd></div><div><dt>Under 12</dt><dd>Free</dd></div></dl>
+      <p class="quiet">Pay at the door. No booking needed.</p></div>
+    <div><h3>Getting here</h3>
+      <p>14 Kiln Street<br>Your City, ST 00000</p><p class="quiet">Street parking is free on weekends.</p></div>
+    <div><h3>Access</h3>
+      <p>Step-free entrance, with stools to borrow at the desk. For anything else, call <a href="tel:+12025550142">(202) 555-0142</a>.</p></div>
+  </div>
+</section>
+
+<section class="show" id="on-view">
+  <div class="show-head">
+    <h2>Ash, Salt, Iron: How Glaze Gets Its Color</h2>
+    <div><p class="dates">On view through April 11, 2027</p>
+    <p>A glaze goes on as dull, chalky slurry. The kiln does the rest. This exhibition sets finished pots beside the test tiles that explain them.</p></div>
+  </div>
+  <ul class="tiles">
+    <li><div class="tile" style="--g:linear-gradient(#a9c8b4,#6f9f88)"></div><h3>Celadon</h3><p>A trace of iron, little oxygen</p></li>
+    <li><div class="tile" style="--g:linear-gradient(#9a4b22,#2a120c 24%,#0f0807)"></div><h3>Tenmoku</h3><p>The same iron, much more of it</p></li>
+    <li><div class="tile" style="--g:radial-gradient(circle at 25% 65%,#d9773f,transparent 42%),linear-gradient(#f3e4d3,#e9b893)"></div><h3>Shino</h3><p>Mostly feldspar, thick and milky</p></li>
+    <li><div class="tile" style="--g:linear-gradient(#3b62c9,#142a78)"></div><h3>Cobalt</h3><p>A pinch turns a whole batch blue</p></li>
+    <li><div class="tile" style="--g:linear-gradient(#e2cfc0,#b32a2c 20%,#6e1018)"></div><h3>Copper red</h3><p>Green in one kiln, red in another</p></li>
+    <li><div class="tile" style="--g:repeating-linear-gradient(94deg,#6d6a2e55 0 5px,transparent 5px 14px),linear-gradient(#c0b77a,#777638)"></div><h3>Ash</h3><p>Wood ash that melts and runs</p></li>
+    <li><div class="tile" style="--g:radial-gradient(circle,#77726a 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(#bbb5a8,#969085)"></div><h3>Salt</h3><p>Vapor settling on hot clay</p></li>
+    <li><div class="tile" style="--g:linear-gradient(#ffffff,#dfe7e8)"></div><h3>Tin white</h3><p>Opaque, and made to be painted</p></li>
+  </ul>
+</section>
+
+<section class="touch" id="touch">
+  <h2>Please do touch the pots on this table</h2>
+  <div><p>Pots are made to be picked up. At the handling table you can feel the weight of a bowl, find a thumbprint under a handle and turn a jar over to see its foot.</p><p>Staffed Saturdays and Sundays, 1 to 4 pm. Included with admission.</p></div>
+</section>
+
+<section class="programs" id="programs">
+  <h2>Coming up</h2>
+  <ul>
+    <li><time datetime="2027-01-09T11:00">Sat, Jan 9<br>11 am</time><div><h3>Reading a pot from the bottom up</h3><p>A curator turns over ten pieces and shows what the foot gives away.</p></div><p>Free with admission</p></li>
+    <li><time datetime="2027-01-17T14:00">Sun, Jan 17<br>2 pm</time><div><h3>Pinch pots for families</h3><p>Make a small bowl to take home. Ages 5 and up, each with an adult.</p></div><p>$12 per child</p></li>
+    <li><time datetime="2027-02-06T13:00">Sat, Feb 6<br>1 pm</time><div><h3>Mend a broken bowl</h3><p>A beginner’s repair workshop. Bring one clean break; we supply the rest.</p></div><p>$35, materials included</p></li>
+  </ul>
+  <p>To save a place, call <a href="tel:+12025550142">(202) 555-0142</a>.</p>
+</section>
+</main>
+
+<footer>
+  <a class="name" href="#">Kiln Street Ceramics Museum</a>
+  <address>14 Kiln Street<br>Your City, ST 00000</address>
+  <p><a href="tel:+12025550142">(202) 555-0142</a><br><a href="mailto:hello@example.org">hello@example.org</a></p>
+</footer>
+
+<script>
+const pots=[...document.querySelectorAll('.pot')], $=id=>document.getElementById(id);
+pots.forEach(p=>p.addEventListener('click',()=>{
+  pots.forEach(q=>q.setAttribute('aria-pressed',q===p));
+  $('l-name').textContent=p.getAttribute('aria-label');
+  $('l-text').textContent=p.dataset.text;
+  $('l-size').textContent=p.dataset.size;
+}));
+
+// Opening status, in the museum's own time zone. Change ZONE to match the building.
+const ZONE='America/New_York', OPEN=10, CLOSE=17;
+const now=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:ZONE,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+const dayAt=n=>new Date(Date.UTC(now.year,now.month-1,now.day+n));
+const isOpenDay=d=>{
+  const m=d.getUTCMonth()+1, n=d.getUTCDate(), w=d.getUTCDay();
+  const holiday=(m===1&&n===1)||(m===12&&n===25)||(m===11&&w===4&&n>21&&n<29);
+  return w!==1&&w!==2&&!holiday;
+};
+let message;
+if(isOpenDay(dayAt(0))&&now.hour<CLOSE){
+  message=now.hour>=OPEN?'Open now, until 5 pm':'Open today, 10 am to 5 pm';
+}else{
+  let n=1; while(!isOpenDay(dayAt(n))) n++;
+  const day=n===1?'tomorrow':dayAt(n).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
+  message=`Closed now. Open ${day} at 10 am`;
+}
+$('status').textContent=message;
+</script>
+</body>
+</html>

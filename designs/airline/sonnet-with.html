@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Air: third quarter 2026 board results (sample data)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ysabeau:wght@300..800&family=Ysabeau+Office:wght@400..700&display=swap">
+<style>
+:root{--ground:#d3e0e6;--ink:#1c2c35;--main:#3f6479;--paper:#f4f1ea;--signal:#eab23a;--mid:#8facbd;
+  --display:'Ysabeau','Gill Sans',Calibri,'Trebuchet MS',sans-serif;--text:'Ysabeau Office','Gill Sans',Calibri,'Trebuchet MS',sans-serif}
+@page{size:1600px 900px;margin:0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#66757d}
+.slide{position:relative;isolation:isolate;width:1600px;height:900px;padding:72px 96px 34px;overflow:hidden;break-after:page;
+  display:grid;grid-template:auto 1fr auto / minmax(0,1fr);gap:36px;background:var(--ground);color:var(--ink);
+  font:450 28px/1.4 var(--text);font-variant-numeric:tabular-nums lining-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide>*{min-width:0}
+@media screen{.slide{margin:0 auto 24px}}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.015em;line-height:1.04;text-wrap:balance}
+h2{font-size:64px}
+h2 small{display:block;font:450 28px/1.4 var(--text);letter-spacing:0;margin-top:14px}
+.source{font-size:18px;line-height:1.2;display:flex;justify-content:space-between;gap:24px}
+svg{display:block;width:100%;height:100%;font-family:var(--text);font-variant-numeric:tabular-nums lining-nums}
+.proof{min-height:0}
+
+/* 1 cover */
+.cover{display:block;padding:0}
+.cover>svg{position:absolute;inset:0;z-index:-1}
+.cover .words{padding:96px 96px 0}
+.cover h1{font-size:104px;max-width:1408px}
+.cover p{font-size:32px;margin-top:28px}
+.cover .source{position:absolute;left:96px;right:96px;bottom:34px;color:var(--paper)}
+
+/* 2 table */
+table{width:100%;border-collapse:collapse;align-self:start}
+th,td{text-align:right;padding:0 24px;height:72px;border-bottom:1px solid #1c2c3540}
+th{font-size:22px;font-weight:600;height:48px;border-bottom:3px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+td{font-size:34px}
+td:nth-child(2){font-family:var(--display);font-size:46px;font-weight:700}
+td:last-child{font-size:28px;width:290px}
+tr.miss td{background:var(--paper)}
+tr.miss td:last-child{font-weight:700;background:var(--signal)}
+
+/* 4 map */
+.halves{grid-template:minmax(0,1fr) / 670px minmax(0,1fr);gap:0;padding:0}
+.halves .left{padding:72px 56px 34px 96px;display:flex;flex-direction:column;gap:32px}
+.halves h2{font-size:60px}
+.halves .map{background:var(--main);min-height:0}
+.left ul{list-style:none}
+.left li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1c2c3540}
+.left li b{font-family:var(--display);font-size:36px;line-height:1.1}
+.left .source{margin-top:auto}
+
+/* 5 night */
+.dark{background:var(--ink);color:var(--paper)}
+
+/* 6 decisions: three bands, deepening like ridges */
+.asks{grid-template-rows:auto 1fr auto;padding:72px 0 34px}
+.asks h2,.asks .source{padding:0 96px}
+.bands{display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+.band{display:grid;grid-template-columns:750px 340px minmax(0,1fr);gap:32px;align-items:center;padding:0 96px}
+.band:nth-child(1){background:var(--paper)}
+.band:nth-child(2){background:#aec4d0}
+.band:nth-child(3){background:var(--main);color:var(--paper)}
+.band h3{font:700 42px/1.1 var(--display);margin-bottom:6px}
+.band p{font-size:26px;line-height:1.35}
+.band .cost b{display:block;font:700 54px/1 var(--display);margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <svg viewBox="0 0 1600 900" role="img" aria-label="A twin turboprop flying over layered mountain ridges toward a low sun">
+    <circle cx="1290" cy="520" r="96" fill="#eab23a"/>
+    <path d="M0 610 150 560 290 600 450 520 610 590 780 545 950 615 1120 560 1260 600 1420 530 1600 580V900H0Z" fill="#b3c8d3"/>
+    <path d="M0 670 190 600 330 660 520 590 700 680 880 630 1060 690 1240 615 1430 670 1600 625V900H0Z" fill="#8facbd"/>
+    <path d="M0 720 130 680 330 735 500 665 690 740 900 690 1100 755 1330 680 1600 735V900H0Z" fill="#668a9f"/>
+    <path d="M0 775 220 725 430 790 660 740 870 800 1090 750 1300 805 1470 755 1600 775V900H0Z" fill="#3f6479"/>
+    <path d="M0 830C250 790 420 850 700 825S1180 800 1600 840V900H0Z" fill="#2c4554"/>
+    <!-- turboprop, side view, nose right -->
+    <g transform="translate(850 415)">
+      <path d="M40 62 4 2h42l66 56Z" fill="#1c2c35"/>
+      <path d="M0 4h72v10H0Z" fill="#1c2c35"/>
+      <path d="M40 60C130 50 250 48 330 52c34 2 62 16 76 30-10 12-34 18-66 18H170C120 98 70 82 40 60Z" fill="#f4f1ea"/>
+      <path d="M70 76c40 12 70 16 110 16h175c22-1 38-5 49-11-10 13-34 19-64 19H170c-40-1-74-11-100-24Z" fill="#8facbd"/>
+      <path d="M352 57c16 3 29 9 38 17h-34Z" fill="#1c2c35"/>
+      <g fill="#3f6479"><circle cx="150" cy="70" r="5"/><circle cx="173" cy="70" r="5"/><circle cx="196" cy="70" r="5"/><circle cx="219" cy="70" r="5"/><circle cx="242" cy="70" r="5"/><circle cx="265" cy="70" r="5"/><circle cx="288" cy="70" r="5"/><circle cx="311" cy="70" r="5"/></g>
+      <path d="M188 45h96l-8 12h-80Z" fill="#1c2c35"/>
+      <path d="M205 55h76c12 3 18 8 18 12s-6 9-18 10h-60Z" fill="#3f6479"/>
+      <ellipse cx="304" cy="66" rx="4" ry="48" fill="#1c2c35" opacity=".55"/>
+      <path d="M70 76h260" stroke="#eab23a" stroke-width="6" transform="translate(0 9)"/>
+    </g>
+  </svg>
+  <div class="words">
+    <h1>We earned $4.1 million, $1.5 million short of plan</h1>
+    <p>Alder Air board of directors. Third quarter, July 1 to September 30, 2026</p>
+  </div>
+  <p class="source"><span>Sample data for design review. Not actual results.</span><span>1</span></p>
+</section>
+
+<section class="slide">
+  <h2>Fares held up, but we flew less reliably<small>Third quarter 2026 against plan. Shaded rows missed.</small></h2>
+  <div class="proof">
+    <table>
+      <thead><tr><th>Measure</th><th>Actual</th><th>Plan</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>Revenue</td><td>$52.6M</td><td>$52.0M</td><td>$0.6M better</td></tr>
+        <tr><td>Average fare revenue per passenger</td><td>$165</td><td>$161</td><td>$4 better</td></tr>
+        <tr class="miss"><td>Operating cost</td><td>$48.5M</td><td>$46.4M</td><td>$2.1M worse</td></tr>
+        <tr class="miss"><td>Operating margin</td><td>7.8%</td><td>10.8%</td><td>3.0 points worse</td></tr>
+        <tr class="miss"><td>Load factor (seats filled)</td><td>78.4%</td><td>80.0%</td><td>1.6 points worse</td></tr>
+        <tr class="miss"><td>Scheduled flights completed</td><td>97.0%</td><td>98.8%</td><td>1.8 points worse</td></tr>
+        <tr class="miss"><td>On-time arrivals (within 15 minutes)</td><td>74.1%</td><td>80.0%</td><td>5.9 points worse</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source"><span>Sample data</span><span>2</span></p>
+</section>
+
+<section class="slide">
+  <h2>Fuel and cancellations cost us $2.2 million<small>Operating income, planned to actual, third quarter 2026, $ millions</small></h2>
+  <div class="proof">
+    <svg viewBox="0 0 1408 540" role="img" aria-label="Plan 5.6 million. Fuel minus 1.3, cancellations minus 0.9, crew overtime minus 0.4, other costs minus 0.1, higher fares plus 1.2. Actual 4.1 million.">
+      <path d="M0 470H1408" stroke="#1c2c35" stroke-width="3"/>
+      <g stroke="#1c2c35" stroke-width="2" stroke-dasharray="5 6"><path d="M170 50H223M373 147.5H426M576 215H629M779 245H832M982 252.5H1035M1185 162.5H1238"/></g>
+      <rect x="20" y="50" width="150" height="420" fill="#8facbd"/>
+      <g fill="#1c2c35"><rect x="223" y="50" width="150" height="97.5"/><rect x="426" y="147.5" width="150" height="67.5"/><rect x="629" y="215" width="150" height="30"/><rect x="832" y="245" width="150" height="7.5"/></g>
+      <rect x="1035" y="162.5" width="150" height="90" fill="#eab23a" stroke="#1c2c35" stroke-width="2"/>
+      <rect x="1238" y="162.5" width="150" height="307.5" fill="#3f6479"/>
+      <g fill="#1c2c35" font-size="40" font-weight="700" text-anchor="middle">
+        <text x="95" y="36">$5.6</text><text x="298" y="36">−1.3</text><text x="501" y="133">−0.9</text><text x="704" y="201">−0.4</text><text x="907" y="231">−0.1</text><text x="1110" y="148">+1.2</text><text x="1313" y="148">$4.1</text>
+      </g>
+      <g fill="#1c2c35" font-size="24" text-anchor="middle">
+        <text x="95" y="506">Plan</text><text x="298" y="506">Fuel price</text><text x="501" y="506">Cancellations</text><text x="704" y="506">Crew overtime</text><text x="907" y="506">Other costs</text><text x="1110" y="506">Higher fares</text><text x="1313" y="506" font-weight="700">Actual</text>
+        <text x="298" y="536" font-size="20">$3.40 a gallon, plan $2.86</text><text x="501" y="536" font-size="20">lost sales and rebooking</text>
+      </g>
+    </svg>
+  </div>
+  <p class="source"><span>Sample data</span><span>3</span></p>
+</section>
+
+<section class="slide halves">
+  <div class="left">
+    <h2>Reno and Bozeman lost $0.7 million</h2>
+    <p>The other nine Boise routes contributed $12.5 million. After $7.7 million of shared costs, operating income was $4.1 million.</p>
+    <ul>
+      <li><span>Seattle</span><b>+$3.1M</b></li>
+      <li><span>Portland</span><b>+$2.4M</b></li>
+      <li><span>Salt Lake City</span><b>+$1.9M</b></li>
+      <li><span>Six other routes</span><b>+$5.1M</b></li>
+      <li><span>Bozeman</span><b>−$0.2M</b></li>
+      <li><span>Reno</span><b>−$0.5M</b></li>
+    </ul>
+    <p class="source"><span>Sample data. Route contribution before shared costs.</span><span>4</span></p>
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 930 900" role="img" aria-label="Route map from Boise. Reno and Bozeman lose money; the other nine routes make money.">
+      <g stroke="#d3e0e6" fill="none" stroke-linecap="round">
+        <path d="M509 475 106 156" stroke-width="16"/><path d="M509 475 86 309" stroke-width="13"/><path d="M509 475 787 702" stroke-width="11"/>
+        <path d="M509 475 423 142" stroke-width="8"/><path d="M509 475 634 480" stroke-width="7"/><path d="M509 475 647 200" stroke-width="5"/>
+        <path d="M509 475Q650 560 779 480" stroke-width="4.5"/><path d="M509 475 182 418" stroke-width="4"/><path d="M509 475 456 245" stroke-width="3"/>
+      </g>
+      <g stroke="#eab23a" stroke-width="8" stroke-dasharray="18 12" fill="none"><path d="M509 475 273 808"/><path d="M509 475 839 293"/></g>
+      <g fill="#f4f1ea"><circle cx="106" cy="156" r="11"/><circle cx="86" cy="309" r="11"/><circle cx="787" cy="702" r="11"/><circle cx="423" cy="142" r="11"/><circle cx="634" cy="480" r="11"/><circle cx="647" cy="200" r="11"/><circle cx="779" cy="480" r="11"/><circle cx="182" cy="418" r="11"/><circle cx="456" cy="245" r="11"/></g>
+      <g fill="#eab23a"><circle cx="273" cy="808" r="14"/><circle cx="839" cy="293" r="14"/></g>
+      <circle cx="509" cy="475" r="22" fill="#f4f1ea" stroke="#1c2c35" stroke-width="7"/>
+      <g fill="#f4f1ea" font-size="24">
+        <text x="70" y="124">Seattle</text><text x="40" y="368">Portland</text><text x="810" y="710">Salt Lake</text><text x="810" y="738">City</text><text x="385" y="112">Spokane</text>
+        <text x="594" y="528">Sun Valley</text><text x="668" y="190">Missoula</text><text x="750" y="446">Idaho Falls</text><text x="122" y="460">Redmond</text><text x="478" y="244">Lewiston</text>
+        <g font-weight="700" font-size="28"><text x="525" y="440">Boise</text><text x="298" y="818">Reno, loss</text><text x="720" y="256">Bozeman, loss</text></g>
+        <text x="500" y="842" font-size="20">Line width shows contribution.</text><text x="500" y="870" font-size="20">Dashed yellow lines lost money.</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="slide dark">
+  <h2>Smoke and crew shortages caused 112 of 164 cancellations<small>Cancelled flights by week, July 1 to September 30, 2026. Plan for the quarter was 66.</small></h2>
+  <div class="proof">
+    <!-- 11px per cancelled flight; each stack is smoke, crew, maintenance, other weather from the bottom -->
+    <svg viewBox="0 0 1408 500" role="img" aria-label="Weekly cancellations peaked at 30 in mid-August. Smoke 68, crew 44, maintenance 31, other weather 21.">
+      <path d="M0 440H1060" stroke="#f4f1ea" stroke-width="2"/>
+      <g fill="#eab23a"><path d="M330 407h58v33h-58zM410 341h58v99h-58zM490 242h58v198h-58zM570 209h58v231h-58zM650 308h58v132h-58zM730 385h58v55h-58z"/></g>
+      <g fill="#f4f1ea"><path d="M10 418h58v22h-58zM90 407h58v33h-58zM170 418h58v22h-58zM250 396h58v44h-58zM330 374h58v33h-58zM410 297h58v44h-58zM490 187h58v55h-58zM570 143h58v66h-58zM650 264h58v44h-58zM730 352h58v33h-58zM810 407h58v33h-58zM890 407h58v33h-58zM970 418h58v22h-58z"/></g>
+      <g fill="#8facbd"><path d="M10 385h58v33h-58zM90 385h58v22h-58zM170 396h58v22h-58zM250 363h58v33h-58zM330 352h58v22h-58zM410 275h58v22h-58zM490 154h58v33h-58zM570 121h58v22h-58zM650 231h58v33h-58zM730 330h58v22h-58zM810 385h58v22h-58zM890 374h58v33h-58zM970 396h58v22h-58z"/></g>
+      <g fill="#5b7f95"><path d="M10 374h58v11h-58zM90 363h58v22h-58zM170 385h58v11h-58zM250 341h58v22h-58zM330 341h58v11h-58zM410 264h58v11h-58zM490 132h58v22h-58zM570 110h58v11h-58zM650 209h58v22h-58zM730 319h58v11h-58zM810 363h58v22h-58zM890 352h58v22h-58zM970 363h58v33h-58z"/></g>
+      <g fill="#f4f1ea" font-size="24" text-anchor="middle">
+        <text x="39" y="364">6</text><text x="119" y="353">7</text><text x="199" y="375">5</text><text x="279" y="331">9</text><text x="359" y="331">9</text><text x="439" y="254">16</text><text x="519" y="122">28</text><text x="599" y="100">30</text><text x="679" y="199">21</text><text x="759" y="309">11</text><text x="839" y="353">7</text><text x="919" y="342">8</text><text x="999" y="353">7</text>
+        <text x="39" y="478">Jul 1</text><text x="359" y="478">Jul 29</text><text x="679" y="478">Aug 26</text><text x="999" y="478">Sep 23</text>
+      </g>
+      <g font-size="28" fill="#f4f1ea">
+        <rect x="1110" y="126" width="30" height="30" fill="#5b7f95"/><text x="1158" y="150">Other weather, 21</text>
+        <rect x="1110" y="196" width="30" height="30" fill="#8facbd"/><text x="1158" y="220">Maintenance, 31</text>
+        <rect x="1110" y="266" width="30" height="30" fill="#f4f1ea"/><text x="1158" y="290">Crew, 44</text>
+        <rect x="1110" y="336" width="30" height="30" fill="#eab23a"/><text x="1158" y="360">Wildfire smoke, 68</text>
+      </g>
+    </svg>
+  </div>
+  <p class="source"><span>Sample data. Weeks start on the date shown; the last week includes September 30.</span><span>5</span></p>
+</section>
+
+<section class="slide asks">
+  <h2>We ask you to approve three changes today</h2>
+  <div class="bands">
+    <div class="band">
+      <div><h3>Suspend Boise–Reno from April 4, 2027</h3><p>Keep Bozeman and review it after summer 2027.</p></div>
+      <p class="cost"><b>$0.5M</b>quarterly loss avoided, at most</p>
+      <p>Reno loses our nonstop. Some aircraft and crew costs may remain.</p>
+    </div>
+    <div class="band">
+      <div><h3>Hire 14 first officers by May 2027</h3><p>Rebuild reserve crews before the summer peak.</p></div>
+      <p class="cost"><b>$0.5M</b>one-time hiring and training</p>
+      <p>Aimed at Q3's 44 crew cancellations and $0.4M of unplanned overtime.</p>
+    </div>
+    <div class="band">
+      <div><h3>Cap the price of 40% of fuel, April to September 2027</h3><p>Limit the damage from another summer price rise.</p></div>
+      <p class="cost"><b>$0.35M</b>premium</p>
+      <p>Covers about $0.1M a quarter of each 10¢ rise above the cap.</p>
+    </div>
+  </div>
+  <p class="source"><span>Sample data and estimates</span><span>6</span></p>
+</section>
+
+<script>
+  // On screens narrower than a slide, shrink to fit. Printing stays at full size.
+  const fit = () => document.querySelectorAll('.slide').forEach(s => s.style.zoom = Math.min(1, document.documentElement.clientWidth / 1600));
+  addEventListener('resize', fit); addEventListener('beforeprint', () => document.querySelectorAll('.slide').forEach(s => s.style.zoom = 1));
+  addEventListener('afterprint', fit); fit();
+</script>
+</body>
+</html>

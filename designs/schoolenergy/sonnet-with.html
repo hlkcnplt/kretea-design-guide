@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy by school | Alder Valley School District (sample)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Red+Hat+Text:wght@400..700&display=swap">
+<style>
+:root{--ground:#e6e9e6;--ink:#1b2826;--main:#d4440f;--main-text:#9c3208;--second:#aebbb7;--signal:#0c5d70;--on-signal:#eef3f1;--quiet:#465652;--paper:#f6f8f6;
+--display:'Chakra Petch','Helvetica Neue',Arial,sans-serif;--text:'Red Hat Text','Helvetica Neue',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 14px/1.4 var(--text);font-variant-numeric:tabular-nums}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--ground);padding:14px 24px}
+.top b{font:600 18px var(--display)}
+.now{padding:28px 24px 24px}
+.now h1{font-size:32px;max-width:44ch}
+.now h1 a{color:var(--main-text);text-decoration-thickness:2px;text-underline-offset:5px}
+.now p{margin-top:10px;max-width:80ch;color:var(--quiet)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 410px;align-items:start;border-top:3px solid var(--ink)}
+.view{min-width:0;padding:16px 24px 40px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:14px}
+.tools label{display:grid;gap:4px;font-weight:600}
+.tools input,.tools select{height:40px;border:1px solid var(--quiet);border-radius:0;background:var(--paper);padding:0 10px;min-width:180px}
+.count{margin-left:auto;color:var(--quiet);align-self:center}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--second)}
+th{font-weight:600;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{text-align:left}
+th.barh{text-align:left}
+th small{display:block;font-weight:400;color:var(--quiet);font-size:12.5px}
+tbody tr{cursor:pointer;height:52px}
+tbody tr:hover{background:var(--paper)}
+tbody tr[aria-selected=true]{background:var(--signal);color:var(--on-signal)}
+td button{border:0;background:none;padding:6px 0;text-align:left;cursor:pointer;font-weight:700;min-height:36px}
+td small{display:block;font-size:12.5px;color:var(--quiet)}
+td.barc{width:28%;min-width:150px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;align-items:center}
+.track{position:relative;height:18px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--quiet)}
+.track u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1px var(--ground)}
+.over .track i{background:var(--main)}
+.bar b{font:700 16px var(--display);text-align:right}
+.flag{color:var(--main-text);font-weight:700}
+[aria-selected=true] small,[aria-selected=true] .flag{color:var(--on-signal)}
+[aria-selected=true] .track i{background:var(--on-signal)}
+[aria-selected=true].over .track i{background:#ffab87}
+[aria-selected=true] .track u{background:var(--ink);box-shadow:0 0 0 1px var(--on-signal)}
+tfoot td{border-bottom:0;border-top:3px solid var(--ink);font-weight:700}
+.key{margin-top:14px;color:var(--quiet);max-width:90ch}
+.detail{background:var(--paper);border-left:3px solid var(--ink);padding:22px 24px 36px;align-self:stretch;min-width:0}
+.detail h2{font-size:24px}
+.big{font:700 40px/1 var(--display);margin-top:16px}
+.big span{font:400 14px var(--text)}
+.detail h3{font:600 17px var(--display);margin:26px 0 8px}
+.detail svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:var(--text);font-size:11px}
+.parts{list-style:none;margin:8px 0 0;padding:0}
+.parts li{display:grid;grid-template-columns:24px minmax(0,1fr) 44px;gap:8px;padding:5px 0;border-bottom:1px solid var(--second)}
+.parts li b:first-child{font-family:var(--display)}
+.parts li b:last-child{text-align:right}
+.legend{display:flex;gap:16px;font-size:12.5px;margin-top:4px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px}
+.act{margin-top:14px;min-height:44px;width:100%;border:2px solid var(--ink);background:var(--ink);color:var(--ground);font-weight:700;cursor:pointer}
+.act[aria-pressed=true]{background:transparent;color:var(--ink)}
+.note{font-size:12.5px;color:var(--quiet);margin-top:8px}
+@media(max-width:1100px){.app{display:block}.detail{border-left:0;border-top:3px solid var(--ink)}.detail>div{max-width:520px}}
+@media(max-width:700px){
+.now,.view,.detail{padding-left:16px;padding-right:16px}
+.now h1{font-size:23px}
+.tools label{flex:1 1 100%}.count{margin-left:0}
+table,tbody,tfoot{display:block}
+thead{display:none}
+tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--second);padding:8px 6px}
+tbody tr{height:auto}
+td{display:block;border:0;padding:3px 2px;text-align:left}
+td:first-child,td.barc{grid-column:1/-1;width:auto}
+td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:400}
+tfoot tr{border-top:3px solid var(--ink)}
+tfoot td{border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><b>Alder Valley School District energy</b><span>Sample data. Updated Mon, Dec 28, 2026, 6:00 a.m.</span></header>
+
+<section class="now">
+  <h1><a href="#hollis">Hollis Middle</a> and <a href="#eastside">Eastside High</a> are closed for break but still using most of a school day’s electricity.</h1>
+  <p>Hollis also used 57% more energy per square foot over the past year than the typical middle school here. Westfield’s meter has sent nothing since December 19.</p>
+</section>
+
+<div class="app">
+<main class="view">
+  <div class="tools">
+    <label>Find a school<input id="q" type="search" autocomplete="off"></label>
+    <label>Level<select id="level"><option value="">All levels</option><option>Elementary</option><option>Middle</option><option>High</option><option>Early learning</option></select></label>
+    <label>Compare by<select id="measure"><option value="eui">Energy per square foot</option><option value="total">Total energy</option><option value="cost">Cost</option></select></label>
+    <span class="count" id="count" aria-live="polite">12 of 12 schools</span>
+  </div>
+  <table>
+    <thead><tr>
+      <th scope="col">School</th>
+      <th scope="col" class="barh" id="barhead">Energy per sq ft<small>kBtu, largest first</small></th>
+      <th scope="col">Total<small>MMBtu</small></th>
+      <th scope="col">Cost<small>12 months</small></th>
+      <th scope="col">Change<small>per sq ft, vs. prior year</small></th>
+      <th scope="col">Over break<small>Dec 21–27</small></th>
+    </tr></thead>
+    <tbody id="rows">
+<tr id="r-hollis" data-id="hollis" data-level="Middle" data-sqft="112000" data-kwh="1486000" data-th="38900" class="over" aria-selected="true" data-note="Electricity use barely drops in summer. Start with the air handler schedules and the overnight setbacks."><td><button>Hollis Middle</button><small>Middle, 112,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:88.9%"></i><u style="left:56.8%"></u></div><b>80.0</b></div></td><td data-l="Total MMBtu">8,960</td><td data-l="Cost">$234,025</td><td data-l="Change from prior year">14% more</td><td data-l="Over break"><span class="flag">71%, high</span></td></tr>
+<tr id="r-garfield" data-id="garfield" data-level="Elementary" data-sqft="58000" data-kwh="512000" data-th="21400" class="over" data-note="Break use is modest, so look at the school-day load: boiler tuning, windows and classroom controls."><td><button>Garfield Elementary</button><small>Elementary, 58,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:74.4%"></i><u style="left:51.9%"></u></div><b>67.0</b></div></td><td data-l="Total MMBtu">3,887</td><td data-l="Cost">$89,030</td><td data-l="Change from prior year">6% more</td><td data-l="Over break">38%</td></tr>
+<tr id="r-eastside" data-id="eastside" data-level="High" data-sqft="246000" data-kwh="2910000" data-th="61200" data-note="Confirm what has to run over break, such as pool pumps and ventilation, and switch off the rest."><td><button>Eastside High</button><small>High, 246,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:72.4%"></i><u style="left:67.4%"></u></div><b>65.2</b></div></td><td data-l="Total MMBtu">16,049</td><td data-l="Cost">$442,560</td><td data-l="Change from prior year">2% less</td><td data-l="Over break"><span class="flag">64%, high</span></td></tr>
+<tr id="r-northgate" data-id="northgate" data-level="High" data-sqft="231000" data-kwh="2380000" data-th="48700" data-note="Below the other high school. No action flagged."><td><button>Northgate High</button><small>High, 231,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:62.4%"></i><u style="left:67.4%"></u></div><b>56.2</b></div></td><td data-l="Total MMBtu">12,991</td><td data-l="Cost">$360,535</td><td data-l="Change from prior year">4% less</td><td data-l="Over break">34%</td></tr>
+<tr id="r-lincoln" data-id="lincoln" data-level="Middle" data-sqft="104000" data-kwh="905000" data-th="22300" data-note="At the middle school median. No action flagged."><td><button>Lincoln Middle</button><small>Middle, 104,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:56.8%"></i><u style="left:56.8%"></u></div><b>51.1</b></div></td><td data-l="Total MMBtu">5,318</td><td data-l="Cost">$141,065</td><td data-l="Change from prior year">1% more</td><td data-l="Over break">36%</td></tr>
+<tr id="r-roosevelt" data-id="roosevelt" data-level="Elementary" data-sqft="47000" data-kwh="289000" data-th="13700" data-note="Slightly above the elementary median. No action flagged."><td><button>Roosevelt Elementary</button><small>Elementary, 47,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:55.7%"></i><u style="left:51.9%"></u></div><b>50.1</b></div></td><td data-l="Total MMBtu">2,356</td><td data-l="Cost">$51,955</td><td data-l="Change from prior year">2% more</td><td data-l="Over break">33%</td></tr>
+<tr id="r-westfield" data-id="westfield" data-level="Early learning" data-sqft="29000" data-kwh="214000" data-th="7100" data-note="The meter has sent nothing since December 19. Check its power and network connection."><td><button>Westfield Early Learning</button><small>Early learning, 29,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:55.2%"></i><u style="left:51.9%"></u></div><b>49.7</b></div></td><td data-l="Total MMBtu">1,440</td><td data-l="Cost">$35,275</td><td data-l="Change from prior year">3% more</td><td data-l="Over break">No reading</td></tr>
+<tr id="r-villanueva" data-id="villanueva" data-level="Elementary" data-sqft="64000" data-kwh="431000" data-th="15800" data-note="Close to the elementary median. No action flagged."><td><button>Dr. Maria Teresa Villanueva-Okafor Elementary</button><small>Elementary, 64,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:53%"></i><u style="left:51.9%"></u></div><b>47.7</b></div></td><td data-l="Total MMBtu">3,051</td><td data-l="Cost">$72,620</td><td data-l="Change from prior year">1% less</td><td data-l="Over break">31%</td></tr>
+<tr id="r-cedar" data-id="cedar" data-level="Elementary" data-sqft="52000" data-kwh="318000" data-th="12900" data-note="Below the elementary median. No action flagged."><td><button>Cedar Bluff Elementary</button><small>Elementary, 52,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:50.8%"></i><u style="left:51.9%"></u></div><b>45.7</b></div></td><td data-l="Total MMBtu">2,375</td><td data-l="Cost">$54,885</td><td data-l="Change from prior year">3% less</td><td data-l="Over break">29%</td></tr>
+<tr id="r-prairie" data-id="prairie" data-level="Middle" data-sqft="98000" data-kwh="742000" data-th="17600" data-note="Lowest of the middle schools. Its schedules are a good model for Hollis."><td><button>Prairie View Middle</button><small>Middle, 98,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:48.7%"></i><u style="left:56.8%"></u></div><b>43.8</b></div></td><td data-l="Total MMBtu">4,292</td><td data-l="Cost">$114,940</td><td data-l="Change from prior year">6% less</td><td data-l="Over break">27%</td></tr>
+<tr id="r-maple" data-id="maple" data-level="Elementary" data-sqft="55000" data-kwh="301000" data-th="9800" data-note="Well below the elementary median. No action flagged."><td><button>Maple Run Elementary</button><small>Elementary, 55,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:40.6%"></i><u style="left:51.9%"></u></div><b>36.5</b></div></td><td data-l="Total MMBtu">2,007</td><td data-l="Cost">$49,420</td><td data-l="Change from prior year">5% less</td><td data-l="Over break">24%</td></tr>
+<tr id="r-juniper" data-id="juniper" data-level="Elementary" data-sqft="61000" data-kwh="486000" data-th="0" data-note="All-electric, so some break-week use is heating. Lowest per square foot in the district."><td><button>Juniper Elementary</button><small>Elementary, 61,000 sq ft</small></td><td class="barc"><div class="bar"><div class="track"><i style="width:30.2%"></i><u style="left:51.9%"></u></div><b>27.2</b></div></td><td data-l="Total MMBtu">1,658</td><td data-l="Cost">$63,180</td><td data-l="Change from prior year">8% less</td><td data-l="Over break">41%</td></tr>
+    </tbody>
+    <tfoot><tr><td id="f-name">All 12 schools</td><td class="barc" id="f-eui">55.6 kBtu per sq ft</td><td data-l="Total MMBtu" id="f-total">64,383</td><td data-l="Cost" id="f-cost">$1,709,490</td><td></td><td></td></tr></tfoot>
+  </table>
+  <p class="key">Year figures cover December 2025 through November 2026. The black tick on each bar is the median for that level (early learning is compared with elementary). Orange bars are more than 15% above it. “Over break” is average daily electricity as a share of a normal school day, flagged above 50%.</p>
+</main>
+
+<aside class="detail" id="detail" aria-live="polite"><div>
+  <h2 id="d-name">Hollis Middle</h2>
+  <p id="d-note">Electricity use barely drops in summer. Start with the air handler schedules and the overnight setbacks.</p>
+  <p class="big" id="d-total">8,960 <span>MMBtu in 12 months</span></p>
+  <p id="d-raw">1,486,000 kWh of electricity and 38,900 therms of gas</p>
+  <button class="act" id="act" aria-pressed="false">Add Hollis Middle to the walkthrough list</button>
+  <p class="note" id="act-note">The list lasts until you reload this page.</p>
+
+  <h3>Where it goes (estimate)</h3>
+  <svg viewBox="0 0 360 200" role="img" aria-label="Cutaway of a school: 1 boiler, 2 rooftop air units, 3 lights, 4 plug loads, 5 kitchen and hot water">
+    <path d="M14 52H250V30H346V160H14Z" fill="#e6e9e6"/>
+    <path d="M0 160H360V200H0Z" fill="#aebbb7"/>
+    <path d="M14 160V52H250V30H346V160ZM14 106H250M94 52V160M172 52V160M250 52V160" fill="none" stroke="#1b2826" stroke-width="3"/>
+    <!-- roof units and duct -->
+    <path d="M112 34h50v18h-50zM180 40h30v12h-30z" fill="#0c5d70"/><circle cx="126" cy="43" r="6" fill="none" stroke="#eef3f1" stroke-width="2"/><circle cx="146" cy="43" r="6" fill="none" stroke="#eef3f1" stroke-width="2"/>
+    <path d="M137 52v12H34M137 64h96" fill="none" stroke="#0c5d70" stroke-width="5"/>
+    <!-- lights -->
+    <path d="M36 112h36M112 112h40M192 112h38M272 36h52" stroke="#1b2826" stroke-width="5"/>
+    <path d="M42 115l-8 16h40l-8-16M200 115l-8 16h40l-8-16" fill="#aebbb7" opacity=".6"/>
+    <!-- desks and computers -->
+    <path d="M28 90h24M34 90v13M66 90h20M80 90v13M108 90h44M114 90v13M146 90v13" stroke="#1b2826" stroke-width="2"/><path d="M34 76h14v11H34zM122 76h14v11h-14z" fill="#1b2826"/>
+    <!-- kitchen -->
+    <path d="M188 142h44v16h-44z" fill="#465652"/><path d="M196 134h12v8h-12zM214 128h12v14h-12z" fill="#1b2826"/>
+    <!-- boiler and pipes -->
+    <rect x="34" y="122" width="34" height="36" rx="10" fill="#d4440f"/><path d="M51 122V98h194" fill="none" stroke="#d4440f" stroke-width="4"/><circle cx="51" cy="142" r="6" fill="#f6f8f6"/>
+    <!-- gym hoop -->
+    <path d="M338 70v30M338 92h-14" stroke="#1b2826" stroke-width="2" fill="none"/><circle cx="300" cy="145" r="8" fill="none" stroke="#1b2826" stroke-width="2"/>
+    <g stroke="#1b2826" fill="none"><path d="M51 158v20M162 43l48-25M272 36l-6 40M129 82v96M210 150v28"/></g>
+    <g fill="#f6f8f6" stroke="#1b2826" stroke-width="2"><circle cx="51" cy="184" r="11"/><circle cx="220" cy="15" r="11"/><circle cx="266" cy="86" r="11"/><circle cx="129" cy="184" r="11"/><circle cx="210" cy="184" r="11"/></g>
+    <g text-anchor="middle" font-weight="700"><text x="51" y="188">1</text><text x="220" y="19">2</text><text x="266" y="90">3</text><text x="129" y="188">4</text><text x="210" y="188">5</text></g>
+  </svg>
+  <ol class="parts">
+    <li><b>1</b><span>Heating</span><b id="u1">39%</b></li>
+    <li><b>2</b><span>Fans and cooling</span><b id="u2">24%</b></li>
+    <li><b>3</b><span>Lighting</span><b id="u3">14%</b></li>
+    <li><b>4</b><span>Computers and plug loads</span><b id="u4">11%</b></li>
+    <li><b>5</b><span>Kitchen and hot water</span><b id="u5">11%</b></li>
+  </ol>
+  <p class="note">A generic building drawing. Shares are rough assumptions applied to the metered totals, not measurements.</p>
+
+  <h3>Month by month, MMBtu</h3>
+  <svg id="chart" viewBox="0 0 360 160" role="img" aria-label="Monthly energy for Hollis Middle, from a high of 1,312 in January to a low of 445 in June and July">
+    <g fill="#1b2826"><path d="M4 103h22v37H4zM34 101h22v39H34zM64 103h22v37H64zM94 105h22v35H94zM124 105h22v35h-22zM154 105h22v35h-22zM184 105h22v35h-22zM214 105h22v35h-22zM244 103h22v37h-22zM274 103h22v37h-22zM304 103h22v37h-22zM334 103h22v37h-22z"/></g>
+    <g fill="#d4440f"><path d="M4 40h22v63H4zM34 28h22v73H34zM64 43h22v60H64zM94 62h22v43H94zM124 82h22v23h-22zM154 95h22v10h-22zM184 102h22v3h-22zM214 102h22v3h-22zM244 100h22v3h-22zM274 96h22v7h-22zM304 90h22v13h-22zM334 73h22v30h-22z"/></g>
+    <g text-anchor="middle"><text x="45" y="22">1,312</text><text x="195" y="96">445</text><text x="15" y="154">Dec</text><text x="45" y="154">Jan</text><text x="75" y="154">Feb</text><text x="105" y="154">Mar</text><text x="135" y="154">Apr</text><text x="165" y="154">May</text><text x="195" y="154">Jun</text><text x="225" y="154">Jul</text><text x="255" y="154">Aug</text><text x="285" y="154">Sep</text><text x="315" y="154">Oct</text><text x="345" y="154">Nov</text></g>
+  </svg>
+  <div class="legend"><span><i style="background:#1b2826"></i>Electricity, bottom</span><span><i style="background:#d4440f"></i>Gas, top</span></div>
+</div></aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), body=$('rows'), rows=[...body.rows], listed=new Set();
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const data=r=>{const sqft=+r.dataset.sqft,kwh=+r.dataset.kwh,th=+r.dataset.th,e=kwh*3.412/1000,g=th*.1;
+  return{sqft,kwh,th,e,g,total:e+g,eui:(e+g)*1000/sqft,cost:kwh*.13+th*1.05,name:r.querySelector('button').textContent}};
+const months='Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov'.split(' ');
+const full='December January February March April May June July August September October November'.split(' ');
+let selected='hollis';
+
+function chart(id,d){
+  const ew=id==='hollis'?[8.5,9,8.5,8,8,8,8,8,8.5,8.5,8.5,8.5]:[8,8.5,8,8,7.5,8.5,7,7,9,10,9.5,9];
+  const gw=[19,22,18,13,7,3,1,1,1,2,4,9];
+  const m=ew.map((w,i)=>({e:d.e*w/100,g:d.g*gw[i]/100}));
+  const t=m.map(x=>x.e+x.g), max=Math.max(...t), min=Math.min(...t), hi=t.indexOf(max), lo=t.indexOf(min), k=112/max;
+  let s='';
+  m.forEach((x,i)=>{const X=4+i*30,he=x.e*k,hg=x.g*k;
+    s+=`<rect x="${X}" y="${140-he}" width="22" height="${he}" fill="#1b2826"/><rect x="${X}" y="${140-he-hg}" width="22" height="${hg}" fill="#d4440f"/><text x="${X+11}" y="154" text-anchor="middle">${months[i]}</text>`;
+    if(i===hi||i===lo)s+=`<text x="${X+11}" y="${135-he-hg}" text-anchor="middle">${fmt(t[i])}</text>`});
+  $('chart').innerHTML=s;
+  $('chart').setAttribute('aria-label',`Monthly energy for ${d.name}: highest ${fmt(max)} MMBtu in ${full[hi]}, lowest ${fmt(min)} in ${full[lo]}`);
+}
+function button(){
+  const on=listed.has(selected), name=data($('r-'+selected)).name;
+  $('act').setAttribute('aria-pressed',on);
+  $('act').textContent=on?`Remove ${name} from the walkthrough list`:`Add ${name} to the walkthrough list`;
+  $('act-note').textContent=(listed.size?`On the list: ${[...listed].map(i=>data($('r-'+i)).name).join(', ')}. `:'')+'The list lasts until you reload this page.';
+}
+function select(id){
+  const r=$('r-'+id); if(!r)return;
+  selected=id; rows.forEach(x=>x.setAttribute('aria-selected',x===r));
+  const d=data(r);
+  $('d-name').textContent=d.name; $('d-note').textContent=r.dataset.note;
+  $('d-total').innerHTML=`${fmt(d.total)} <span>MMBtu in 12 months</span>`;
+  $('d-raw').textContent=d.th?`${fmt(d.kwh)} kWh of electricity and ${fmt(d.th)} therms of gas`:`${fmt(d.kwh)} kWh of electricity. No gas service.`;
+  // Assumed end-use shares. All-electric buildings heat with electricity.
+  const u=d.th?[d.g*.9,d.e*.43,d.e*.25,d.e*.2,d.g*.1+d.e*.12]:[d.e*.35,d.e*.27,d.e*.18,d.e*.12,d.e*.08];
+  u.forEach((v,i)=>$('u'+(i+1)).textContent=Math.round(v/d.total*100)+'%');
+  chart(id,d); button();
+}
+function update(){
+  const q=$('q').value.trim().toLowerCase(), lv=$('level').value, m=$('measure').value;
+  const med={Elementary:46.7,Middle:51.1,High:60.7,'Early learning':46.7};
+  const max={eui:90,total:17000,cost:470000}[m];
+  [...rows].sort((a,b)=>data(b)[m]-data(a)[m]).forEach(r=>body.append(r));
+  let n=0,T=0,C=0,S=0;
+  rows.forEach(r=>{const d=data(r), show=d.name.toLowerCase().includes(q)&&(!lv||r.dataset.level===lv);
+    r.hidden=!show; r.style.display=show?'':'none';
+    r.querySelector('.track i').style.width=d[m]/max*100+'%';
+    const tick=r.querySelector('.track u'); tick.hidden=m!=='eui'; tick.style.left=med[r.dataset.level]/90*100+'%';
+    r.querySelector('.bar b').textContent=m==='eui'?d.eui.toFixed(1):m==='total'?fmt(d.total):'$'+fmt(d.cost/1000)+'k';
+    if(show){n++;T+=d.total;C+=d.cost;S+=d.sqft}});
+  $('barhead').innerHTML={eui:'Energy per sq ft<small>kBtu, largest first</small>',total:'Total energy<small>MMBtu, largest first</small>',cost:'Cost<small>dollars, largest first</small>'}[m];
+  $('count').textContent=n?`${n} of ${rows.length} schools`:'No schools match. Clear the search or pick All levels.';
+  $('f-name').textContent=n===rows.length?'All 12 schools':`${n} shown`;
+  $('f-eui').textContent=n?(T*1000/S).toFixed(1)+' kBtu per sq ft':'';
+  $('f-total').textContent=fmt(T); $('f-cost').textContent='$'+fmt(C);
+}
+function go(id){history.replaceState(null,'','#'+id);select(id)}
+body.addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;go(r.dataset.id);
+  if(innerWidth<=1100)$('detail').scrollIntoView()});
+body.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();
+  const v=[...body.rows].filter(r=>!r.hidden); let i=v.findIndex(r=>r.contains(e.target));
+  const r=v[Math.max(0,Math.min(v.length-1,i+(e.key==='ArrowDown'?1:-1)))];r.querySelector('button').focus();go(r.dataset.id)});
+['q','level','measure'].forEach(id=>$(id).addEventListener('input',update));
+$('act').addEventListener('click',()=>{listed.has(selected)?listed.delete(selected):listed.add(selected);button()});
+addEventListener('hashchange',()=>select(location.hash.slice(1)));
+select($('r-'+location.hash.slice(1))?location.hash.slice(1):'hollis');
+</script>
+</body>
+</html>

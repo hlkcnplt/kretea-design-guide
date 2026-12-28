@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millrace Food Bank annual impact report, 2025-26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@400;700;800;900&family=Reddit+Sans:wght@400..800&display=swap">
+<style>
+  :root {
+    --ground: #0f4a43; --ink: #fff5df;
+    --main: #f6b53c; --main-shade: #d98a1c; --on-main: #0f4a43;
+    --second: #1c6359; --signal: #ff9a7a;
+    --display: 'Sansita', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+    --text: 'Reddit Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 10pt/1.5 var(--text); color: var(--ink); }
+
+  .page {
+    position: relative; width: 210mm; height: 297mm; padding: 18mm 18mm 20mm;
+    overflow: hidden; contain: strict; break-after: page; background: var(--ground);
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 8mm;
+  }
+  .page:last-child { break-after: auto; }
+  .folio { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7.5pt; line-height: 1; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 { font-size: 88pt; line-height: 0.96; letter-spacing: -0.02em; }
+  h2 { font-size: 32pt; line-height: 1.03; }
+  h3 { font-size: 15pt; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  svg { display: block; }
+  .nowrap { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 700; }
+
+  /* 1. Cover */
+  .bleed { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+  .cover .name { font: 700 15pt/1.2 var(--display); margin-bottom: 9mm; }
+  .cover .facts { grid-row: 3; width: 60mm; }
+  .cover .facts h3 { margin-bottom: 2.5mm; }
+
+  /* 2. The board */
+  .board { background: var(--main); color: var(--on-main); }
+  .lead { font-size: 10.5pt; max-width: 128mm; margin-top: 4mm; }
+  .items { list-style: none; display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+  .item { display: grid; grid-template-columns: minmax(0, 1fr) auto 24mm; column-gap: 6mm; align-items: baseline; align-content: start; }
+  .item b, .item .lb, .item .price { font: 800 25pt/1.05 var(--display); letter-spacing: -0.01em; }
+  .item .lb small { font: 400 10pt/1 var(--text); letter-spacing: 0; }
+  .item p { grid-column: 1 / -1; font-size: 9.5pt; line-height: 1.4; }
+  .item i { grid-column: 1 / -1; height: 3.2mm; margin-top: 1.6mm; width: calc(var(--v) * 1%); background: var(--ground); }
+  .out { background: var(--ground); color: var(--ink); margin: 0 -18mm -20mm; padding: 7mm 18mm 19mm; }
+  .out li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+  .out ul { list-style: none; display: grid; gap: 2mm; margin-top: 3mm; }
+  .out s { font: 800 25pt/1.1 var(--display); text-decoration-thickness: 1mm; text-decoration-color: var(--signal); }
+  .out li span { font: 700 15pt/1.1 var(--display); color: var(--signal); }
+  .board .folio { color: var(--ink); }
+
+  /* 3. Visits */
+  .visits .figure { min-height: 0; }
+  .visits .figure svg { width: 100%; height: 100%; }
+  .visits svg text { font-family: var(--text); font-size: 30px; fill: var(--ink); }
+  .sites h3 { margin-bottom: 2mm; }
+  .sites td, .sites th { padding: 2.6mm 0; border-top: 0.3mm solid #4b7f74; line-height: 1.3; }
+  .sites th { font-size: 11pt; width: 58mm; }
+  .sites .num { font: 700 13pt/1.1 var(--display); }
+
+  /* 4. Two fields */
+  .money { padding: 0; grid-template-columns: 124mm minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); row-gap: 0; }
+  .cost { padding: 18mm 10mm 20mm 18mm; display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 7mm; min-height: 0; }
+  .cost p.under { margin-top: 4mm; }
+  .stack { list-style: none; display: grid; min-height: 0; grid-template-rows: minmax(0, 31fr) minmax(0, 17fr) minmax(0, 14fr) minmax(0, 13fr) minmax(0, 9fr); } /* cents per meal */
+  .stack li { min-height: 0; padding: 2.5mm 4mm 0; display: grid; grid-template-columns: 21mm minmax(0, 1fr) auto; column-gap: 3mm; align-items: baseline; align-content: start; color: var(--on-main); }
+  .stack b { font: 800 25pt/1 var(--display); }
+  .stack span { font-weight: 700; font-size: 10.5pt; line-height: 1.25; }
+  .stack li:nth-child(1) { background: var(--main); }
+  .stack li:nth-child(2) { background: var(--ink); }
+  .stack li:nth-child(3) { background: var(--second); color: var(--ink); }
+  .stack li:nth-child(4) { background: var(--signal); }
+  .stack li:nth-child(5) { background: var(--ink); }
+  .next { background: var(--main); color: var(--on-main); padding: 18mm 14mm 20mm 10mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .next h3 { margin-bottom: 2.5mm; }
+  .next td, .next th { padding: 1.3mm 0; border-top: 0.3mm solid var(--ground); font-size: 9.5pt; line-height: 1.35; font-weight: 400; }
+  .next tr.sum > * { font-weight: 800; border-top-width: 0.8mm; }
+  .next dl { display: grid; }
+  .next dt { font-weight: 800; }
+  .next dd { margin-bottom: 2.5mm; font-size: 9.5pt; line-height: 1.4; }
+  .next .small { font-size: 9pt; line-height: 1.45; }
+  .money .folio .r { color: var(--on-main); }
+
+  @media screen { body { background: #6d7f79; } .page { margin: 8mm auto; } }
+</style>
+</head>
+<body>
+
+<!-- Shared drawing: one squash seed, used on the cover and as the unit of the chart -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="seed" d="M0-20C7-12 9 0 9 7C9 15 5 20 0 20C-5 20-9 15-9 7C-9 0-7-12 0-20Z"/>
+    <g id="s1"><use href="#seed" transform="scale(1.2)"/></g>
+    <g id="s2"><use href="#s1"/><use href="#s1" x="25"/></g>
+    <g id="s3"><use href="#s2"/><use href="#s1" x="50"/></g>
+    <g id="s4"><use href="#s3"/><use href="#s1" x="75"/></g>
+    <g id="s5"><use href="#s4"/><use href="#s1" x="100"/></g>
+    <g id="r2"><use href="#s5"/><use href="#s5" y="-60"/></g>
+    <g id="r4"><use href="#r2"/><use href="#r2" y="-120"/></g>
+    <g id="r14"><use href="#r4"/><use href="#r4" y="-240"/><use href="#r4" y="-480"/><use href="#r2" y="-720"/></g>
+  </defs>
+</svg>
+
+<!-- PAGE 1 -->
+<section class="page cover">
+  <svg class="bleed" viewBox="0 0 2100 2970" role="img" aria-label="A butternut squash cut in half, showing its seeds">
+    <g transform="translate(1560 2380) rotate(-56) scale(1.1)">
+      <path d="M-72-1120L-100-1290L-40-1310L98-1284L72-1120Z" fill="#6fa386"/>
+      <path d="M20-1120L34-1296L98-1284L72-1120Z" fill="#4b7f74"/>
+      <path id="half" d="M0-1150C180-1150 300-1080 305-920C310-760 300-640 360-500C430-340 620-220 620 60C620 400 340 620 0 620C-340 620-620 400-620 60C-620-220-430-340-360-500C-300-640-310-760-305-920C-300-1080-180-1150 0-1150Z" fill="#d98a1c"/>
+      <path transform="translate(0 -12) scale(.93 .955)" d="M0-1150C180-1150 300-1080 305-920C310-760 300-640 360-500C430-340 620-220 620 60C620 400 340 620 0 620C-340 620-620 400-620 60C-620-220-430-340-360-500C-300-640-310-760-305-920C-300-1080-180-1150 0-1150Z" fill="#f6b53c"/>
+      <path d="M0-1000V-300M-70-900C-60-700-70-520-110-370M70-900C60-700 70-520 110-370" fill="none" stroke="#d98a1c" stroke-width="9" stroke-linecap="round"/>
+      <path d="M0-290C190-290 350-120 350 110C350 330 200 475 0 475C-200 475-350 330-350 110C-350-120-190-290 0-290Z" fill="#d98a1c"/>
+      <g transform="translate(0 110)" fill="#fff5df">
+        <g id="ring">
+          <use href="#seed" transform="translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(30) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(60) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(90) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(120) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(150) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(180) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(210) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(240) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(270) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(300) translate(0 235) scale(4)"/>
+          <use href="#seed" transform="rotate(330) translate(0 235) scale(4)"/>
+        </g>
+        <use href="#seed" transform="rotate(15) translate(0 85) scale(2.8)"/>
+        <use href="#seed" transform="rotate(87) translate(0 85) scale(2.8)"/>
+        <use href="#seed" transform="rotate(159) translate(0 85) scale(2.8)"/>
+        <use href="#seed" transform="rotate(231) translate(0 85) scale(2.8)"/>
+        <use href="#seed" transform="rotate(303) translate(0 85) scale(2.8)"/>
+      </g>
+    </g>
+  </svg>
+  <header>
+    <p class="name">Millrace Food Bank</p>
+    <h1><span class="nowrap">5 million</span><br>meals at<br><span class="nowrap">$0 each</span></h1>
+  </header>
+  <div class="facts">
+    <h3>Annual impact report, July 2025 to June 2026</h3>
+    <p>What we gave out, who came for it, what it cost and what we are fixing next.</p>
+  </div>
+  <div class="folio"><span>Sample data</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page board">
+  <header>
+    <h2>Fresh produce was the biggest item on the board, at 2.3 million pounds</h2>
+    <p class="lead">We gave out 6 million pounds of food in 12 months. Every item had the same price. Bars compare pounds given out.</p>
+  </header>
+  <ul class="items">
+    <li class="item" style="--v:100"><b>Fresh produce</b><span class="lb num">2,310,000 <small>lb</small></span><span class="price num">$0</span><p>Squash, onions, cabbage, apples and potatoes</p><i></i></li>
+    <li class="item" style="--v:64.1"><b>Cans and dry food</b><span class="lb num">1,480,000 <small>lb</small></span><span class="price num">$0</span><p>Beans, rice, pasta, tomatoes, peanut butter and infant formula</p><i></i></li>
+    <li class="item" style="--v:33.8"><b>Milk, cheese and eggs</b><span class="lb num">780,000 <small>lb</small></span><span class="price num">$0</span><p>Kept at 40°F or below from the dock to the pantry</p><i></i></li>
+    <li class="item" style="--v:26.4"><b>Meat and fish</b><span class="lb num">610,000 <small>lb</small></span><span class="price num">$0</span><p>Mostly frozen chicken and canned tuna</p><i></i></li>
+    <li class="item" style="--v:23.4"><b>Bread</b><span class="lb num">540,000 <small>lb</small></span><span class="price num">$0</span><p>Picked up from grocery stores and bakeries six mornings a week</p><i></i></li>
+    <li class="item" style="--v:12.1"><b>Frozen meals</b><span class="lb num">280,000 <small>lb</small></span><span class="price num">$0</span><p>For people without a working stove</p><i></i></li>
+  </ul>
+  <div class="out">
+    <h3>What ran out</h3>
+    <ul>
+      <li><s>Eggs</s><span>Out for 9 weeks, January to March</span></li>
+      <li><s>Infant formula</s><span>Out for 5 weeks, August to September</span></li>
+    </ul>
+  </div>
+  <div class="folio"><span>Millrace Food Bank, 2025-26. Sample data</span><span>2</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page visits">
+  <header>
+    <h2>Pantry visits were 31% higher in June than the July before</h2>
+    <p class="lead">Households came to us 202,400 times. November was the busiest month, and visits have climbed every month since February.</p>
+  </header>
+  <div class="figure">
+    <svg viewBox="0 0 1740 1350" role="img" aria-label="Household visits each month in thousands: July 14.2, August 14.6, September 15.0, October 16.0, November 19.4, December 18.2, January 16.8, February 16.8, March 17.2, April 17.6, May 18.0, June 18.6">
+      <g fill="#fff5df">
+        <use href="#s1" x="16" y="58"/>
+        <g transform="translate(14 1260)"><use href="#r14"/><use href="#s1" y="-840"/></g>
+        <g transform="translate(160 1260)"><use href="#r14"/><use href="#s3" y="-840"/></g>
+        <g transform="translate(306 1260)"><use href="#r14"/><use href="#s5" y="-840"/></g>
+        <g transform="translate(452 1260)"><use href="#r14"/><use href="#r2" y="-840"/></g>
+        <g transform="translate(598 1260)"><use href="#r14"/><use href="#r4" y="-840"/><use href="#s5" y="-1080"/><use href="#s2" y="-1140"/></g>
+        <g transform="translate(744 1260)"><use href="#r14"/><use href="#r4" y="-840"/><use href="#s1" y="-1080"/></g>
+        <g transform="translate(890 1260)"><use href="#r14"/><use href="#r2" y="-840"/><use href="#s4" y="-960"/></g>
+        <g transform="translate(1036 1260)"><use href="#r14"/><use href="#r2" y="-840"/><use href="#s4" y="-960"/></g>
+        <g transform="translate(1182 1260)"><use href="#r14"/><use href="#r2" y="-840"/><use href="#s5" y="-960"/><use href="#s1" y="-1020"/></g>
+        <g transform="translate(1328 1260)"><use href="#r14"/><use href="#r2" y="-840"/><use href="#s5" y="-960"/><use href="#s3" y="-1020"/></g>
+        <g transform="translate(1474 1260)"><use href="#r14"/><use href="#r4" y="-840"/></g>
+      </g>
+      <g fill="#f6b53c" transform="translate(1620 1260)"><use href="#r14"/><use href="#r4" y="-840"/><use href="#s3" y="-1080"/></g>
+      <text x="46" y="68">One seed is 200 visits.</text>
+      <text x="46" y="108">A full row of five is 1,000.</text>
+      <g text-anchor="middle" font-weight="700">
+        <text x="64" y="375">14.2</text><text x="210" y="375">14.6</text><text x="356" y="375">15.0</text><text x="502" y="315">16.0</text>
+        <text x="648" y="75">19.4</text><text x="794" y="135">18.2</text><text x="940" y="255">16.8</text><text x="1086" y="255">16.8</text>
+        <text x="1232" y="195">17.2</text><text x="1378" y="195">17.6</text><text x="1524" y="195">18.0</text><text x="1670" y="135">18.6</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="64" y="1335">Jul</text><text x="210" y="1335">Aug</text><text x="356" y="1335">Sep</text><text x="502" y="1335">Oct</text>
+        <text x="648" y="1335">Nov</text><text x="794" y="1335">Dec</text><text x="940" y="1335">Jan</text><text x="1086" y="1335">Feb</text>
+        <text x="1232" y="1335">Mar</text><text x="1378" y="1335">Apr</text><text x="1524" y="1335">May</text><text x="1670" y="1335">Jun</text>
+      </g>
+      <text x="1740" y="50" text-anchor="end">Thousands of visits a month</text>
+    </svg>
+  </div>
+  <div class="sites">
+    <h3>Where people picked up food</h3>
+    <table>
+      <tr><th scope="row">Mill Street pantry</th><td>Open Monday to Saturday</td><td class="num">71,300</td></tr>
+      <tr><th scope="row">Mobile pantry</th><td>14 stops in towns without a grocery store</td><td class="num">48,600</td></tr>
+      <tr><th scope="row">School pantries</th><td>11 schools, open at pickup time</td><td class="num">39,200</td></tr>
+      <tr><th scope="row">Home delivery</th><td>For older adults and people who can’t drive</td><td class="num">24,500</td></tr>
+      <tr><th scope="row">Thursday evenings</th><td>Mill Street, 5 to 8 p.m., for people who work days</td><td class="num">18,800</td></tr>
+    </table>
+  </div>
+  <div class="folio"><span>Millrace Food Bank, 2025-26. Sample data</span><span>3</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page money">
+  <div class="cost">
+    <header>
+      <h2>Each meal was free to the family and cost us <span class="nowrap">84 cents</span></h2>
+      <p class="under">We spent $4.2 million to provide 5 million meals. Each block is as tall as its share of the 84 cents.</p>
+    </header>
+    <ol class="stack">
+      <li style="--c:31"><b>31¢</b><span>Buying food</span><span class="num">$1,550,000</span></li>
+      <li style="--c:17"><b>17¢</b><span>Trucks, drivers and fuel</span><span class="num">$850,000</span></li>
+      <li style="--c:14"><b>14¢</b><span>Warehouse and cold storage</span><span class="num">$700,000</span></li>
+      <li style="--c:13"><b>13¢</b><span>Running the pantries</span><span class="num">$650,000</span></li>
+      <li style="--c:9"><b>9¢</b><span>Fundraising and office</span><span class="num">$450,000</span></li>
+    </ol>
+  </div>
+  <div class="next">
+    <div>
+      <h3>Who paid for it</h3>
+      <table>
+        <tr><th scope="row">Individual donors</th><td class="num">$1,890,000</td></tr>
+        <tr><th scope="row">Foundations</th><td class="num">$980,000</td></tr>
+        <tr><th scope="row">Government grants</th><td class="num">$860,000</td></tr>
+        <tr><th scope="row">Local businesses</th><td class="num">$620,000</td></tr>
+        <tr class="sum"><th scope="row">Total</th><td class="num">$4,350,000</td></tr>
+      </table>
+      <p class="small">The $150,000 we didn’t spend is set aside for eggs.</p>
+    </div>
+    <div>
+      <h3>What we are fixing in 2027</h3>
+      <dl>
+        <dt>Eggs every week</dt><dd>A standing order starts in January, paid from the $150,000.</dd>
+        <dt>A second refrigerated truck</dt><dd>On the road in March, adding six mobile stops.</dd>
+        <dt>More evening hours</dt><dd>Two school pantries stay open until 8 p.m. from April.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>How we counted</h3>
+      <p class="small">One meal is 1.2 pounds of food. A visit is one household picking up food once, so a family that came monthly counts 12 times. Costs leave out the value of donated food.</p>
+    </div>
+    <div>
+      <h3>Give, volunteer or get food</h3>
+      <p class="small">millracefoodbank.example<br>(555) 555-0142<br>210 Mill Street</p>
+    </div>
+  </div>
+  <div class="folio"><span>Millrace Food Bank, 2025-26. Sample data</span><span class="r">4</span></div>
+</section>
+
+</body>
+</html>

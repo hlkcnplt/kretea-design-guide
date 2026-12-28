@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Annual Impact Report | Riverbend Community Food Bank</title>
+<style>
+  /* ---------- Print setup: exactly four A4 pages ---------- */
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --green: #1f4d3a;
+    --green-soft: #2f6b52;
+    --green-tint: #e3ede7;
+    --amber: #e39b2d;
+    --cream: #faf7f0;
+    --ink: #1f2421;
+    --muted: #5d6661;
+    --line: #d9d3c4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #8c8c8c;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  @media screen {
+    body { padding: 24px 0; }
+    .page { margin: 0 auto 24px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
+  }
+
+  @media print {
+    body { background: none; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    padding: 14mm 16mm 14mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+
+  h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+  h2 { font-size: 22pt; color: var(--green); line-height: 1.15; margin-bottom: 4mm; }
+  h3 { font-size: 12.5pt; color: var(--green); margin-bottom: 1.5mm; }
+  p + p { margin-top: 2.5mm; }
+
+  .kicker {
+    font-size: 7.5pt;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: bold;
+    margin-bottom: 2mm;
+  }
+
+  .footer {
+    position: absolute;
+    left: 16mm; right: 16mm; bottom: 9mm;
+    display: flex; justify-content: space-between;
+    font-size: 7.5pt; color: var(--muted);
+    border-top: 0.5pt solid var(--line);
+    padding-top: 2mm;
+  }
+
+  .section { margin-top: 7mm; }
+
+  /* ---------- PAGE 1: cover + key numbers + letter ---------- */
+  .cover {
+    margin: -14mm -16mm 0;
+    background: var(--green);
+    color: #fff;
+    padding: 18mm 16mm 13mm;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: "";
+    position: absolute; right: -30mm; top: -30mm;
+    width: 95mm; height: 95mm; border-radius: 50%;
+    background: rgba(227,155,45,.16);
+  }
+  .cover .kicker { color: #f3c77a; }
+  .cover h1 { font-size: 34pt; line-height: 1.05; margin-bottom: 3mm; max-width: 130mm; }
+  .cover .sub { font-size: 11pt; color: #d8e8df; max-width: 128mm; }
+  .cover .org { margin-top: 8mm; font-size: 8.5pt; letter-spacing: .08em; color: #bcd6c8; text-transform: uppercase; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    margin-top: 7mm;
+  }
+  .stat {
+    border-top: 2.5pt solid var(--amber);
+    background: var(--cream);
+    padding: 4mm 3.5mm 3.5mm;
+  }
+  .stat .num { font-family: Georgia, serif; font-size: 20pt; color: var(--green); line-height: 1; }
+  .stat .label { font-size: 8pt; color: var(--muted); margin-top: 1.8mm; }
+
+  .letter {
+    margin-top: 8mm;
+    display: grid;
+    grid-template-columns: 52mm 1fr;
+    gap: 7mm;
+  }
+  .letter .side {
+    background: var(--green-tint);
+    padding: 5mm;
+    border-radius: 2mm;
+  }
+  .letter .side .quote {
+    font-family: Georgia, serif;
+    font-size: 13pt;
+    color: var(--green);
+    line-height: 1.3;
+  }
+  .letter .side .attr { font-size: 8pt; color: var(--muted); margin-top: 3mm; }
+  .letter .body p { font-size: 9.6pt; }
+  .signoff { margin-top: 4mm; font-size: 9.5pt; }
+  .signoff strong { color: var(--green); }
+
+  /* ---------- PAGE 2: where food went & who we served ---------- */
+  .lede { font-size: 10.5pt; color: var(--muted); max-width: 150mm; margin-bottom: 2mm; }
+
+  .monthly {
+    margin-top: 4mm;
+    background: var(--cream);
+    padding: 5mm 5mm 3mm;
+    border-radius: 2mm;
+  }
+  .monthly .chart-title { font-size: 9pt; font-weight: bold; color: var(--green); margin-bottom: 3mm; }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.2mm;
+    height: 42mm;
+    border-bottom: 0.6pt solid var(--line);
+  }
+  .bar-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; align-items: center; }
+  .bar {
+    width: 100%;
+    background: var(--green-soft);
+    border-radius: 1mm 1mm 0 0;
+  }
+  .bar.peak { background: var(--amber); }
+  .bar-val { font-size: 6.8pt; color: var(--muted); margin-bottom: 1mm; }
+  .bar-lbl { font-size: 7.5pt; color: var(--muted); margin-top: 1.5mm; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+    margin-top: 7mm;
+  }
+
+  .hbar { margin-bottom: 3mm; }
+  .hbar-head { display: flex; justify-content: space-between; font-size: 9pt; margin-bottom: 1mm; }
+  .hbar-head span:last-child { font-weight: bold; color: var(--green); }
+  .hbar-track { height: 4.2mm; background: var(--green-tint); border-radius: 2mm; overflow: hidden; }
+  .hbar-fill { height: 100%; background: var(--green-soft); border-radius: 2mm; }
+  .hbar-fill.amber { background: var(--amber); }
+
+  .callout {
+    margin-top: 6mm;
+    border-left: 2pt solid var(--amber);
+    padding: 3mm 4mm;
+    background: #fdf6ea;
+    font-size: 9.5pt;
+  }
+  .callout strong { color: var(--green); }
+
+  .source-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 2mm; }
+  .source-table td { padding: 1.6mm 0; border-bottom: 0.5pt solid var(--line); }
+  .source-table td:last-child { text-align: right; font-weight: bold; color: var(--green); }
+
+  /* ---------- PAGE 3: programs & stories ---------- */
+  .programs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-top: 4mm;
+  }
+  .program {
+    border: 0.6pt solid var(--line);
+    border-radius: 2mm;
+    padding: 4mm;
+    page-break-inside: avoid;
+  }
+  .program .tag {
+    display: inline-block;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    background: var(--green-tint);
+    color: var(--green);
+    padding: 0.8mm 2mm;
+    border-radius: 1mm;
+    margin-bottom: 2mm;
+  }
+  .program p { font-size: 8.8pt; }
+  .program .figs { margin-top: 2.5mm; font-size: 8.5pt; color: var(--muted); }
+  .program .figs b { color: var(--green); font-size: 10.5pt; font-family: Georgia, serif; font-weight: normal; }
+
+  .story {
+    margin-top: 7mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+  }
+  .story blockquote {
+    font-family: Georgia, serif;
+    font-size: 11.5pt;
+    color: var(--green);
+    line-height: 1.4;
+    border-left: 2pt solid var(--amber);
+    padding-left: 4mm;
+  }
+  .story cite { display: block; font-family: "Helvetica Neue", Arial, sans-serif; font-style: normal; font-size: 8pt; color: var(--muted); margin-top: 2.5mm; }
+  .story .note { font-size: 9pt; }
+
+  .volunteers {
+    margin-top: 7mm;
+    background: var(--green);
+    color: #fff;
+    border-radius: 2mm;
+    padding: 5mm 6mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+    text-align: center;
+  }
+  .volunteers .num { font-family: Georgia, serif; font-size: 20pt; color: #f3c77a; line-height: 1; }
+  .volunteers .label { font-size: 8.3pt; color: #d8e8df; margin-top: 1.5mm; }
+
+  /* ---------- PAGE 4: financials, partners, call to action ---------- */
+  .fin {
+    display: grid;
+    grid-template-columns: 58mm 1fr;
+    gap: 7mm;
+    align-items: center;
+    margin-top: 4mm;
+  }
+  .donut {
+    width: 52mm; height: 52mm;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto;
+  }
+  .donut::after {
+    content: "";
+    position: absolute;
+    inset: 13mm;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 1;
+    text-align: center;
+  }
+  .donut-center .num { font-family: Georgia, serif; font-size: 15pt; color: var(--green); line-height: 1; }
+  .donut-center .lbl { font-size: 7pt; color: var(--muted); margin-top: 1mm; }
+
+  .legend { list-style: none; }
+  .legend li {
+    display: flex; align-items: center; gap: 2.5mm;
+    font-size: 9pt;
+    padding: 1.4mm 0;
+    border-bottom: 0.5pt solid var(--line);
+  }
+  .legend .sw { width: 3.2mm; height: 3.2mm; border-radius: 0.6mm; flex: none; }
+  .legend .nm { flex: 1; }
+  .legend .pc { font-weight: bold; color: var(--green); }
+
+  .expense-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    margin-top: 5mm;
+  }
+  .exp {
+    background: var(--cream);
+    border-radius: 2mm;
+    padding: 3.5mm;
+    text-align: center;
+  }
+  .exp .pc { font-family: Georgia, serif; font-size: 17pt; color: var(--green); line-height: 1; }
+  .exp .lbl { font-size: 8pt; color: var(--muted); margin-top: 1.5mm; }
+
+  .partners { margin-top: 7mm; }
+  .partner-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2mm;
+    margin-top: 2.5mm;
+    font-size: 8.5pt;
+    color: var(--ink);
+  }
+  .partner-list span {
+    border: 0.5pt solid var(--line);
+    border-radius: 1mm;
+    padding: 1.5mm 2mm;
+    text-align: center;
+  }
+
+  .cta {
+    margin-top: auto;
+    background: var(--amber);
+    color: #1d1a14;
+    border-radius: 2mm;
+    padding: 5mm 6mm;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6mm;
+    align-items: center;
+  }
+  .cta h2 { color: #1d1a14; font-size: 18pt; margin-bottom: 1.5mm; }
+  .cta p { font-size: 9pt; }
+  .cta .ways { font-size: 8.8pt; text-align: right; line-height: 1.6; }
+  .cta .ways b { font-family: Georgia, serif; font-weight: normal; font-size: 10.5pt; }
+
+  .thanks { margin-top: 5mm; font-size: 8.5pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<section class="page">
+  <div class="cover">
+    <div class="kicker">Annual Impact Report &middot; 2026</div>
+    <h1>Every shelf, every table, every neighbor.</h1>
+    <p class="sub">How Riverbend Community Food Bank turned community generosity into food on the table for families across the county this year.</p>
+    <div class="org">Riverbend Community Food Bank &middot; 1200 Mill Street &middot; Riverbend</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">3.2M</div><div class="label">pounds of food distributed</div></div>
+    <div class="stat"><div class="num">2.7M</div><div class="label">meals provided to neighbors</div></div>
+    <div class="stat"><div class="num">48,600</div><div class="label">individuals served this year</div></div>
+    <div class="stat"><div class="num">112</div><div class="label">partner pantries and shelters</div></div>
+  </div>
+
+  <div class="letter">
+    <div class="side">
+      <div class="quote">“No one should have to choose between groceries and rent.”</div>
+      <div class="attr">Our guiding principle, restated by every volunteer who joins us.</div>
+    </div>
+    <div class="body">
+      <div class="kicker">A letter from our leadership</div>
+      <p>Dear friends,</p>
+      <p>This year we moved more food than in any year in our history, and we did it with the help of more than 1,900 volunteers, 84 corporate partners, and thousands of donors who gave whatever they could. Behind each number in this report is a family that didn’t have to skip a meal, a senior who could stay independent, and a child who came to school ready to learn.</p>
+      <p>Rising grocery prices and a tight housing market meant demand stayed high all year. We responded by expanding our Mobile Market into two new townships, growing our partner network, and strengthening the rescue routes that bring surplus food from stores and farms to the people who need it.</p>
+      <p>Thank you for being part of this work. The pages that follow show what we accomplished together, and where we are heading next.</p>
+      <div class="signoff"><strong>[Executive Director Name]</strong><br>Executive Director</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Riverbend Community Food Bank &middot; 2026 Annual Impact Report</span>
+    <span>1 / 4</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 2 ===================== -->
+<section class="page">
+  <div class="kicker">Where our food came from and where it went</div>
+  <h2>Demand grew, and so did our reach.</h2>
+  <p class="lede">We distributed roughly 267,000 pounds of food each month, with the busiest season arriving in November as holiday demand peaked across the county.</p>
+
+  <div class="monthly">
+    <div class="chart-title">Pounds distributed by month (thousands)</div>
+    <div class="bars">
+      <div class="bar-col"><span class="bar-val">240</span><div class="bar" style="height:84%"></div><span class="bar-lbl">Jan</span></div>
+      <div class="bar-col"><span class="bar-val">252</span><div class="bar" style="height:88%"></div><span class="bar-lbl">Feb</span></div>
+      <div class="bar-col"><span class="bar-val">265</span><div class="bar" style="height:93%"></div><span class="bar-lbl">Mar</span></div>
+      <div class="bar-col"><span class="bar-val">258</span><div class="bar" style="height:90%"></div><span class="bar-lbl">Apr</span></div>
+      <div class="bar-col"><span class="bar-val">270</span><div class="bar" style="height:95%"></div><span class="bar-lbl">May</span></div>
+      <div class="bar-col"><span class="bar-val">281</span><div class="bar" style="height:98%"></div><span class="bar-lbl">Jun</span></div>
+      <div class="bar-col"><span class="bar-val">275</span><div class="bar" style="height:96%"></div><span class="bar-lbl">Jul</span></div>
+      <div class="bar-col"><span class="bar-val">268</span><div class="bar" style="height:94%"></div><span class="bar-lbl">Aug</span></div>
+      <div class="bar-col"><span class="bar-val">262</span><div class="bar" style="height:92%"></div><span class="bar-lbl">Sep</span></div>
+      <div class="bar-col"><span class="bar-val">272</span><div class="bar" style="height:95%"></div><span class="bar-lbl">Oct</span></div>
+      <div class="bar-col"><span class="bar-val">285</span><div class="bar peak" style="height:100%"></div><span class="bar-lbl">Nov</span></div>
+      <div class="bar-col"><span class="bar-val">276</span><div class="bar" style="height:97%"></div><span class="bar-lbl">Dec</span></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>Pounds by source</h3>
+      <div class="section" style="margin-top:3mm">
+        <div class="hbar">
+          <div class="hbar-head"><span>Retail food rescue</span><span>1.45M lbs</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="hbar">
+          <div class="hbar-head"><span>Farm and grower donations</span><span>0.92M lbs</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:63%"></div></div>
+        </div>
+        <div class="hbar">
+          <div class="hbar-head"><span>Purchased at wholesale</span><span>0.42M lbs</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:29%"></div></div>
+        </div>
+        <div class="hbar">
+          <div class="hbar-head"><span>Community food drives</span><span>0.41M lbs</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:28%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Who we served</h3>
+      <div class="section" style="margin-top:3mm">
+        <div class="hbar">
+          <div class="hbar-head"><span>Adults, ages 18–59</span><span>46%</span></div>
+          <div class="hbar-track"><div class="hbar-fill amber" style="width:46%"></div></div>
+        </div>
+        <div class="hbar">
+          <div class="hbar-head"><span>Children under 18</span><span>31%</span></div>
+          <div class="hbar-track"><div class="hbar-fill amber" style="width:31%"></div></div>
+        </div>
+        <div class="hbar">
+          <div class="hbar-head"><span>Seniors, ages 60 and up</span><span>23%</span></div>
+          <div class="hbar-track"><div class="hbar-fill amber" style="width:23%"></div></div>
+        </div>
+      </div>
+      <p class="thanks" style="margin-top:4mm">An average of 9,300 households visited a distribution site each month. Nearly one in five households reported a first-time visit.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Rescue in action:</strong> 74% of the food we handled this year was rescued from grocery stores, distributors, and farms that would otherwise have discarded it. Every pound rescued is a pound that never reaches a landfill.
+  </div>
+
+  <div class="footer">
+    <span>Riverbend Community Food Bank &middot; 2026 Annual Impact Report</span>
+    <span>2 / 4</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 3 ===================== -->
+<section class="page">
+  <div class="kicker">Programs and people</div>
+  <h2>Five ways we meet people where they are.</h2>
+  <p class="lede">Our programs reach families through neighborhood pantries, partner agencies, and mobile distributions, with special support for children and seniors.</p>
+
+  <div class="programs">
+    <div class="program">
+      <span class="tag">Core program</span>
+      <h3>Neighborhood Pantry</h3>
+      <p>Our main warehouse pantry offers choice-style shopping, so households pick the foods that fit their families, cultural traditions, and dietary needs.</p>
+      <div class="figs"><b>1.20M lbs</b> distributed &middot; 6 days a week</div>
+    </div>
+    <div class="program">
+      <span class="tag">Partner network</span>
+      <h3>Partner Agencies</h3>
+      <p>We supply 112 independent pantries, shelters, and faith-based programs with food, training, and food safety support across the county.</p>
+      <div class="figs"><b>0.95M lbs</b> distributed &middot; 112 partners</div>
+    </div>
+    <div class="program">
+      <span class="tag">New in 2026</span>
+      <h3>Mobile Market</h3>
+      <p>Two refrigerated trucks now visit 18 stops in underserved areas, including apartment complexes and rural crossroads without a nearby grocery store.</p>
+      <div class="figs"><b>0.55M lbs</b> distributed &middot; 2 townships added</div>
+    </div>
+    <div class="program">
+      <span class="tag">Kids and seniors</span>
+      <h3>Weekend Backpacks and Senior Boxes</h3>
+      <p>Shelf-stable meals for children at 34 schools, and monthly boxes with low-sodium and diabetic-friendly options for older neighbors.</p>
+      <div class="figs"><b>0.50M lbs</b> distributed &middot; 9,800 people</div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div>
+      <blockquote>“The Mobile Market comes to the end of my street. I don’t have a car, and now I don’t have to choose between the bus fare and dinner.”</blockquote>
+      <cite>Maria, Mobile Market customer (name changed for privacy)</cite>
+    </div>
+    <div class="note">
+      <h3>Why this matters</h3>
+      <p>Food insecurity often hides in plain sight. Many of the households we serve have at least one working adult. Transportation, reliable childcare, and rising rent are the most common barriers they describe, which is why we keep building programs that bring food closer to home.</p>
+    </div>
+  </div>
+
+  <div class="volunteers">
+    <div><div class="num">61,400</div><div class="label">volunteer hours contributed</div></div>
+    <div><div class="num">1,900+</div><div class="label">volunteers who sorted, packed, and delivered</div></div>
+    <div><div class="num">4,200</div><div class="label">hours of training for partner agency staff</div></div>
+  </div>
+
+  <div class="footer">
+    <span>Riverbend Community Food Bank &middot; 2026 Annual Impact Report</span>
+    <span>3 / 4</span>
+  </div>
+</section>
+
+<!-- ===================== PAGE 4 ===================== -->
+<section class="page">
+  <div class="kicker">Financial stewardship</div>
+  <h2>Careful stewardship, clear results.</h2>
+  <p class="lede">We ended the year with total revenue of $6.84 million and total expenses of $6.51 million. Donations and grants funded our work, and 86 cents of every dollar went directly to food and program delivery.</p>
+
+  <div class="fin">
+    <div class="donut" style="background: conic-gradient(
+        #1f4d3a 0% 34%,
+        #2f6b52 34% 56%,
+        #e39b2d 56% 84%,
+        #f3c77a 84% 93%,
+        #b9cfc3 93% 100%);">
+      <div class="donut-center">
+        <div class="num">$6.84M</div>
+        <div class="lbl">total revenue</div>
+      </div>
+    </div>
+    <div>
+      <h3>Where our revenue came from</h3>
+      <ul class="legend" style="margin-top:2mm">
+        <li><span class="sw" style="background:#1f4d3a"></span><span class="nm">Individual donors</span><span class="pc">34%</span></li>
+        <li><span class="sw" style="background:#2f6b52"></span><span class="nm">Foundation and government grants</span><span class="pc">22%</span></li>
+        <li><span class="sw" style="background:#e39b2d"></span><span class="nm">Corporate and retail partners</span><span class="pc">28%</span></li>
+        <li><span class="sw" style="background:#f3c77a"></span><span class="nm">Community events</span><span class="pc">9%</span></li>
+        <li><span class="sw" style="background:#b9cfc3"></span><span class="nm">Other and in-kind programs</span><span class="pc">7%</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="expense-row">
+    <div class="exp"><div class="pc">86¢</div><div class="lbl">of each dollar spent on food and programs</div></div>
+    <div class="exp"><div class="pc">8¢</div><div class="lbl">management and administration</div></div>
+    <div class="exp"><div class="pc">6¢</div><div class="lbl">fundraising and outreach</div></div>
+  </div>
+
+  <div class="partners">
+    <h3>Thank you to our largest partners</h3>
+    <div class="partner-list">
+      <span>Lakeside Grocers</span>
+      <span>Harbor Farms Co-op</span>
+      <span>Northgate Distribution</span>
+      <span>Mill Street Bank</span>
+      <span>Eastview Hospital</span>
+      <span>Cedar Valley Schools</span>
+      <span>Riverbend Rotary Club</span>
+      <span>St. Jude Parish</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Join us in 2027.</h2>
+      <p>Your gift, time, or food donation keeps shelves stocked when demand is at its highest. Every dollar you give helps us secure food at wholesale prices, so it can stretch further for families in need.</p>
+    </div>
+    <div class="ways">
+      <b>Donate</b> &middot; riverbendfoodbank.org/give<br>
+      <b>Volunteer</b> &middot; riverbendfoodbank.org/volunteer<br>
+      <b>Partner</b> &middot; (555) 014-2200<br>
+      <b>Drop off food</b> &middot; 1200 Mill Street, Mon–Sat
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Figures are unaudited summaries. Full audited statements are available on request.</span>
+    <span>4 / 4</span>
+  </div>
+</section>
+
+</body>
+</html>

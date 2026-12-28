@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy use by school</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,75..100,300..800&family=Public+Sans:wght@400..800&display=swap">
+<style>
+:root{
+  --ground:#ffffff; --ink:#13233b; --main:#0b5345; --on-main:#ffffff;
+  --second:#cfe6df; --on-second:#13233b; --signal:#a64a07;
+  --line:#d3dfdb; --muted:#4d5f6e;
+  --display:'Roboto Serif',Georgia,'Times New Roman',serif;
+  --text:'Public Sans','Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:14px;line-height:1.45;font-weight:400}
+h1,h2{font-family:var(--display);font-weight:600;font-stretch:80%;letter-spacing:-0.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,40px)}
+h2{font-size:18px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+
+/* Header band */
+.band{background:var(--main);color:var(--on-main);padding:clamp(32px,5vw,64px) 0 clamp(32px,4vw,56px)}
+.meta{color:var(--second);font-size:13px}
+.band h1{margin-top:12px}
+.lede{font-size:16px;margin-top:16px;max-width:64ch}
+.flags-h{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.35)}
+.flags{margin-top:8px}
+.flag{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:2px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:inherit;padding:14px 0;cursor:pointer}
+.flag:hover .flag-name{text-decoration:underline}
+.flag-name{font-weight:700;font-size:16px}
+.flag-why{grid-column:1;color:var(--second)}
+.flag-val{grid-column:2;grid-row:1 / span 2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.none{color:var(--second);padding:8px 0}
+
+/* Sections */
+.block{padding:clamp(48px,6vw,88px) 0}
+.block.chart{background:var(--second);color:var(--on-second)}
+.block-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.note{color:var(--muted);margin-top:8px;max-width:72ch}
+.chart .note{color:var(--on-second)}
+.btn{border:1.5px solid var(--main);background:transparent;color:var(--main);font-weight:600;padding:8px 14px;border-radius:4px;cursor:pointer;min-height:36px}
+.btn:hover{background:var(--ground)}
+.btn[hidden]{display:none}
+.chart-wrap{margin-top:24px;overflow-x:auto}
+#chart{display:block;width:100%;min-width:680px;height:auto}
+#chart text{font-family:var(--text);font-size:13px;fill:var(--on-second)}
+#chart .val{font-weight:700}
+#chart .grid{stroke:rgba(19,35,59,.18);stroke-width:1}
+#chart .axis{stroke:var(--ink);stroke-width:1.5}
+#chart .bar{fill:var(--main)}
+#chart .prev{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 4}
+
+/* Table controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.ctrl-right{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--main);border-radius:4px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 12px;min-height:36px;color:var(--main);font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.seg button+button{border-left:1.5px solid var(--main)}
+input[type=search]{padding:8px 12px;border:1.5px solid var(--main);border-radius:4px;min-height:36px;width:min(240px,100%);color:var(--ink);background:#fff}
+
+/* Table */
+.wide{overflow-x:auto;min-width:0;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:960px;font-variant-numeric:tabular-nums}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+thead th{font-size:13px;font-weight:700;color:var(--muted);border-bottom:2px solid var(--ink);vertical-align:bottom;white-space:nowrap}
+th button{background:none;border:0;padding:0;color:inherit;font-weight:700;cursor:pointer;text-align:inherit}
+th button:hover{color:var(--main);text-decoration:underline}
+tbody tr:hover{background:#f1f6f4}
+tbody tr.sel{background:var(--second)}
+.name-btn{background:none;border:0;padding:0;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.name-btn:hover{color:var(--main);text-decoration:underline}
+.status{text-align:left;white-space:normal;min-width:180px}
+.check{color:var(--signal);font-weight:700}
+.bc{display:flex;align-items:center;gap:10px}
+.bar{position:relative;flex:1;min-width:110px;height:12px;background:#e6efeb}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--main)}
+.bar i.hot{background:var(--signal)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bc span{min-width:52px;text-align:right}
+tfoot td{font-weight:700;border-top:3px double var(--ink);border-bottom:0}
+.empty td{text-align:left;color:var(--muted);padding:24px 10px}
+
+/* Footer */
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;padding-bottom:48px}
+.foot p+p{margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <p class="meta">Energy use by school · Readings to 30 November 2026</p>
+    <h1 id="headline"></h1>
+    <p class="lede" id="summary"></p>
+    <h2 class="flags-h">Needs a look</h2>
+    <div class="flags" id="flags"></div>
+  </div>
+</header>
+
+<main>
+  <section class="block chart" id="chart-section">
+    <div class="wrap">
+      <div class="block-head">
+        <h2 id="chart-title">District use by month</h2>
+        <button class="btn" id="reset" hidden>Show whole district</button>
+      </div>
+      <p class="note" id="chart-note"></p>
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 1200 380" role="img" aria-labelledby="chart-title"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="table-section">
+    <div class="wrap">
+      <div class="controls">
+        <h2>All schools</h2>
+        <div class="ctrl-right">
+          <div class="seg" role="group" aria-label="Filter by level">
+            <button type="button" data-level="All" aria-pressed="true">All</button>
+            <button type="button" data-level="Elementary" aria-pressed="false">Elementary</button>
+            <button type="button" data-level="Middle" aria-pressed="false">Middle</button>
+            <button type="button" data-level="High" aria-pressed="false">High</button>
+          </div>
+          <input type="search" id="search" placeholder="Find a school" aria-label="Find a school">
+        </div>
+      </div>
+      <p class="note">Select a school name to show its months in the chart above. Select it again to go back to the district.</p>
+      <div class="wide">
+        <table>
+          <thead>
+            <tr>
+              <th aria-sort="none"><button type="button" data-key="name">School</button></th>
+              <th class="l" aria-sort="none"><button type="button" data-key="level">Level</button></th>
+              <th aria-sort="none"><button type="button" data-key="students">Students</button></th>
+              <th aria-sort="none"><button type="button" data-key="area">Floor area, m²</button></th>
+              <th aria-sort="none"><button type="button" data-key="annual">Use, 12 months, MWh</button></th>
+              <th aria-sort="none"><button type="button" data-key="perM2">kWh per m²</button></th>
+              <th aria-sort="none"><button type="button" data-key="ratio">Against district median</button></th>
+              <th aria-sort="none"><button type="button" data-key="yoy">November vs last year</button></th>
+              <th class="l" aria-sort="none"><button type="button" data-key="severity">Status</button></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong>How to read it.</strong> kWh per m² is 12-month use divided by floor area. The median is taken across all schools. A school needs a look when it uses 30% or more above that median per m², or when its November use is 15% or more above November 2025.</p>
+  <p><strong>Sample data.</strong> The schools, floor areas, student counts and readings in this file are invented to show the layout. Replace <code>sampleSchools()</code> in the script with the district’s meter exports. Each school needs: name, level, students, area, months (12 monthly MWh values, December to November) and nov25 (November 2025 MWh).</p>
+</footer>
+
+<script>
+/* ---------- Settings ---------- */
+const HIGH = 1.3;   // flag when kWh per m² is 30% or more above the median
+const UP   = 0.15;  // flag when November is 15% or more above last year
+
+const LONG  = ['December 2025','January 2026','February 2026','March 2026','April 2026','May 2026','June 2026','July 2026','August 2026','September 2026','October 2026','November 2026'];
+const SHORT = ['Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
+
+/* ---------- Sample data (replace this function) ---------- */
+const SPEC = [
+  ['Adams Elementary','Elementary'],['Birch Hollow Elementary','Elementary'],['Cedar Park Elementary','Elementary'],
+  ['Delmar Elementary','Elementary'],['Eastview Elementary','Elementary'],['Fairmont Elementary','Elementary'],
+  ['Glen Oaks Elementary','Elementary'],['Harbor Point Elementary','Elementary'],['Iron Gate Elementary','Elementary'],
+  ['Juniper Elementary','Elementary'],['Kestrel Elementary','Elementary'],['Larkspur Elementary','Elementary'],
+  ['Maple Ridge Elementary','Elementary'],['North Bend Elementary','Elementary'],['Orchard Elementary','Elementary'],
+  ['Pinecrest Elementary','Elementary'],['Quarry Hill Elementary','Elementary'],['Rosewood Elementary','Elementary'],
+  ['Stillwater Elementary','Elementary'],['Tamarack Elementary','Elementary'],['Union Park Elementary','Elementary'],
+  ['Valley View Elementary','Elementary'],
+  ['Carver Middle','Middle'],['Dunmore Middle','Middle'],['Ellis Middle','Middle'],['Franklin Middle','Middle'],
+  ['Granite Middle','Middle'],['Hollis Middle','Middle'],['Irving Middle','Middle'],['Jefferson Middle','Middle'],
+  ['Achieve High','High'],['Bayside High','High'],['Central High','High'],['Dover High','High'],
+  ['Evergreen High','High'],['Foxhall High','High']
+];
+const HOT   = [3, 17, 30];          // schools with high use per m²
+const SPIKE = {5: 0.34, 12: 0.22, 26: 0.18}; // schools with a jump in November
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+function sampleSchools(){
+  const rand = mulberry32(20261128);
+  const R = (a,b) => a + (b-a)*rand();
+  const SHAPE = [1.18,1.22,1.08,0.92,0.80,0.78,0.90,1.02,1.08,0.86,0.84,1.02];
+  const SUM = SHAPE.reduce((a,b)=>a+b,0);
+  return SPEC.map(([name,level],i) => {
+    let area, students, intensity;
+    if (level==='Elementary'){ area=R(4200,7200);  students=R(340,640);  intensity=R(90,135); }
+    else if (level==='Middle'){ area=R(9000,12000); students=R(600,900);  intensity=R(100,140); }
+    else { area=R(13000,18000); students=R(900,1600); intensity=R(110,150); }
+    if (HOT.includes(i)) intensity *= 1.45;
+    const months = SHAPE.map(s => Math.round(intensity*area/1000*s/SUM*R(0.96,1.04)*10)/10);
+    const yoy = (i in SPIKE) ? SPIKE[i] : R(-0.10,0.08);
+    const nov25 = Math.round(months[11]/(1+yoy)*10)/10;
+    return {name, level, students:Math.round(students), area:Math.round(area), months, nov25};
+  });
+}
+
+/* ---------- Derived figures ---------- */
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const signed = x => (x>=0?'+':'−') + Math.abs(Math.round(x*100)) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum = a => a.reduce((x,y)=>x+y,0);
+const median = a => { const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+const RAW = sampleSchools();
+const MED = median(RAW.map(s => sum(s.months)*1000/s.area));
+const SCHOOLS = RAW.map((s,id) => {
+  const annual = sum(s.months);
+  const perM2 = annual*1000/s.area;
+  const ratio = perM2/MED;
+  const nov26 = s.months[11];
+  const yoy = nov26/s.nov25 - 1;
+  const reasons = [], short = [];
+  if (ratio >= HIGH){ reasons.push(`uses ${Math.round((ratio-1)*100)}% more per m² than the median`); short.push('high per m²'); }
+  if (yoy >= UP){ reasons.push(`November up ${Math.round(yoy*100)}% on last year`); short.push('up in November'); }
+  return {...s, id, annual, nov26, perM2, ratio, yoy, reasons, short,
+          flagged: reasons.length>0, severity: Math.max(ratio-1, yoy)};
+});
+const N = SCHOOLS.length;
+const TOT = sum(SCHOOLS.map(s=>s.annual));
+const NOV26 = sum(SCHOOLS.map(s=>s.nov26));
+const NOV25 = sum(SCHOOLS.map(s=>s.nov25));
+const NOV_CHANGE = NOV26/NOV25 - 1;
+const DIST = LONG.map((_,m) => sum(SCHOOLS.map(s=>s.months[m])));
+const MAXR = Math.max(1.5, ...SCHOOLS.map(s=>s.ratio));
+const FLAGGED = SCHOOLS.filter(s=>s.flagged).sort((a,b)=>b.severity-a.severity);
+
+/* ---------- State ---------- */
+let selected = null;               // school id, or null for district
+let level = 'All';
+let query = '';
+let sort = {key:'perM2', dir:-1};
+
+/* ---------- Headline and flags ---------- */
+function renderTop(){
+  const n = FLAGGED.length;
+  document.getElementById('headline').textContent =
+    n ? `${n} of ${N} ${n===1 ? 'school needs' : 'schools need'} a look` : 'No school needs a look';
+  const dir = NOV_CHANGE>=0 ? 'higher' : 'lower';
+  document.getElementById('summary').textContent =
+    `Across ${N} schools, use was ${fmt(TOT)} MWh over the 12 months to November 2026. November was ${Math.abs(Math.round(NOV_CHANGE*100))}% ${dir} than November 2025.`;
+  document.getElementById('flags').innerHTML = n
+    ? FLAGGED.map(s => `
+      <button type="button" class="flag" data-id="${s.id}">
+        <span class="flag-name">${esc(s.name)}</span>
+        <span class="flag-why">${esc(cap(s.reasons.join('; ')))}</span>
+        <span class="flag-val">${fmt(s.perM2)} kWh per m²</span>
+      </button>`).join('')
+    : '<p class="none">No school is above the review thresholds.</p>';
+}
+
+/* ---------- Chart ---------- */
+function niceStep(v){
+  const raw = v/5, mag = 10**Math.floor(Math.log10(raw));
+  return [1,2,2.5,5,10].map(f=>f*mag).find(s=>s>=raw);
+}
+
+function drawChart(){
+  const sc = selected===null ? null : SCHOOLS[selected];
+  const vals = sc ? sc.months : DIST;
+  const prev = sc ? sc.nov25 : NOV25;
+  const max = Math.max(...vals);
+  const step = niceStep(max*1.08), top = step*5;
+
+  document.getElementById('chart-title').textContent = sc ? `${sc.name}: use by month` : 'District use by month';
+  document.getElementById('reset').hidden = sc===null;
+
+  const pk = vals.indexOf(max);
+  const change = vals[11]/prev - 1;
+  document.getElementById('chart-note').textContent =
+    `Peak in ${LONG[pk]}: ${fmt(max)} MWh. November used ${Math.abs(Math.round(change*100))}% ${change>=0?'more':'less'} than November 2025, shown by the dashed mark.`;
+
+  const W=1200, H=380, L=72, R=16, T=20, B=44;
+  const pw = W-L-R, ph = H-T-B, band = pw/12, bw = band*0.56;
+  const y = v => T + ph*(1 - v/top);
+  let g = '';
+  for (let k=0; k<=5; k++){
+    const v = step*k, yy = y(v);
+    g += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" class="${k===0?'axis':'grid'}"/>`;
+    g += `<text x="${L-10}" y="${yy+4}" text-anchor="end">${fmt(v)}</text>`;
+  }
+  vals.forEach((v,m) => {
+    const x = L + m*band + (band-bw)/2, cx = x + bw/2, y0 = y(v);
+    g += `<rect class="bar" x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw.toFixed(1)}" height="${(T+ph-y0).toFixed(1)}"><title>${LONG[m]}: ${fmt(v)} MWh</title></rect>`;
+    g += `<text class="val" x="${cx.toFixed(1)}" y="${(y0-8).toFixed(1)}" text-anchor="middle">${fmt(v)}</text>`;
+    g += `<text x="${cx.toFixed(1)}" y="${H-14}" text-anchor="middle">${SHORT[m]}</text>`;
+    if (m===11){
+      const x2 = x+bw, yp = y(prev).toFixed(1);
+      g += `<line class="prev" x1="${(x-8).toFixed(1)}" x2="${(x2+8).toFixed(1)}" y1="${yp}" y2="${yp}"><title>November 2025: ${fmt(prev)} MWh</title></line>`;
+    }
+  });
+  document.getElementById('chart').innerHTML = g;
+}
+
+/* ---------- Table ---------- */
+function visibleRows(){
+  const q = query.trim().toLowerCase();
+  const rows = SCHOOLS.filter(s => (level==='All' || s.level===level) && (!q || s.name.toLowerCase().includes(q)));
+  const k = sort.key;
+  rows.sort((a,b) => {
+    const va=a[k], vb=b[k];
+    return typeof va==='string' ? sort.dir*va.localeCompare(vb) : sort.dir*(va-vb);
+  });
+  return rows;
+}
+
+function rowHTML(s){
+  const rel = (s.ratio/MAXR*100).toFixed(1), medAt = (100/MAXR).toFixed(1);
+  return `<tr data-id="${s.id}" class="${s.id===selected?'sel':''}">
+    <td><button type="button" class="name-btn" data-id="${s.id}">${esc(s.name)}</button></td>
+    <td class="l">${s.level}</td>
+    <td>${fmt(s.students)}</td>
+    <td>${fmt(s.area)}</td>
+    <td>${fmt(s.annual)}</td>
+    <td>${fmt(s.perM2)}</td>
+    <td><div class="bc"><div class="bar" aria-hidden="true"><i class="${s.ratio>=HIGH?'hot':''}" style="width:${rel}%"></i><b style="left:${medAt}%"></b></div><span>${s.ratio.toFixed(2)}×</span></div></td>
+    <td>${signed(s.yoy)}</td>
+    <td class="status">${s.flagged ? `<span class="check">Check</span> ${esc(cap(s.short.join(', ')))}` : 'Within range'}</td>
+  </tr>`;
+}
+
+function renderTable(){
+  const rows = visibleRows();
+  document.getElementById('tbody').innerHTML = rows.length
+    ? rows.map(rowHTML).join('')
+    : '<tr class="empty"><td colspan="9">No school matches this filter.</td></tr>';
+
+  if (rows.length){
+    const st = sum(rows.map(s=>s.students)), ar = sum(rows.map(s=>s.area));
+    const an = sum(rows.map(s=>s.annual)), n26 = sum(rows.map(s=>s.nov26)), n25 = sum(rows.map(s=>s.nov25));
+    const pm = an*1000/ar, rt = pm/MED, fl = rows.filter(s=>s.flagged).length;
+    document.getElementById('tfoot').innerHTML = `<tr>
+      <td>Total, ${rows.length} ${rows.length===1?'school':'schools'}</td>
+      <td></td>
+      <td>${fmt(st)}</td>
+      <td>${fmt(ar)}</td>
+      <td>${fmt(an)}</td>
+      <td>${fmt(pm)}</td>
+      <td><div class="bc"><span style="margin-left:auto">${rt.toFixed(2)}×</span></div></td>
+      <td>${signed(n26/n25-1)}</td>
+      <td class="status">${fl} to check</td>
+    </tr>`;
+  } else {
+    document.getElementById('tfoot').innerHTML = '';
+  }
+}
+
+function renderHead(){
+  document.querySelectorAll('thead th').forEach(th => {
+    const b = th.querySelector('button[data-key]');
+    if (!b) return;
+    th.setAttribute('aria-sort', b.dataset.key===sort.key ? (sort.dir>0?'ascending':'descending') : 'none');
+  });
+}
+
+/* ---------- Selection ---------- */
+function select(id){
+  selected = id;
+  drawChart();
+  document.querySelectorAll('#tbody tr[data-id]').forEach(tr =>
+    tr.classList.toggle('sel', Number(tr.dataset.id)===id));
+}
+
+/* ---------- Events ---------- */
+document.getElementById('flags').addEventListener('click', e => {
+  const b = e.target.closest('.flag'); if (!b) return;
+  select(Number(b.dataset.id));
+  document.getElementById('chart-section').scrollIntoView({block:'start'});
+});
+
+document.getElementById('reset').addEventListener('click', () => select(null));
+
+document.getElementById('tbody').addEventListener('click', e => {
+  const b = e.target.closest('.name-btn'); if (!b) return;
+  const id = Number(b.dataset.id);
+  select(selected===id ? null : id);
+});
+
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-level]'); if (!b) return;
+  level = b.dataset.level;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+  renderTable();
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  query = e.target.value;
+  renderTable();
+});
+
+document.querySelector('thead').addEventListener('click', e => {
+  const b = e.target.closest('button[data-key]'); if (!b) return;
+  const key = b.dataset.key;
+  if (sort.key===key) sort.dir = -sort.dir;
+  else { sort.key = key; sort.dir = (key==='name' || key==='level') ? 1 : -1; }
+  renderHead();
+  renderTable();
+});
+
+/* ---------- Start ---------- */
+renderTop();
+renderHead();
+drawChart();
+renderTable();
+</script>
+</body>
+</html>

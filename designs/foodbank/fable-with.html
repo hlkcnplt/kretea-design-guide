@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4,618,000 pounds of food reached 61,400 neighbors: impact report, fiscal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Archivo+Narrow:wght@400..700&display=swap">
+<style>
+  :root {
+    --ground: #f8d64e;        /* banana-box yellow */
+    --ink: #1b1916;
+    --main: #c0261b;          /* tomato */
+    --main-shade: #8f1a12;
+    --second: #1d4a34;        /* crate green */
+    --second-shade: #0f2a1d;
+    --second-light: #2c6648;
+    --cream: #fff5cf;
+    --quiet-on-second: #6a7b3d;
+    --display: 'League Gothic', 'Arial Narrow', 'Helvetica Neue Condensed', Impact, sans-serif;
+    --text: 'Archivo Narrow', 'Arial Narrow', 'Helvetica Neue Condensed', Arial, sans-serif;
+  }
+
+  @page { size: A4; margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 500 10pt/1.4 var(--text); color: var(--ink); }
+  svg, img { display: block; max-width: 100%; }
+  p, li { text-wrap: pretty; }
+  ol, ul { list-style: none; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+  .page {
+    position: relative; width: 210mm; height: 297mm; padding: 16mm 18mm 20mm;
+    overflow: hidden; contain: strict; break-after: page; background: var(--ground);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 5mm; row-gap: 6mm;
+  }
+  .page > * { grid-column: 1 / -1; min-width: 0; }
+  .page:last-child { break-after: auto; }
+  .figure { min-height: 0; }
+  .figure > svg { width: 100%; height: 100%; }
+
+  .folio { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between;
+    font-size: 7.5pt; line-height: 1; letter-spacing: 0.01em; }
+
+  /* wood type: every headline line is fitted to the full width */
+  .fit svg { width: 100%; height: auto; }
+  .fit text { font-family: var(--display); font-weight: 400; }
+  .d { font-family: var(--display); font-weight: 400; }
+  .t { font-family: var(--text); }
+
+  h3 { font: 400 17pt/1.05 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; }
+  .small { font-size: 8.5pt; line-height: 1.4; letter-spacing: 0.01em; }
+
+  /* ---------- page 1, cover ---------- */
+  .cover { padding: 13mm 18mm 0; grid-template-rows: auto auto auto minmax(0, 1fr); row-gap: 5mm; }
+  .mast { display: flex; justify-content: space-between; align-items: baseline;
+    font: 400 20pt/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+  .lede { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 5mm; align-items: start; }
+  .lede p:first-child { grid-column: 1 / 8; font-size: 10.5pt; line-height: 15pt; }
+  .lede p:last-child { grid-column: 9 / -1; font-weight: 700; }
+  .stack { margin: 0 -18mm; }
+
+  /* ---------- page 2, the year ---------- */
+  .year { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .year .told { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 5mm; align-items: start; }
+  .year .told > * { grid-column: span 4; min-width: 0; }
+  .year .told p + p, .year .told h3 + p { margin-top: 2.5mm; }
+  .tally li { border-top: 2.5pt solid var(--ink); padding: 1.5mm 0 2.5mm; }
+  .tally li + li { border-top-width: 0.75pt; }
+  .tally b { display: block; font: 400 28pt/1 var(--display); color: var(--main); font-variant-numeric: tabular-nums; }
+  .tally span { display: block; font-size: 8.5pt; line-height: 1.3; }
+
+  /* ---------- page 3, in and out (inverted) ---------- */
+  .ledger { background: var(--second); color: var(--cream); grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 7mm; }
+  .ledger h3 { color: var(--ground); }
+  .in { display: grid; grid-template-rows: auto minmax(0, 1fr); row-gap: 2.5mm; }
+  .src { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+  .src li { display: flex; flex-direction: column; justify-content: center; gap: 1.4mm; border-top: 0.75pt solid var(--quiet-on-second); min-height: 0; }
+  .src li:first-child { border-top: 2.5pt solid var(--ground); }
+  .src .top { display: flex; justify-content: space-between; align-items: baseline;
+    font: 400 26pt/1 var(--display); text-transform: uppercase; letter-spacing: 0.005em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .src .top b { font-weight: 400; }
+  .src .top small { font-size: 14pt; }
+  .src i { display: block; height: 7mm; width: calc(var(--v) * 1%); background: var(--quiet-on-second); }
+  .src .on i { background: var(--ground); }
+  .src .on .top { color: var(--ground); }
+  .src p { font-size: 8.5pt; line-height: 1.3; letter-spacing: 0.01em; }
+  .out { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 5mm; align-items: start; }
+  .out .say { grid-column: 1 / 5; }
+  .out .say p { margin-top: 2.5mm; }
+  .out table { grid-column: 5 / -1; font-size: 9.5pt; }
+  .out th { font-size: 8pt; font-weight: 700; text-align: left; padding: 0 0 1.5mm; border-bottom: 2.5pt solid var(--ground); letter-spacing: 0.01em; }
+  .out td { padding: 2mm 0; border-bottom: 0.75pt solid var(--quiet-on-second); }
+  .out td:first-child { font-weight: 700; }
+  .out .num { text-align: right; }
+  .out tfoot td { border-bottom: 0; font-weight: 700; color: var(--ground); }
+
+  /* ---------- page 4, money and next year ---------- */
+  .last { padding: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); row-gap: 0; }
+  .money { background: var(--main); color: #fff; padding: 16mm 18mm 9mm; }
+  .money h2 { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8mm; align-items: end; font-weight: 400; }
+  .money .n { font: 400 230pt/0.8 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+  .money .s { font: 400 34pt/0.95 var(--display); text-transform: uppercase; padding-bottom: 2mm; text-wrap: balance; }
+  .spend { display: flex; height: 14mm; margin-top: 7mm; }
+  .spend .a { width: 91%; background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 3mm; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .spend .b { width: 5.5%; background: var(--ground); }
+  .spend .c { width: 3.5%; background: var(--ink); }
+  .spendnote { display: flex; justify-content: space-between; gap: 6mm; margin-top: 2.5mm; font-size: 8.5pt; line-height: 1.3; letter-spacing: 0.01em; }
+
+  .next { padding: 10mm 18mm 20mm; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 5mm;
+    grid-template-rows: minmax(0, 1fr) auto; row-gap: 6mm; }
+  .plan { grid-column: 1 / 8; display: flex; flex-direction: column; min-height: 0; }
+  .plan h3 { font-size: 26pt; line-height: 0.95; }
+  .plan ol { flex: 1; min-height: 0; margin-top: 5mm; display: grid; grid-auto-rows: minmax(0, 1fr); }
+  .plan li { display: grid; grid-template-columns: 26mm minmax(0, 1fr); column-gap: 4mm; align-content: center; border-top: 0.75pt solid var(--ink); }
+  .plan li:first-child { border-top-width: 2.5pt; }
+  .plan time { font: 400 22pt/1 var(--display); text-transform: uppercase; color: var(--main); white-space: nowrap; }
+  .plan b { display: block; font-weight: 700; }
+  .side { grid-column: 8 / -1; }
+  .side table { margin-top: 2.5mm; font-size: 9.5pt; }
+  .side td { padding: 2.6mm 0; border-top: 0.75pt solid var(--ink); }
+  .side tr:first-child td { border-top-width: 2.5pt; }
+  .side td:last-child { text-align: right; }
+  .side tfoot td { font-weight: 700; border-top-width: 2.5pt; }
+  .side .small { margin-top: 2mm; }
+  .side h3 + .small { margin-top: 2.5mm; }
+  .side h3:not(:first-child) { margin-top: 7mm; }
+  .reach { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 8mm; border-top: 2.5pt solid var(--ink); padding-top: 3.5mm; }
+  .reach strong { font: 400 24pt/1 var(--display); text-transform: uppercase; letter-spacing: 0.005em; }
+  .reach p { font-size: 8.5pt; line-height: 1.35; text-align: right; }
+
+  @media screen { body { background: #6f6a5c; } .page { margin: 8mm auto; } }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. Cover ===================== -->
+<section class="page cover">
+  <div class="mast"><span>Riverbend Community Food Bank</span><span>Impact report 2026</span></div>
+
+  <h1 class="fit" aria-label="4,618,000 pounds of food reached 61,400 neighbors">
+    <svg viewBox="0 0 1740 1094" aria-hidden="true">
+      <rect width="1740" height="16" fill="#1b1916"/>
+      <text x="0" y="473" font-size="580" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#1b1916">4,618,000</text>
+      <rect y="505" width="1740" height="4" fill="#1b1916"/>
+      <rect y="519" width="1740" height="16" fill="#1b1916"/>
+      <text x="0" y="831" font-size="365" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#c0261b">POUNDS OF FOOD</text>
+      <rect y="861" width="1740" height="4" fill="#1b1916"/>
+      <text x="0" y="1048" font-size="213" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#1b1916">REACHED 61,400 NEIGHBORS</text>
+      <rect y="1078" width="1740" height="16" fill="#1b1916"/>
+    </svg>
+  </h1>
+
+  <div class="lede">
+    <p>From July 2025 through June 2026, 3,140 volunteers and 84 partner pantries, schools and kitchens moved 15% more food than the year before. This report shows where it came from, where it went and what it cost.</p>
+    <p class="small">Annual impact report<br>Fiscal year 2026<br>Published December 2026<br>Sample data</p>
+  </div>
+
+  <figure class="figure stack">
+    <svg viewBox="0 0 1680 1008" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A stack of 46 produce crates, each standing for 100,000 pounds of food">
+      <defs>
+        <g id="cb">
+          <rect width="210" height="140" fill="#0f2a1d"/>
+          <rect x="4" y="4" width="202" height="18" fill="#1d4a34"/>
+          <rect x="4" y="74" width="202" height="28" fill="#1d4a34"/>
+          <rect x="4" y="106" width="202" height="30" fill="#1d4a34"/>
+          <rect x="4" y="4" width="16" height="132" fill="#1d4a34"/>
+          <rect x="190" y="4" width="16" height="132" fill="#1d4a34"/>
+          <path d="M4 4h202v4H4zM20 74h170v4H20zM20 106h170v4H20z" fill="#2c6648"/>
+          <rect x="80" y="83" width="50" height="12" rx="6" fill="#0f2a1d"/>
+          <text x="105" y="129" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1.5" fill="#f8d64e" class="t">100,000 LB</text>
+        </g>
+        <g id="pt">
+          <circle r="23" fill="#8f1a12"/><circle cx="-3" cy="-3" r="19.5" fill="#c0261b"/>
+          <path d="M-8-21l8 6 8-6-3 9h-10z" fill="#2c6648"/>
+        </g>
+        <g id="pc">
+          <circle r="23" fill="#4d8a38"/><circle cx="-3" cy="-3" r="19.5" fill="#6fae4f"/>
+          <path d="M-15 5c6-14 20-17 29-11M-5 15c2-10 10-14 19-12" fill="none" stroke="#4d8a38" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g id="pl">
+          <circle r="23" fill="#d9a520"/><circle cx="-3" cy="-3" r="19.5" fill="#f8d64e"/>
+          <circle cx="3" cy="2" r="2.5" fill="#d9a520"/>
+        </g>
+        <g id="c1"><use href="#cb"/><use href="#pt" x="44" y="48"/><use href="#pt" x="85" y="48"/><use href="#pt" x="125" y="48"/><use href="#pt" x="166" y="48"/></g>
+        <g id="c2"><use href="#cb"/><use href="#pc" x="44" y="48"/><use href="#pc" x="85" y="48"/><use href="#pc" x="125" y="48"/><use href="#pc" x="166" y="48"/></g>
+        <g id="c3"><use href="#cb"/><use href="#pl" x="44" y="48"/><use href="#pl" x="85" y="48"/><use href="#pl" x="125" y="48"/><use href="#pl" x="166" y="48"/></g>
+      </defs>
+
+      <text x="470" y="66" font-size="34" font-weight="700" fill="#1b1916" class="t">Each crate is 100,000 pounds of food.</text>
+      <text x="470" y="110" font-size="34" font-weight="500" fill="#1b1916" class="t">46 of them left our dock in fiscal 2026.</text>
+
+      <g transform="translate(0 0)"><use href="#c1" x="0"/><use href="#c3" x="210"/></g>
+      <g transform="translate(0 140)"><use href="#c2" x="0"/><use href="#c1" x="210"/><use href="#c3" x="420"/><use href="#c1" x="630"/><use href="#c2" x="840"/></g>
+      <g transform="translate(0 280)"><use href="#c3" x="0"/><use href="#c2" x="210"/><use href="#c1" x="420"/><use href="#c3" x="630"/><use href="#c2" x="840"/><use href="#c1" x="1050"/><use href="#c1" x="1260"/></g>
+      <g transform="translate(0 420)"><use href="#c1" x="0"/><use href="#c1" x="210"/><use href="#c3" x="420"/><use href="#c2" x="630"/><use href="#c1" x="840"/><use href="#c3" x="1050"/><use href="#c2" x="1260"/><use href="#c3" x="1470"/></g>
+      <g transform="translate(0 560)"><use href="#c2" x="0"/><use href="#c3" x="210"/><use href="#c1" x="420"/><use href="#c1" x="630"/><use href="#c3" x="840"/><use href="#c2" x="1050"/><use href="#c2" x="1260"/><use href="#c1" x="1470"/></g>
+      <g transform="translate(0 700)"><use href="#c3" x="0"/><use href="#c1" x="210"/><use href="#c2" x="420"/><use href="#c2" x="630"/><use href="#c1" x="840"/><use href="#c3" x="1050"/><use href="#c1" x="1260"/><use href="#c3" x="1470"/></g>
+      <g transform="translate(0 840)"><use href="#c1" x="0"/><use href="#c2" x="210"/><use href="#c1" x="420"/><use href="#c3" x="630"/><use href="#c2" x="840"/><use href="#c1" x="1050"/><use href="#c3" x="1260"/><use href="#c2" x="1470"/></g>
+      <rect y="980" width="1680" height="28" fill="#1b1916"/>
+    </svg>
+  </figure>
+</section>
+
+<!-- ===================== 2. What happened ===================== -->
+<section class="page year">
+  <h2 class="fit" aria-label="15% more food than last year, peaking in November">
+    <svg viewBox="0 0 1740 490" aria-hidden="true">
+      <text x="0" y="272" font-size="367" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#c0261b">15% MORE FOOD</text>
+      <rect y="300" width="1740" height="14" fill="#1b1916"/>
+      <rect y="324" width="1740" height="4" fill="#1b1916"/>
+      <text x="0" y="460" font-size="148" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#1b1916">THAN LAST YEAR, PEAKING IN NOVEMBER</text>
+      <rect y="484" width="1740" height="6" fill="#1b1916"/>
+    </svg>
+  </h2>
+
+  <p class="small"><b>Thousands of pounds of food distributed each month, July 2025 to June 2026.</b> The cut in each bar, with the small number under it, marks the same month a year earlier. Source: dock scale records. Sample data.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 1740 1310" role="img" aria-label="Bar chart of monthly pounds distributed. Every month of fiscal 2026 is above the same month of fiscal 2025. November is highest at 462 thousand pounds.">
+      <g class="t" font-size="40" fill="#1b1916">
+        <text x="11.5" y="110" font-weight="700">November and December</text>
+        <text x="11.5" y="158" font-weight="700">carried 910,000 lb, a fifth</text>
+        <text x="11.5" y="206" font-weight="700">of the year's food.</text>
+      </g>
+
+      <g fill="#c0261b">
+        <rect x="11.5" y="430.2" width="122" height="779.8"/>
+        <rect x="156.5" y="398.3" width="122" height="811.7"/>
+        <rect x="301.5" y="416.6" width="122" height="793.4"/>
+        <rect x="446.5" y="364.1" width="122" height="845.9"/>
+        <rect x="591.5" y="156.6" width="122" height="1053.4"/>
+        <rect x="736.5" y="188.6" width="122" height="1021.4"/>
+        <rect x="881.5" y="309.4" width="122" height="900.6"/>
+        <rect x="1026.5" y="384.6" width="122" height="825.4"/>
+        <rect x="1171.5" y="341.3" width="122" height="868.7"/>
+        <rect x="1316.5" y="357.3" width="122" height="852.7"/>
+        <rect x="1461.5" y="336.8" width="122" height="873.2"/>
+        <rect x="1606.5" y="307.1" width="122" height="902.9"/>
+      </g>
+
+      <!-- the same month last year: a cut through the bar -->
+      <g fill="#f8d64e">
+        <rect x="11.5" y="485" width="122" height="7"/>
+        <rect x="156.5" y="475.8" width="122" height="7"/>
+        <rect x="301.5" y="491.8" width="122" height="7"/>
+        <rect x="446.5" y="457.6" width="122" height="7"/>
+        <rect x="591.5" y="302.6" width="122" height="7"/>
+        <rect x="736.5" y="318.5" width="122" height="7"/>
+        <rect x="881.5" y="448.5" width="122" height="7"/>
+        <rect x="1026.5" y="498.6" width="122" height="7"/>
+        <rect x="1171.5" y="478.1" width="122" height="7"/>
+        <rect x="1316.5" y="482.7" width="122" height="7"/>
+        <rect x="1461.5" y="471.3" width="122" height="7"/>
+        <rect x="1606.5" y="462.2" width="122" height="7"/>
+      </g>
+      <g class="t" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">
+        <text x="72.5" y="528">318</text>
+        <text x="217.5" y="519">322</text>
+        <text x="362.5" y="535">315</text>
+        <text x="507.5" y="501">330</text>
+        <text x="652.5" y="346">398</text>
+        <text x="797.5" y="362">391</text>
+        <text x="942.5" y="492">334</text>
+        <text x="1087.5" y="542">312</text>
+        <text x="1232.5" y="521">321</text>
+        <text x="1377.5" y="526">319</text>
+        <text x="1522.5" y="514">324</text>
+        <text x="1667.5" y="505">328</text>
+      </g>
+
+      <g class="d" font-size="64" fill="#1b1916" text-anchor="middle">
+        <text x="72.5" y="414">342</text>
+        <text x="217.5" y="382">356</text>
+        <text x="362.5" y="400">348</text>
+        <text x="507.5" y="348">371</text>
+        <text x="652.5" y="140">462</text>
+        <text x="797.5" y="172">448</text>
+        <text x="942.5" y="293">395</text>
+        <text x="1087.5" y="368">362</text>
+        <text x="1232.5" y="325">381</text>
+        <text x="1377.5" y="341">374</text>
+        <text x="1522.5" y="320">383</text>
+        <text x="1667.5" y="291">396</text>
+      </g>
+
+      <rect y="1210" width="1740" height="6" fill="#1b1916"/>
+      <g class="t" font-size="34" font-weight="700" fill="#1b1916" text-anchor="middle">
+        <text x="72.5" y="1260">Jul</text><text x="217.5" y="1260">Aug</text><text x="362.5" y="1260">Sep</text><text x="507.5" y="1260">Oct</text>
+        <text x="652.5" y="1260">Nov</text><text x="797.5" y="1260">Dec</text><text x="942.5" y="1260">Jan</text><text x="1087.5" y="1260">Feb</text>
+        <text x="1232.5" y="1260">Mar</text><text x="1377.5" y="1260">Apr</text><text x="1522.5" y="1260">May</text><text x="1667.5" y="1260">Jun</text>
+      </g>
+      <g class="t" font-size="28" font-weight="500" fill="#1b1916" text-anchor="middle">
+        <text x="72.5" y="1298">2025</text><text x="942.5" y="1298">2026</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="told">
+    <div>
+      <h3>Every month ran ahead of last year</h3>
+      <p>Between July 2025 and June 2026 we sent out 4,618,000 pounds of food, 606,000 more than the year before. Not one month fell below the same month a year earlier.</p>
+    </div>
+    <div>
+      <p>The steepest climb came after October, when two more grocery chains joined the rescue route and the Eastgate mobile market began its Saturday stop.</p>
+      <p>At 1.2 pounds per meal, the year adds up to 3.85 million meals, about 75 pounds for each person who came through a line.</p>
+    </div>
+    <ul class="tally">
+      <li><b>61,400</b><span>people picked up food at least once</span></li>
+      <li><b>22,900</b><span>households, across three counties</span></li>
+      <li><b>41,200</b><span>hours given by 3,140 volunteers</span></li>
+    </ul>
+  </div>
+
+  <div class="folio"><span>Riverbend Community Food Bank, impact report for fiscal 2026</span><span>Sample data, page 2 of 4</span></div>
+</section>
+
+<!-- ===================== 3. Where it came from, where it went ===================== -->
+<section class="page ledger">
+  <h2 class="fit" aria-label="Grocery rescue supplied 38% of the food we sent out">
+    <svg viewBox="0 0 1740 462" aria-hidden="true">
+      <text x="0" y="250" font-size="340" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#f8d64e">GROCERY RESCUE</text>
+      <rect y="278" width="1740" height="14" fill="#f8d64e"/>
+      <rect y="302" width="1740" height="4" fill="#f8d64e"/>
+      <text x="0" y="434" font-size="142" textLength="1740" lengthAdjust="spacingAndGlyphs" fill="#fff5cf">SUPPLIED 38% OF THE FOOD WE SENT OUT</text>
+      <rect y="456" width="1740" height="6" fill="#f8d64e"/>
+    </svg>
+  </h2>
+
+  <div class="in figure">
+    <h3>In: where 4,618,000 lb came from</h3>
+    <ol class="src">
+      <li class="on" style="--v: 100">
+        <div class="top"><span>Grocery rescue</span><b>1,755,000 <small>lb</small></b></div><i></i>
+        <p>38% of all food. Picked up from 41 stores, six days a week, before it reached its sell-by date.</p>
+      </li>
+      <li style="--v: 60.5">
+        <div class="top"><span>Farms and growers</span><b>1,062,000 <small>lb</small></b></div><i></i>
+        <p>23%. Given by 27 farms and packing houses, mostly apples, squash, potatoes and onions.</p>
+      </li>
+      <li style="--v: 47.4">
+        <div class="top"><span>Purchased</span><b>831,000 <small>lb</small></b></div><i></i>
+        <p>18%. Bought by the truckload to fill what donations miss: rice, beans, milk and eggs.</p>
+      </li>
+      <li style="--v: 36.9">
+        <div class="top"><span>USDA commodities</span><b>647,000 <small>lb</small></b></div><i></i>
+        <p>14%. Federal food from The Emergency Food Assistance Program, passed on through the state.</p>
+      </li>
+      <li style="--v: 18.4">
+        <div class="top"><span>Food drives</span><b>323,000 <small>lb</small></b></div><i></i>
+        <p>7%. Collected in 212 drives run by schools, congregations, employers and neighbors.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="out">
+    <div class="say">
+      <h3>Out: all of it left again</h3>
+      <p>Every pound that crossed the dock went back out. More than half went to 52 partner pantries, and mobile markets carried food to 14 towns with no pantry of their own.</p>
+      <p>Fresh produce made up 1,570,000 lb, a third of the total.</p>
+    </div>
+    <table>
+      <thead><tr><th>Program</th><th>Where</th><th class="num">Pounds</th><th class="num">Share</th></tr></thead>
+      <tbody>
+        <tr><td>Partner pantries</td><td>52 pantries</td><td class="num">2,540,000</td><td class="num">55%</td></tr>
+        <tr><td>Mobile markets</td><td>14 weekly stops</td><td class="num">878,000</td><td class="num">19%</td></tr>
+        <tr><td>School programs</td><td>23 schools</td><td class="num">508,000</td><td class="num">11%</td></tr>
+        <tr><td>Senior boxes</td><td>1,150 boxes a month</td><td class="num">416,000</td><td class="num">9%</td></tr>
+        <tr><td>Meal sites and shelters</td><td>9 kitchens</td><td class="num">276,000</td><td class="num">6%</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total sent out</td><td>84 partners</td><td class="num">4,618,000</td><td class="num">100%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="folio"><span>Riverbend Community Food Bank, impact report for fiscal 2026</span><span>Sample data, page 3 of 4</span></div>
+</section>
+
+<!-- ===================== 4. What it cost, what comes next ===================== -->
+<section class="page last">
+  <div class="money">
+    <h2><span class="n">91¢</span> <span class="s">of every dollar we spent went to food programs</span></h2>
+    <div class="spend" role="img" aria-label="Spending: food programs 91.0%, fundraising 5.5%, administration 3.5%">
+      <div class="a"><span>Food programs: buying, trucking, storing and handing out food</span><span>$5,314,000</span></div>
+      <div class="b"></div>
+      <div class="c"></div>
+    </div>
+    <div class="spendnote">
+      <p><b>Cash spending, fiscal 2026: $5,840,000.</b> Donated food is not given a dollar value here.</p>
+      <p>Fundraising $321,000, 5.5% (yellow). Administration $205,000, 3.5% (black).</p>
+    </div>
+  </div>
+
+  <div class="next">
+    <div class="plan">
+      <h3>Next year: a second freezer, four more mobile stops and five million pounds</h3>
+      <ol>
+        <li><time datetime="2027-02">Feb 2027</time><p><b>The second walk-in freezer opens.</b> Room for 180,000 more pounds of frozen meat and fish a year. Led by warehouse operations.</p></li>
+        <li><time datetime="2027-04">Apr 2027</time><p><b>Four new mobile market stops.</b> All in the east county, where the nearest pantry is 20 miles away. Led by the programs team.</p></li>
+        <li><time datetime="2027-06">Jun 2027</time><p><b>Saturday hours at the main warehouse.</b> For families who work weekdays. Needs 60 more regular volunteers.</p></li>
+        <li><time datetime="2027-09">Sep 2027</time><p><b>Pantries in six more schools.</b> That brings the total to 29 when the school year starts.</p></li>
+      </ol>
+    </div>
+
+    <div class="side">
+      <h3>Where the money came from</h3>
+      <table>
+        <tbody>
+          <tr><td>Individuals</td><td>$2,410,000</td></tr>
+          <tr><td>Foundations and companies</td><td>$1,865,000</td></tr>
+          <tr><td>Government grants</td><td>$1,120,000</td></tr>
+          <tr><td>Events and other</td><td>$610,000</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total income</td><td>$6,005,000</td></tr></tfoot>
+      </table>
+      <p class="small">The $165,000 not spent this year is set aside for the freezer.</p>
+
+      <h3>How we counted</h3>
+      <p class="small">Pounds are weighed on the dock scale as food leaves the warehouse. People and households are counted once a year, however often they visit, from pantry sign-in records. Meals use the Feeding America conversion of 1.2 pounds per meal. Fiscal 2026 ran from July 1, 2025 to June 30, 2026. Money figures are cash only and unaudited.</p>
+    </div>
+
+    <div class="reach">
+      <strong>Give, volunteer or host a food drive</strong>
+      <p>Riverbend Community Food Bank, 1400 Depot Street<br>riverbendfoodbank.example, 555-0142</p>
+    </div>
+  </div>
+
+  <div class="folio"><span>Riverbend Community Food Bank, impact report for fiscal 2026</span><span>Sample data, page 4 of 4</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln House Museum of Ceramics</title>
+<meta name="description" content="A small museum of pots, tiles and the people who make them.">
+<style>
+  :root{--paper:#f3eee5;--ink:#27231f;--clay:#a4492a;--celadon:#a9bcaa;--cobalt:#243f6b;--line:#d5ccbd;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  a{color:inherit;text-underline-offset:4px}
+  a:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+  .wrap{max-width:1120px;margin:auto;padding:0 24px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:22px}
+  .logo{font:1.5rem var(--serif);text-decoration:none}
+  nav{display:flex;gap:26px;flex-wrap:wrap}
+  nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+  h1{font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:-.015em}
+  h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:28px}
+  h3{font-size:1.35rem;margin:14px 0 4px}
+  .label{font-size:.9rem;color:var(--clay);font-weight:600}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-block:32px 80px}
+  .hero p{margin:20px 0 30px;max-width:32em}
+  .button{display:inline-block;background:var(--clay);color:#fff;padding:13px 24px;text-decoration:none;margin-right:18px}
+  .button:hover{background:#853a20}
+  .niche{background:var(--celadon);border-radius:999px 999px 0 0}
+  svg{display:block;width:100%;height:auto}
+  figcaption{font-size:.85rem;margin-top:10px}
+  .today{background:var(--ink);color:var(--paper)}
+  .today .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:16px}
+  section{scroll-margin-top:16px}
+  .block{padding-block:80px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .cards svg{aspect-ratio:4/3}
+  .collection{background:var(--cobalt);color:#f3eee5}
+  .collection .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .collection p{margin-bottom:18px}
+  .rows{list-style:none;border-top:1px solid var(--line)}
+  .rows li{display:grid;grid-template-columns:180px 1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .visit{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid var(--line);padding-top:28px}
+  .visit h3{margin-top:0}
+  dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 20px}
+  footer{border-top:1px solid var(--line);padding:32px 0;font-size:.9rem}
+  @media(max-width:760px){
+    .hero,.cards,.visit,.collection .wrap{grid-template-columns:1fr}
+    .rows li{grid-template-columns:1fr;gap:4px}
+    .block{padding-block:56px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Kiln House</a>
+    <nav aria-label="Main">
+      <a href="#exhibitions">Exhibitions</a>
+      <a href="#collection">Collection</a>
+      <a href="#classes">Classes</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="label">A small museum of ceramics</p>
+      <h1>Made of earth, meant to be used.</h1>
+      <p>Four rooms of bowls, jugs, tiles and jars in a former pottery works. Come for half an hour, look closely, and stay for a turn at the wheel.</p>
+      <a class="button" href="#visit">Plan your visit</a>
+      <a href="#exhibitions">See what’s on</a>
+    </div>
+    <figure>
+      <div class="niche">
+        <svg viewBox="0 0 400 460" role="img" aria-label="Illustration of a tall terracotta jar with a cream band">
+          <ellipse cx="200" cy="420" rx="125" ry="14" fill="#27231f" opacity=".18"/>
+          <path d="M160 80H240L232 122C330 165 340 290 260 418H140C60 290 70 165 168 122Z" fill="#a4492a"/>
+          <rect x="152" y="68" width="96" height="16" rx="8" fill="#853a20"/>
+          <path d="M97 217Q200 242 303 217L306 270Q200 297 94 270Z" fill="#f3eee5"/>
+          <path d="M100 245q17-22 33 0t33 0t34 0t33 0t34 0t33 0" fill="none" stroke="#243f6b" stroke-width="7"/>
+        </svg>
+      </div>
+      <figcaption>Storage jar, slip-decorated earthenware</figcaption>
+    </figure>
+  </div>
+
+  <div class="today">
+    <div class="wrap">
+      <span id="status">Open Wednesday to Sunday, 10 a.m. to 5 p.m.</span>
+      <span>Adults $9 · Under 18 free</span>
+    </div>
+  </div>
+
+  <section id="exhibitions" class="wrap block">
+    <h2>Exhibitions</h2>
+    <div class="cards">
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#d9c7a7"/><path d="M70 130H330C320 215 265 245 200 245S80 215 70 130Z" fill="#f8f4ec"/><path d="M90 165Q200 205 310 165" fill="none" stroke="#243f6b" stroke-width="12"/><path d="M160 243h80v14h-80z" fill="#f8f4ec"/></svg>
+        <h3>The Everyday Bowl</h3>
+        <p class="label">Through March 7, 2027</p>
+        <p>Sixty bowls, and what their chips and repairs say about the meals they held.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#243f6b"/><defs><pattern id="tile" width="100" height="100" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="94" height="94" fill="#f3eee5"/><path d="M50 12Q60 40 88 50Q60 60 50 88Q40 60 12 50Q40 40 50 12Z" fill="#243f6b"/><circle cx="50" cy="50" r="9" fill="#a4492a"/></pattern></defs><rect width="400" height="300" fill="url(#tile)"/></svg>
+        <h3>Wall to Wall: Painted Tiles</h3>
+        <p class="label">January 20 – May 30, 2027</p>
+        <p>Tiles from kitchens, stoves and shopfronts, shown at the height they were first seen.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#a9bcaa"/><path d="M95 260C55 215 70 150 108 135V105H142V135C180 150 195 215 155 260Z" fill="#27231f"/><path d="M250 260C220 200 235 90 275 75V55H305V75C345 90 360 200 330 260Z" fill="#f3eee5"/></svg>
+        <h3>New Hands</h3>
+        <p class="label">Opens April 10, 2027</p>
+        <p>Recent work by early-career potters who trained in our studio.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="collection" class="collection block">
+    <div class="wrap">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a blue and white plate with a fish">
+        <circle cx="200" cy="200" r="190" fill="#f3eee5"/>
+        <g fill="none" stroke="#243f6b">
+          <circle cx="200" cy="200" r="168" stroke-width="10"/><circle cx="200" cy="200" r="132" stroke-width="3"/>
+          <path d="M100 200Q180 115 265 200Q180 285 100 200ZM265 200L310 160V240Z" stroke-width="8"/>
+          <path d="M175 165q30 35 0 70M205 170q25 30 0 60" stroke-width="5"/>
+        </g>
+        <circle cx="135" cy="190" r="9" fill="#243f6b"/>
+      </svg>
+      <div>
+        <h2>From the collection</h2>
+        <h3>Fish plate</h3>
+        <p>Tin-glazed earthenware, painted in cobalt blue.</p>
+        <p>The painter worked straight onto the unfired glaze, which soaks up color at once. There was no erasing: each line of this fish was made in a single pass.</p>
+        <p>Find it in Room 2, beside the window.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="classes" class="wrap block">
+    <h2>Classes and events</h2>
+    <ul class="rows">
+      <li><strong>Sat, January 9</strong><span>First turn at the wheel. A two-hour class for beginners, ages 16 and up.</span><span>$45</span></li>
+      <li><strong>Sun, January 17</strong><span>Family clay table. Drop in from 1 to 4 p.m. and build something by hand.</span><span>Free with admission</span></li>
+      <li><strong>Fri, January 29</strong><span>Curator’s evening: a close look at the painted tiles.</span><span>$12</span></li>
+    </ul>
+    <p style="margin-top:20px">To reserve a place, <a href="mailto:hello@kilnhouse.example">email the studio</a>.</p>
+  </section>
+
+  <section id="visit" class="wrap" style="padding-bottom:80px">
+    <h2>Visit</h2>
+    <div class="visit">
+      <div>
+        <h3>Hours</h3>
+        <dl><dt>Wed–Sun</dt><dd>10 a.m.–5 p.m.</dd><dt>Mon–Tue</dt><dd>Closed</dd></dl>
+        <p>Closed January 1.</p>
+      </div>
+      <div>
+        <h3>Admission</h3>
+        <dl><dt>Adults</dt><dd>$9</dd><dt>Seniors and students</dt><dd>$6</dd><dt>Under 18</dt><dd>Free</dd></dl>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <address style="font-style:normal">14 Kiln Lane<br>Anytown, USA<br><a href="mailto:hello@kilnhouse.example">hello@kilnhouse.example</a></address>
+        <p>Step-free entrance on the garden side.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Kiln House Museum of Ceramics</div></footer>
+
+<script>
+  // Open/closed line, using the museum's own time zone. Change TZ and holidays as needed.
+  const TZ = "America/New_York", holidays = ["2027-01-01"];
+  const now = new Date();
+  const part = o => new Intl.DateTimeFormat("en-US", {timeZone: TZ, ...o}).format(now);
+  const day = part({weekday: "short"});
+  const date = new Intl.DateTimeFormat("en-CA", {timeZone: TZ}).format(now);
+  const hour = Number(part({hour: "numeric", hourCycle: "h23"}));
+  const openDay = !["Mon", "Tue"].includes(day) && !holidays.includes(date);
+  document.getElementById("status").textContent =
+    openDay && hour >= 10 && hour < 17 ? "Open now until 5 p.m." :
+    openDay && hour < 10 ? "Opens today at 10 a.m." :
+    "Closed now · Open Wednesday to Sunday, 10 a.m. to 5 p.m.";
+</script>
+</body>
+</html>

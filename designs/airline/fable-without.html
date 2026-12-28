@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Tallgrass Airways — Q3 2026 Board Report</title>
+<meta name="viewport" content="width=1600">
+<style>
+  :root {
+    --paper: #F6F3EB;
+    --card: #FFFFFF;
+    --ink: #14231D;
+    --muted: #66716B;
+    --line: #DAD5C7;
+    --deep: #12352B;
+    --accent: #C9892B;
+    --good: #2B7A57;
+    --bad: #B4472E;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Inter", "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1C211F;
+    font-family: var(--sans);
+    color: var(--ink);
+    padding: 40px 0;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    width: 1600px;
+    height: 900px;
+    margin: 0 auto 40px;
+    background: var(--paper);
+    padding: 60px 88px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide:last-child { margin-bottom: 0; }
+
+  .eyebrow {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 44px;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    margin-top: 12px;
+    max-width: 1320px;
+    text-wrap: balance;
+  }
+  header { margin-bottom: 32px; flex: none; }
+  .content { flex: 1; min-height: 0; display: flex; gap: 64px; }
+  footer {
+    flex: none;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .section-label {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .good { color: var(--good); }
+  .bad { color: var(--bad); }
+
+  /* ---------- Slide 1: title ---------- */
+  .title-slide {
+    background: var(--deep);
+    color: #F6F3EB;
+    padding: 72px 88px;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wordmark i {
+    width: 30px; height: 3px; background: var(--accent); display: block;
+  }
+  .title-slide h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 104px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .title-slide .lede {
+    font-size: 30px;
+    line-height: 1.35;
+    margin-top: 32px;
+    max-width: 900px;
+    color: #D5DDD6;
+  }
+  .title-slide .lede b { color: #fff; font-weight: 600; }
+  .title-meta {
+    display: flex;
+    gap: 72px;
+    font-size: 20px;
+    color: #AFC0B6;
+    border-top: 1px solid rgba(246,243,235,0.22);
+    padding-top: 22px;
+  }
+  .title-meta b { display: block; color: #F6F3EB; font-weight: 600; font-size: 22px; margin-top: 4px; }
+  .arc { position: absolute; right: -40px; top: 40px; }
+
+  /* ---------- Slide 2: KPI grid ---------- */
+  .kpis {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--deep);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi .label { font-size: 21px; font-weight: 600; color: var(--muted); }
+  .kpi .value {
+    font-family: var(--serif);
+    font-size: 84px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .kpi .value small { font-size: 44px; font-weight: 600; margin-left: 2px; }
+  .kpi .delta { font-size: 21px; color: var(--muted); }
+  .kpi .delta b { font-weight: 700; margin-right: 8px; }
+
+  /* ---------- Slide 3: financials ---------- */
+  .bridge { width: 860px; flex: none; }
+  .bridge svg { display: block; }
+  .bridge text { font-family: var(--sans); }
+  .pnl { flex: 1; display: flex; flex-direction: column; }
+  table.fin { width: 100%; border-collapse: collapse; font-size: 19px; }
+  table.fin td { padding: 6px 0; line-height: 1.25; }
+  table.fin td:last-child { text-align: right; }
+  table.fin tr.total td { font-weight: 700; border-top: 1px solid var(--ink); padding-bottom: 14px; }
+  table.fin tr.result td { font-weight: 700; font-size: 21px; border-top: 2px solid var(--ink); padding-top: 9px; }
+  table.fin tr.sub td { color: var(--muted); }
+  .unit {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .unit b { display: block; font-family: var(--serif); font-size: 30px; color: var(--ink); font-weight: 600; }
+
+  /* ---------- Slide 4: operations ---------- */
+  .ops-wrap { flex: 1; display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+  .ops-main { flex: 1; display: flex; gap: 64px; min-height: 0; }
+  .stats { width: 640px; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stat .label { font-size: 19px; font-weight: 600; color: var(--muted); }
+  .stat .value { font-family: var(--serif); font-size: 62px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  .stat .value small { font-size: 26px; font-weight: 600; margin-left: 4px; color: var(--muted); letter-spacing: 0; }
+  .stat .delta { font-size: 19px; color: var(--muted); }
+  .stat .delta b { font-weight: 700; margin-right: 6px; }
+  .bars { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 190px 1fr 76px;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .bar-row .track { height: 22px; background: #E9E4D6; }
+  .bar-row .fill { height: 100%; background: var(--deep); }
+  .bar-row .fill.hl { background: var(--accent); }
+  .bar-row .num { text-align: right; font-weight: 700; }
+  .safety {
+    flex: none;
+    background: var(--deep);
+    color: #F6F3EB;
+    padding: 16px 26px;
+    font-size: 20px;
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .safety b { letter-spacing: 0.12em; text-transform: uppercase; font-size: 16px; color: #E7B866; flex: none; }
+
+  /* ---------- Slide 5: network ---------- */
+  .routes { width: 810px; flex: none; }
+  .route-head, .route {
+    display: grid;
+    grid-template-columns: 150px 100px 560px;
+    align-items: center;
+  }
+  .route-head { font-size: 16px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .route { height: 50px; font-size: 21px; }
+  .route .code { font-weight: 700; letter-spacing: 0.02em; }
+  .route .lf { color: var(--muted); }
+  .dtrack { position: relative; height: 50px; }
+  .dtrack::before { content: ""; position: absolute; left: 180px; top: 0; bottom: 0; width: 1px; background: var(--ink); }
+  .dtrack .b { position: absolute; top: 13px; height: 24px; }
+  .dtrack .pos { left: 180px; background: var(--deep); }
+  .dtrack .neg { background: var(--bad); }
+  .dtrack span { position: absolute; top: 11px; font-weight: 700; font-size: 20px; line-height: 28px; white-space: nowrap; }
+  .route-note { margin-top: 16px; font-size: 18px; color: var(--muted); line-height: 1.4; }
+  .fleet { flex: 1; display: flex; flex-direction: column; }
+  .fleet .big { font-family: var(--serif); font-size: 84px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+  .fleet .big small { font-family: var(--sans); font-size: 24px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 10px; }
+  .split { display: flex; height: 20px; margin: 20px 0 12px; }
+  .split i:first-child { width: 63.2%; background: var(--deep); }
+  .split i:last-child { flex: 1; background: var(--accent); }
+  .split-key { display: flex; justify-content: space-between; font-size: 19px; }
+  .split-key b { font-weight: 700; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .facts div { font-size: 18px; color: var(--muted); line-height: 1.3; }
+  .facts b { display: block; font-family: var(--serif); font-size: 46px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .callout { margin-top: auto; background: var(--card); border-left: 4px solid var(--bad); padding: 18px 22px; font-size: 20px; line-height: 1.4; }
+
+  /* ---------- Slide 6: outlook ---------- */
+  .outlook { width: 620px; flex: none; display: flex; flex-direction: column; }
+  table.guide { width: 100%; border-collapse: collapse; font-size: 21px; }
+  table.guide th { text-align: right; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+  table.guide th:first-child { text-align: left; }
+  table.guide td { padding: 13px 0; border-bottom: 1px solid var(--line); text-align: right; font-weight: 700; }
+  table.guide td:first-child { text-align: left; font-weight: 400; }
+  .risks { margin-top: auto; }
+  .risks ul { list-style: none; }
+  .risks li { font-size: 20px; line-height: 1.38; padding: 10px 0 10px 22px; border-top: 1px solid var(--line); position: relative; }
+  .risks li::before { content: ""; position: absolute; left: 0; top: 20px; width: 9px; height: 9px; background: var(--accent); }
+  .risks li b { font-weight: 700; }
+  .decisions { flex: 1; display: flex; flex-direction: column; }
+  .decision {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    align-items: center;
+    padding: 0 30px 0 0;
+    margin-bottom: 16px;
+  }
+  .decision:last-child { margin-bottom: 0; }
+  .decision .n { font-family: var(--serif); font-size: 64px; font-weight: 600; color: var(--accent); text-align: center; line-height: 1; }
+  .decision h3 { font-size: 25px; font-weight: 700; line-height: 1.25; }
+  .decision p { font-size: 20px; line-height: 1.38; color: var(--muted); margin-top: 6px; }
+
+  @page { size: 1600px 900px; margin: 0; }
+  @media print {
+    body { background: none; padding: 0; }
+    .slide { margin: 0; break-after: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · Title -->
+<section class="slide title-slide">
+  <svg class="arc" width="760" height="560" viewBox="0 0 760 560" fill="none" aria-hidden="true">
+    <path d="M40 520 C 180 120, 520 40, 720 150" stroke="#C9892B" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <circle cx="40" cy="520" r="7" fill="#C9892B"/>
+    <circle cx="720" cy="150" r="7" fill="none" stroke="#C9892B" stroke-width="2"/>
+  </svg>
+  <div class="wordmark"><i></i>Tallgrass Airways</div>
+  <div>
+    <h1>Third Quarter<br>2026 Results</h1>
+    <p class="lede">Revenue up <b>8.3%</b> and operating margin at <b>9.8%</b>, with a more reliable operation than a year ago.</p>
+  </div>
+  <div class="title-meta">
+    <div>Prepared for<b>Board of Directors</b></div>
+    <div>Period<b>Quarter ended September 30, 2026</b></div>
+    <div>Classification<b>Confidential</b></div>
+  </div>
+</section>
+
+<!-- 2 · Quarter at a glance -->
+<section class="slide">
+  <header>
+    <div class="eyebrow">Quarter at a glance</div>
+    <h2>Revenue grew 8% on 5% more capacity, lifting operating margin to 9.8%</h2>
+  </header>
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Revenue</div>
+      <div class="value">$212.4<small>M</small></div>
+      <div class="delta"><b class="good">+8.3%</b>vs. $196.1M in Q3 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Operating income</div>
+      <div class="value">$20.8<small>M</small></div>
+      <div class="delta"><b class="good">+30.8%</b>vs. $15.9M in Q3 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Operating margin</div>
+      <div class="value">9.8<small>%</small></div>
+      <div class="delta"><b class="good">+1.7 pts</b>vs. 8.1% in Q3 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Passengers carried</div>
+      <div class="value">2.75<small>M</small></div>
+      <div class="delta"><b class="good">+6.6%</b>vs. 2.58M in Q3 2025</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Load factor</div>
+      <div class="value">81.4<small>%</small></div>
+      <div class="delta"><b class="good">+1.6 pts</b>vs. 79.8% in Q3 2025</div>
+    </div>
+    <div class="kpi" style="border-top-color: var(--bad);">
+      <div class="label">Unit cost excluding fuel (CASM-ex)</div>
+      <div class="value">10.19<small>¢</small></div>
+      <div class="delta"><b class="bad">+2.6% higher</b>vs. 9.93¢ in Q3 2025</div>
+    </div>
+  </div>
+  <footer><span>Tallgrass Airways · Q3 2026 Board Report</span><span>2 / 6</span></footer>
+</section>
+
+<!-- 3 · Financial performance -->
+<section class="slide">
+  <header>
+    <div class="eyebrow">Financial performance</div>
+    <h2>Volume and yield added $16M of revenue; labor absorbed a third of it</h2>
+  </header>
+  <div class="content">
+    <div class="bridge">
+      <div class="section-label">Operating income, Q3 2025 to Q3 2026 ($M)</div>
+      <svg width="860" height="490" viewBox="0 0 860 490" role="img" aria-label="Operating income bridge from 15.9 million dollars in Q3 2025 to 20.8 million dollars in Q3 2026">
+        <line x1="0" y1="420" x2="860" y2="420" stroke="#14231D" stroke-width="1"/>
+        <!-- connectors -->
+        <g stroke="#9AA39D" stroke-width="1" stroke-dasharray="3 4">
+          <line x1="104" y1="245.1" x2="140" y2="245.1"/>
+          <line x1="224" y1="137.3" x2="260" y2="137.3"/>
+          <line x1="344" y1="65.8" x2="380" y2="65.8"/>
+          <line x1="464" y1="75.7" x2="500" y2="75.7"/>
+          <line x1="584" y1="137.3" x2="620" y2="137.3"/>
+          <line x1="704" y1="191.2" x2="740" y2="191.2"/>
+        </g>
+        <!-- bars -->
+        <rect x="20"  y="245.1" width="84" height="174.9" fill="#9AA39D"/>
+        <rect x="140" y="137.3" width="84" height="107.8" fill="#2B7A57"/>
+        <rect x="260" y="65.8"  width="84" height="71.5"  fill="#2B7A57"/>
+        <rect x="380" y="65.8"  width="84" height="9.9"   fill="#B4472E"/>
+        <rect x="500" y="75.7"  width="84" height="61.6"  fill="#B4472E"/>
+        <rect x="620" y="137.3" width="84" height="53.9"  fill="#B4472E"/>
+        <rect x="740" y="191.2" width="84" height="228.8" fill="#12352B"/>
+        <!-- values -->
+        <g font-size="22" font-weight="700" text-anchor="middle" fill="#14231D">
+          <text x="62"  y="233">15.9</text>
+          <text x="182" y="125" fill="#2B7A57">+9.8</text>
+          <text x="302" y="54"  fill="#2B7A57">+6.5</text>
+          <text x="422" y="54"  fill="#B4472E">−0.9</text>
+          <text x="542" y="64"  fill="#B4472E">−5.6</text>
+          <text x="662" y="125" fill="#B4472E">−4.9</text>
+          <text x="782" y="179">20.8</text>
+        </g>
+        <!-- categories -->
+        <g font-size="18" text-anchor="middle" fill="#14231D">
+          <text x="62"  y="448" font-weight="700">Q3 2025</text>
+          <text x="182" y="448">Volume</text>
+          <text x="302" y="448">Yield and</text><text x="302" y="471">ancillary</text>
+          <text x="422" y="448">Fuel</text>
+          <text x="542" y="448">Labor</text>
+          <text x="662" y="448">Maintenance</text><text x="662" y="471">and other</text>
+          <text x="782" y="448" font-weight="700">Q3 2026</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pnl">
+      <div class="section-label">Q3 2026 income summary ($M)</div>
+      <table class="fin">
+        <tr class="sub"><td>Passenger</td><td>176.3</td></tr>
+        <tr class="sub"><td>Ancillary</td><td>28.9</td></tr>
+        <tr class="sub"><td>Cargo and other</td><td>7.2</td></tr>
+        <tr class="total"><td>Total revenue</td><td>212.4</td></tr>
+        <tr class="sub"><td>Labor</td><td>67.8</td></tr>
+        <tr class="sub"><td>Fuel</td><td>46.9</td></tr>
+        <tr class="sub"><td>Maintenance</td><td>24.3</td></tr>
+        <tr class="sub"><td>Aircraft rent and depreciation</td><td>21.5</td></tr>
+        <tr class="sub"><td>Airport fees and handling</td><td>18.6</td></tr>
+        <tr class="sub"><td>Other</td><td>12.5</td></tr>
+        <tr class="total"><td>Total operating expense</td><td>191.6</td></tr>
+        <tr class="result"><td>Operating income</td><td>20.8</td></tr>
+        <tr><td>Net income</td><td>13.6</td></tr>
+      </table>
+      <div class="unit">
+        <div><b>14.96¢</b>RASM, <span class="good">+3.1%</span></div>
+        <div><b>13.49¢</b>CASM, <span class="bad">+1.2%</span></div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Tallgrass Airways · Q3 2026 Board Report</span><span>3 / 6</span></footer>
+</section>
+
+<!-- 4 · Operations -->
+<section class="slide">
+  <header>
+    <div class="eyebrow">Operations and safety</div>
+    <h2>On-time performance improved every month; maintenance delays are the gap we can still close</h2>
+  </header>
+  <div class="ops-wrap">
+    <div class="ops-main">
+      <div class="stats">
+        <div class="stat">
+          <div class="label">On-time arrivals (A14)</div>
+          <div class="value">82.6<small>%</small></div>
+          <div class="delta"><b class="good">+3.5 pts</b>vs. 79.1%</div>
+        </div>
+        <div class="stat">
+          <div class="label">Completion factor</div>
+          <div class="value">98.7<small>%</small></div>
+          <div class="delta"><b class="good">+0.6 pts</b>vs. 98.1%</div>
+        </div>
+        <div class="stat">
+          <div class="label">Mishandled bags per 1,000</div>
+          <div class="value">4.1</div>
+          <div class="delta"><b class="good">−1.2</b>vs. 5.3</div>
+        </div>
+        <div class="stat">
+          <div class="label">Aircraft utilization</div>
+          <div class="value">9.4<small>block hrs/day</small></div>
+          <div class="delta"><b class="good">+0.3</b>vs. 9.1</div>
+        </div>
+      </div>
+      <div class="bars">
+        <div>
+          <div class="section-label">On-time arrivals by month</div>
+          <div class="bar-row"><span>July</span><div class="track"><div class="fill" style="width:79.6%"></div></div><span class="num">79.6%</span></div>
+          <div class="bar-row"><span>August</span><div class="track"><div class="fill" style="width:82.9%"></div></div><span class="num">82.9%</span></div>
+          <div class="bar-row"><span>September</span><div class="track"><div class="fill" style="width:85.3%"></div></div><span class="num">85.3%</span></div>
+        </div>
+        <div>
+          <div class="section-label">Share of delay minutes by cause</div>
+          <div class="bar-row"><span>Weather</span><div class="track"><div class="fill" style="width:93%"></div></div><span class="num">31%</span></div>
+          <div class="bar-row"><span>Maintenance</span><div class="track"><div class="fill hl" style="width:72%"></div></div><span class="num">24%</span></div>
+          <div class="bar-row"><span>Air traffic control</span><div class="track"><div class="fill" style="width:57%"></div></div><span class="num">19%</span></div>
+          <div class="bar-row"><span>Crew</span><div class="track"><div class="fill" style="width:42%"></div></div><span class="num">14%</span></div>
+          <div class="bar-row"><span>Airport and ground</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="num">12%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="safety"><b>Safety</b><span>No accidents or serious incidents in the quarter. All stat cards compare with Q3 2025.</span></div>
+  </div>
+  <footer><span>Tallgrass Airways · Q3 2026 Board Report</span><span>4 / 6</span></footer>
+</section>
+
+<!-- 5 · Network and fleet -->
+<section class="slide">
+  <header>
+    <div class="eyebrow">Network and fleet</div>
+    <h2>Denver and Chicago routes carry the network; three routes are losing money</h2>
+  </header>
+  <div class="content">
+    <div class="routes">
+      <div class="route-head"><span>Route</span><span>Load factor</span><span>Route operating margin</span></div>
+      <div class="route"><span class="code">MCI–DEN</span><span class="lf">88%</span><div class="dtrack"><div class="b pos" style="width:300px"></div><span style="left:490px">21.4%</span></div></div>
+      <div class="route"><span class="code">OMA–ORD</span><span class="lf">86%</span><div class="dtrack"><div class="b pos" style="width:265px"></div><span style="left:455px">18.9%</span></div></div>
+      <div class="route"><span class="code">MCI–MSP</span><span class="lf">85%</span><div class="dtrack"><div class="b pos" style="width:227px"></div><span style="left:417px">16.2%</span></div></div>
+      <div class="route"><span class="code">DSM–DEN</span><span class="lf">84%</span><div class="dtrack"><div class="b pos" style="width:207px"></div><span style="left:397px">14.8%</span></div></div>
+      <div class="route"><span class="code">MCI–XNA</span><span class="lf">74%</span><div class="dtrack"><div class="b pos" style="width:43px"></div><span style="left:233px">3.1%</span></div></div>
+      <div class="route"><span class="code">OMA–STL</span><span class="lf">68%</span><div class="dtrack"><div class="b neg" style="left:116px;width:64px"></div><span class="bad" style="left:190px">−4.6%</span></div></div>
+      <div class="route"><span class="code">ICT–DFW</span><span class="lf">66%</span><div class="dtrack"><div class="b neg" style="left:69px;width:111px"></div><span class="bad" style="left:190px">−7.9%</span></div></div>
+      <div class="route"><span class="code">FSD–MSP</span><span class="lf">61%</span><div class="dtrack"><div class="b neg" style="left:22px;width:158px"></div><span class="bad" style="left:190px">−11.3%</span></div></div>
+      <p class="route-note">Four strongest and four weakest of the 20 largest routes by capacity, Q3 2026.</p>
+    </div>
+    <div class="fleet">
+      <div class="section-label">Fleet at quarter end</div>
+      <div class="big">38<small>aircraft in service</small></div>
+      <div class="split"><i></i><i></i></div>
+      <div class="split-key"><span><b>24</b> Embraer E175</span><span><b>14</b> ATR 72-600</span></div>
+      <div class="facts">
+        <div><b>64</b>routes flown</div>
+        <div><b>41</b>destinations</div>
+        <div><b>4</b>routes launched in Q3</div>
+      </div>
+      <div class="callout">FSD–MSP launched in June and is still ramping. ICT–DFW and OMA–STL have been below break-even for four straight quarters.</div>
+    </div>
+  </div>
+  <footer><span>Tallgrass Airways · Q3 2026 Board Report</span><span>5 / 6</span></footer>
+</section>
+
+<!-- 6 · Outlook and decisions -->
+<section class="slide">
+  <header>
+    <div class="eyebrow">Outlook and board decisions</div>
+    <h2>Full-year margin is on track for about 6.4%; three decisions are requested today</h2>
+  </header>
+  <div class="content">
+    <div class="outlook">
+      <div class="section-label">Guidance</div>
+      <table class="guide">
+        <tr><th></th><th>Q4 2026</th><th>Full year 2026</th></tr>
+        <tr><td>Revenue</td><td>$186–192M</td><td>$766–772M</td></tr>
+        <tr><td>Operating margin</td><td>5.0–6.0%</td><td>6.3–6.6%</td></tr>
+        <tr><td>Capacity vs. prior year</td><td>+4% to +5%</td><td>About +5%</td></tr>
+      </table>
+      <div class="risks">
+        <div class="section-label">Risks we are watching</div>
+        <ul>
+          <li><b>Pilot contract</b> becomes amendable in March 2027.</li>
+          <li><b>Engine shop visits</b> are taking about 20 days longer than planned.</li>
+          <li><b>Fuel:</b> every 10¢ per gallon moves quarterly cost by about $1.8M.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="decisions">
+      <div class="section-label">Decisions requested</div>
+      <div class="decision">
+        <div class="n">1</div>
+        <div>
+          <h3>Exercise options on four E175s for 2028 delivery</h3>
+          <p>Adds capacity on the Denver and Chicago routes, where margins are highest. Options expire March 31.</p>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="n">2</div>
+        <div>
+          <h3>Raise fuel hedge cover to 50% of first-half 2027 consumption</h3>
+          <p>Cover stands at 30% today. Policy allows up to 60% with board approval.</p>
+        </div>
+      </div>
+      <div class="decision">
+        <div class="n">3</div>
+        <div>
+          <h3>Put OMA–STL, ICT–DFW and FSD–MSP on a 90-day plan</h3>
+          <p>Management will return at the Q1 review with a recommendation to keep, resize or exit each route.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Tallgrass Airways · Q3 2026 Board Report</span><span>6 / 6</span></footer>
+</section>
+
+</body>
+</html>

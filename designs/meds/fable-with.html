@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Dose: three screens of a medication reminder app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<style>
+:root {
+  --ground: #0f2747;        /* night navy, the board */
+  --ink: #ffffff;
+  --main: #ffd21f;          /* signage yellow, the next dose */
+  --on-main: #0f2747;
+  --main-shade: #e0b000;
+  --second: #2b4e7e;        /* pharmacy blue, fields behind the tablet */
+  --second-shade: #1f3d66;
+  --signal: #ff7a66;        /* missed dose */
+  --quiet: #a9bcd6;         /* quiet text on navy */
+  --quiet-second: #d3deee;  /* quiet text on blue */
+  --line: #24426b;
+  --frame: #081a33;
+  --pill: #ffffff;
+  --pill-shade: #c9d6e8;
+  --pill-mark: #8fa3bf;
+  --font: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--second); color: var(--ink); font-family: var(--font); font-weight: 400; line-height: 1.4; font-variant-numeric: tabular-nums; }
+svg { display: block; max-width: 100%; }
+h1, h2, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- board ---------- */
+.board { min-height: 100vh; padding: 56px 24px 72px; }
+.intro { max-width: 1266px; margin: 0 auto 48px; }
+.intro h1 { font-size: clamp(2.25rem, 5vw, 4rem); }
+.intro p { margin-top: 14px; max-width: 58ch; font-size: 1.125rem; line-height: 1.5; color: var(--quiet-second); text-wrap: pretty; }
+.phones { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 56px 48px; }
+figure { width: 390px; max-width: 100%; }
+figcaption { margin-top: 20px; padding: 0 8px; font-size: 15px; line-height: 1.45; color: var(--quiet-second); }
+figcaption b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1339px) { .phones { zoom: 0.8; gap: 40px 32px; } }
+@media (min-width: 900px) and (max-width: 1079px) { .phones { zoom: 0.66; } }
+
+/* ---------- phone ---------- */
+.phone { width: 100%; height: 844px; border-radius: 44px; overflow: hidden; background: var(--ground); box-shadow: 0 0 0 8px var(--frame); }
+.screen { height: 100%; display: flex; flex-direction: column; position: relative; font-size: 16px; line-height: 1.35; }
+.screen > * { flex: none; min-width: 0; }
+.screen > .grow { flex: 1; min-height: 0; overflow: hidden; }
+.safe { height: 47px; padding: 0 30px 6px; display: flex; align-items: flex-end; font-size: 13px; font-weight: 700; letter-spacing: 0.01em; }
+.pad { padding-left: 24px; padding-right: 24px; }
+.screen h2 { font-size: 28px; }
+.nw { white-space: nowrap; }
+
+.action { padding: 12px 24px; }
+.btn { width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: var(--main); color: var(--on-main); font-size: 17px; font-weight: 800; letter-spacing: -0.005em; transition: transform 140ms ease, background-color 140ms ease; }
+.btn:hover { background: #ffdc4d; }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible, .ghost:focus-visible, .undo:focus-visible, .tabs a:focus-visible, .back:focus-visible, .next:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.tabs { margin-top: auto; padding-bottom: 34px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--frame); }
+.tabs a { min-height: 56px; display: grid; place-items: center; align-content: center; gap: 3px; font-size: 12px; letter-spacing: 0.01em; color: var(--quiet); }
+.tabs a[aria-current] { color: var(--main); font-weight: 800; box-shadow: inset 0 3px 0 var(--main); }
+.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tabs a[aria-current] svg { stroke-width: 2.25; }
+
+/* ---------- screen 1: today ---------- */
+.s-today .head { padding-top: 4px; padding-bottom: 18px; }
+.s-today .date { font-size: 13px; letter-spacing: 0.01em; color: var(--quiet); margin-bottom: 6px; }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) 140px; min-height: 180px; background: var(--main); color: var(--on-main); }
+.next .words { padding: 18px 0 18px 24px; }
+.next .state { font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+.next .big { margin-top: 4px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; white-space: nowrap; }
+.next .big small { font-size: 20px; font-weight: 700; letter-spacing: 0; }
+.next .name { margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+.next .how { font-size: 15px; }
+.next svg { width: 100%; height: 100%; }
+
+.rows li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 40px; gap: 12px; align-items: center; min-height: 64px; margin: 0 24px; border-bottom: 1px solid var(--line); }
+.rows .t { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.rows .t small { font-size: 12px; font-weight: 400; letter-spacing: 0.01em; color: var(--quiet); }
+.rows .n { font-weight: 700; line-height: 1.25; }
+.rows .d { font-size: 13px; letter-spacing: 0.01em; color: var(--quiet); }
+.rows svg { justify-self: center; }
+.group { padding: 16px 24px 4px; font-size: 13px; letter-spacing: 0.01em; color: var(--quiet); }
+.rows.done .n { color: var(--quiet-second); }
+
+/* ---------- screen 2: the reminder ---------- */
+.s-now { background: var(--main); color: var(--on-main); }
+.s-now header { padding-top: 4px; padding-bottom: 12px; }
+.s-now .state { font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+.s-now .hero { margin-top: 4px; font-size: 120px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; white-space: nowrap; }
+.s-now .hero small { margin-left: 8px; font-size: 24px; font-weight: 800; letter-spacing: 0; }
+.s-now h2 { margin-top: 10px; font-size: 26px; line-height: 1.1; }
+.s-now .figure svg { width: 100%; height: 100%; }
+.organizer { margin: 0 24px 16px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: 14px; overflow: hidden; background: var(--ground); color: var(--ink); }
+.organizer li { padding: 10px 2px; display: grid; justify-items: center; gap: 4px; font-size: 12px; letter-spacing: 0.01em; line-height: 1.3; border-left: 1px solid var(--second); }
+.organizer li:first-child { border-left: 0; }
+.organizer .t { font-weight: 700; white-space: nowrap; letter-spacing: 0; }
+.organizer .w { color: var(--quiet); }
+.organizer .now { background: var(--second); box-shadow: inset 0 0 0 3px var(--ink); }
+.organizer .now .w { color: var(--main); font-weight: 800; }
+.organizer .later .w { color: var(--ink); }
+.s-now .action { padding: 0 24px 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.s-now .btn { grid-column: 1 / -1; background: var(--ground); color: var(--ink); }
+.s-now .btn:hover { background: #17335c; }
+.s-now .btn:focus-visible, .s-now .ghost:focus-visible { outline-color: var(--ground); }
+.ghost { min-height: 48px; border: 2px solid var(--on-main); border-radius: 14px; background: transparent; color: var(--on-main); font-size: 15px; font-weight: 700; transition: background-color 140ms ease; }
+.ghost:hover { background: rgba(15, 39, 71, 0.1); }
+
+/* ---------- screen 3: the medicine ---------- */
+.field { display: flex; flex-direction: column; background: var(--second); }
+.field > * { flex: none; }
+.field .figure { flex: 1; min-height: 0; }
+.field .figure svg { width: 100%; height: 100%; }
+.back { align-self: flex-start; min-height: 44px; padding: 0 20px 0 16px; display: flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 700; }
+.back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.title { padding-bottom: 16px; }
+.title p { margin-top: 4px; font-size: 15px; color: var(--quiet-second); }
+.supply { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.supply .num { font-size: 96px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; color: var(--main); }
+.supply .txt b { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.supply .txt span { font-size: 15px; color: var(--quiet); }
+.tookit { margin: 0 24px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; }
+.undo { min-height: 48px; padding: 0 4px 0 12px; border: 0; background: none; color: var(--main); font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.week { padding-top: 12px; }
+.week .finding { font-size: 15px; text-wrap: pretty; }
+.week table { width: 100%; margin-top: 8px; border-collapse: collapse; table-layout: fixed; }
+.week th { font-size: 12px; font-weight: 400; letter-spacing: 0.01em; color: var(--quiet); }
+.week thead th { padding-bottom: 2px; text-align: center; }
+.week thead th.today { color: var(--ink); font-weight: 800; }
+.week tbody th { width: 64px; text-align: left; }
+.week td { padding: 4px 2px; }
+.week td i { display: block; height: 14px; max-width: 30px; margin: 0 auto; border-radius: 7px; background: var(--pill); }
+.week td.miss i { background: transparent; border: 2px solid var(--signal); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- shared drawings: each medicine as the tablet people recognise -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="tablet" viewBox="0 0 300 120">
+      <rect width="300" height="120" rx="60" fill="#ffffff"/>
+      <path d="M60 120h180a60 60 0 0 0 58-75c-8 26-32 45-60 45H62c-28 0-52-19-60-45a60 60 0 0 0 58 75Z" fill="#c9d6e8"/>
+      <path d="M150 16v74" stroke="#8fa3bf" stroke-width="5" stroke-linecap="round"/>
+      <text x="222" y="73" text-anchor="middle" font-family="Overpass, Arial, sans-serif" font-size="42" font-weight="800" fill="#8fa3bf">500</text>
+    </symbol>
+    <symbol id="p-round" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="12" fill="#ffffff"/>
+      <path d="M32 20A12 12 0 0 1 8 20a12 9 0 0 0 24 0Z" fill="#c9d6e8"/>
+      <path d="M20 10.5v15" stroke="#8fa3bf" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="p-pink" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="12" fill="#f8b9ad"/>
+      <path d="M32 20A12 12 0 0 1 8 20a12 9 0 0 0 24 0Z" fill="#df8e80"/>
+    </symbol>
+    <symbol id="p-oval" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="20" rx="16" ry="10" fill="#ffffff"/>
+      <path d="M36 20A16 10 0 0 1 4 20a16 7 0 0 0 32 0Z" fill="#c9d6e8"/>
+    </symbol>
+    <symbol id="p-gone" viewBox="0 0 40 40">
+      <rect x="4" y="12" width="32" height="16" rx="8" fill="none" stroke="#a9bcd6" stroke-width="1.5" stroke-dasharray="3 3"/>
+    </symbol>
+    <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-meds" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2.5" y="8" width="19" height="8" rx="4"/><path d="M12 8v8"/></g></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+  </defs>
+</svg>
+
+<main class="board">
+  <div class="intro">
+    <h1>Next Dose</h1>
+    <p>A medication reminder that lists the day's doses the way a station lists departures: the next one is the biggest thing on the screen. These three screens follow one metformin tablet through Monday evening.</p>
+  </div>
+
+  <div class="phones">
+
+    <!-- 1. Today -->
+    <figure>
+      <div class="phone"><div class="screen s-today">
+        <div class="safe">6:24</div>
+        <header class="pad head">
+          <p class="date">Monday, December 28</p>
+          <h2>3 of 5 doses taken.<br>Metformin is next.</h2>
+        </header>
+
+        <div class="grow">
+          <a class="next" href="#" aria-label="Next dose: metformin 500 mg at 6:30 p.m., due in 6 minutes">
+            <div class="words">
+              <p class="state">Due in 6 minutes</p>
+              <p class="big">6:30 <small>p.m.</small></p>
+              <p class="name">Metformin 500 mg</p>
+              <p class="how">1 tablet with dinner</p>
+            </div>
+            <svg viewBox="0 0 140 144" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+              <g transform="translate(10 84) rotate(-28)">
+                <rect x="6" y="9" width="170" height="68" rx="34" fill="#e0b000"/>
+                <use href="#tablet" width="170" height="68"/>
+              </g>
+            </svg>
+          </a>
+
+          <ul class="rows">
+            <li>
+              <span class="t">9:30 <small>p.m.</small></span>
+              <span><span class="n">Atorvastatin</span><br><span class="d">20 mg, due in 3 h 6 min</span></span>
+              <svg width="36" height="36" aria-hidden="true"><use href="#p-oval"/></svg>
+            </li>
+          </ul>
+
+          <p class="group">Taken today</p>
+          <ul class="rows done">
+            <li>
+              <span class="t">7:00 <small>a.m.</small></span>
+              <span><span class="n">Levothyroxine</span><br><span class="d">50 mcg, taken at 7:04 a.m.</span></span>
+              <svg width="36" height="36" aria-hidden="true"><use href="#p-round"/></svg>
+            </li>
+            <li>
+              <span class="t">8:00 <small>a.m.</small></span>
+              <span><span class="n">Metformin</span><br><span class="d">500 mg, taken at 8:10 a.m.</span></span>
+              <svg width="40" height="16" viewBox="0 0 300 120" aria-hidden="true"><use href="#tablet"/></svg>
+            </li>
+            <li>
+              <span class="t">8:00 <small>a.m.</small></span>
+              <span><span class="n">Lisinopril</span><br><span class="d">10 mg, taken at 8:10 a.m.</span></span>
+              <svg width="36" height="36" aria-hidden="true"><use href="#p-pink"/></svg>
+            </li>
+          </ul>
+        </div>
+
+        <div class="action"><button class="btn" type="button">Mark metformin as taken</button></div>
+        <nav class="tabs" aria-label="Sections">
+          <a href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-today"/></svg>Today</a>
+          <a href="#"><svg aria-hidden="true"><use href="#i-meds"/></svg>Medicines</a>
+          <a href="#"><svg aria-hidden="true"><use href="#i-history"/></svg>History</a>
+        </nav>
+      </div></div>
+      <figcaption><b>6:24 p.m.</b> The day's board. The next dose sits on top at more than twice the height of any other row.</figcaption>
+    </figure>
+
+    <!-- 2. The reminder -->
+    <figure>
+      <div class="phone"><div class="screen s-now">
+        <div class="safe">6:30</div>
+        <header class="pad">
+          <p class="state">Dose 4 of 5 today</p>
+          <p class="hero">6:30<small>p.m.</small></p>
+          <h2>Take 1 metformin tablet with dinner.</h2>
+        </header>
+
+        <div class="grow figure">
+          <svg viewBox="0 0 390 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A white oblong tablet with a score line, marked 500">
+            <g transform="translate(30 172) rotate(-22)">
+              <rect x="12" y="16" width="400" height="160" rx="80" fill="#e0b000"/>
+              <use href="#tablet" width="400" height="160"/>
+            </g>
+          </svg>
+        </div>
+
+        <ol class="organizer" aria-label="Today's five doses">
+          <li><span class="t">7:00 a.m.</span><svg width="36" height="22" viewBox="0 9 40 22" aria-hidden="true"><use href="#p-gone" y="0" width="40" height="40"/></svg><span class="w">Taken</span></li>
+          <li><span class="t">8:00 a.m.</span><svg width="36" height="22" viewBox="0 9 40 22" aria-hidden="true"><use href="#p-gone" width="40" height="40"/></svg><span class="w">Taken</span></li>
+          <li><span class="t">8:00 a.m.</span><svg width="36" height="22" viewBox="0 9 40 22" aria-hidden="true"><use href="#p-gone" width="40" height="40"/></svg><span class="w">Taken</span></li>
+          <li class="now"><span class="t">6:30 p.m.</span><svg width="40" height="22" viewBox="0 -17.5 300 155" aria-hidden="true"><use href="#tablet" width="300" height="120"/></svg><span class="w">Now</span></li>
+          <li class="later"><span class="t">9:30 p.m.</span><svg width="36" height="22" viewBox="0 9 40 22" aria-hidden="true"><use href="#p-oval" width="40" height="40"/></svg><span class="w">Later</span></li>
+        </ol>
+
+        <div class="action">
+          <button class="btn" type="button">Mark metformin as taken</button>
+          <button class="ghost" type="button">Snooze 15 min</button>
+          <button class="ghost" type="button">Skip this dose</button>
+        </div>
+      </div></div>
+      <figcaption><b>6:30 p.m.</b> The reminder. One instruction, the tablet as it looks in the hand, and today's organizer with this compartment still full.</figcaption>
+    </figure>
+
+    <!-- 3. The medicine -->
+    <figure>
+      <div class="phone"><div class="screen s-detail">
+        <header class="field grow">
+          <div class="safe">6:32</div>
+          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Medicines</a>
+          <div class="figure">
+            <svg viewBox="0 0 390 196" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The metformin tablet: white, oblong, scored, marked 500">
+              <g transform="translate(-60 22) rotate(9)">
+                <rect x="10" y="14" width="310" height="118" rx="59" fill="#1f3d66"/>
+                <use href="#tablet" width="310" height="118"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pad title">
+            <h2>Metformin 500 mg</h2>
+            <p>White oblong tablet marked 500. One with breakfast, one with dinner.</p>
+          </div>
+        </header>
+
+        <section class="pad supply">
+          <p class="num">12</p>
+          <p class="txt"><b>tablets left</b><span>Enough through Sunday, <span class="nw">January 3</span></span></p>
+        </section>
+
+        <div class="tookit">
+          <p>Tonight's tablet taken at <span class="nw">6:32 p.m.</span></p>
+          <button class="undo" type="button">Undo</button>
+        </div>
+
+        <section class="pad week">
+          <p class="finding">13 of 14 tablets taken since Tuesday. Saturday evening was missed.</p>
+          <table>
+            <thead>
+              <tr><th></th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th class="today">Mon</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Morning</th>
+                <td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td></tr>
+              <tr><th scope="row">Evening</th>
+                <td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td><td class="miss"><i></i><span class="sr">Missed</span></td><td><i></i><span class="sr">Taken</span></td><td><i></i><span class="sr">Taken</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="action"><button class="btn" type="button">Request a metformin refill</button></div>
+        <nav class="tabs" aria-label="Sections">
+          <a href="#"><svg aria-hidden="true"><use href="#i-today"/></svg>Today</a>
+          <a href="#" aria-current="page"><svg aria-hidden="true"><use href="#i-meds"/></svg>Medicines</a>
+          <a href="#"><svg aria-hidden="true"><use href="#i-history"/></svg>History</a>
+        </nav>
+      </div></div>
+      <figcaption><b>6:32 p.m.</b> The medicine, two minutes later. The count has dropped to 12, tonight's dose can be undone, and the week shows the one missed evening as an empty outline.</figcaption>
+    </figure>
+
+  </div>
+</main>
+</body>
+</html>

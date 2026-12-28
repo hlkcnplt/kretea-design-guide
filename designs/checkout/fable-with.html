@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout, Understory Plants</title>
+<meta name="description" content="Check out your four plants: delivery address, ship day and payment.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231f6b45'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400..900&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --ground: #f3c84b;       /* seed-packet yellow */
+    --ground-shade: #d9a92e;
+    --ink: #2a2415;
+    --quiet: #574718;        /* quiet text on the yellow ground */
+    --main: #1f6b45;         /* leaf green */
+    --main-shade: #154d31;
+    --on-main: #ffffff;
+    --quiet-on-main: #d3e6d0;
+    --second: #f08a5d;       /* terracotta coral, the picture field */
+    --signal: #b32a17;
+    --signal-text: #8a1c0d;  /* the signal as text on yellow */
+    --on-signal: #ffffff;
+    --field: #fff7d9;        /* inside of inputs */
+    --display: 'Besley', Rockwell, 'Roboto Slab', Georgia, serif;
+    --text: 'Alegreya Sans', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+    --edge: clamp(20px, 4.5vw, 72px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, ol, figure, fieldset, legend, table { margin: 0; }
+  fieldset { padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; }
+  ul { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-weight: 500; font-size: 1.125rem; line-height: 1.45; }
+  h1, h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1; text-wrap: balance; }
+  p, li, td { overflow-wrap: break-word; }
+  p { text-wrap: pretty; max-width: 62ch; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+  a:hover { background: var(--ink); color: var(--ground); text-decoration: none; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  ::selection { background: var(--ink); color: var(--ground); }
+  .nowrap { white-space: nowrap; }
+
+  /* Two fields that touch: the form on yellow, the order on green. */
+  .checkout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "intro order" "form order";
+    min-height: 100vh;
+  }
+  .intro { grid-area: intro; padding: 0 var(--edge); }
+  .form  { grid-area: form;  padding: 0 var(--edge) clamp(56px, 7vw, 104px); }
+  .order { grid-area: order; background: var(--main); color: var(--on-main); padding: clamp(32px, 4.5vw, 72px) clamp(20px, 4vw, 64px); }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 68px; }
+  .shop { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.025em; text-decoration: none; }
+  .top .back { font-size: 1rem; font-weight: 700; }
+
+  h1 { font-size: clamp(2.5rem, 5vw, 4.75rem); padding-top: clamp(28px, 4.5vw, 64px); max-width: 13em; }
+  .lede { font-size: 1.25rem; margin-top: 20px; max-width: 34em; }
+
+  /* Form */
+  .form form { max-width: 680px; }
+  fieldset { margin-top: clamp(44px, 5vw, 64px); }
+  legend, .legend { font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 20px; }
+  .fields { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px 16px; }
+  .field { grid-column: 1 / -1; min-width: 0; }
+  .field.half { grid-column: span 6; }
+  .field.city { grid-column: span 5; }
+  .field.state { grid-column: span 4; }
+  .field.zip { grid-column: span 3; }
+  .fields + .hint { margin-top: 14px; }
+  label, .label { display: block; font-weight: 700; font-size: 1rem; line-height: 1.35; margin-bottom: 6px; }
+  .optional { font-weight: 500; color: var(--quiet); }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    display: block; width: 100%; height: 52px; padding: 0 14px;
+    font: inherit; font-size: 1.125rem; color: var(--ink);
+    background: var(--field); border: 2px solid var(--ink); border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2415' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat: no-repeat; background-position: right 10px center; background-size: 22px; }
+  input:hover, select:hover { background-color: #ffffff; }
+  input:focus-visible, select:focus-visible { background-color: #ffffff; }
+  .hint { font-size: 0.9375rem; color: var(--quiet); margin-top: 6px; }
+  .error { display: none; font-size: 0.9375rem; font-weight: 700; color: var(--signal-text); margin-top: 6px; }
+  .field:has(:user-invalid) .error { display: block; }
+  .field:has(:user-invalid) input, .field:has(:user-invalid) select { border-color: var(--signal); border-width: 3px; }
+
+  /* Ship day: rows that touch, the chosen one turns green. */
+  .ship { border-bottom: 2px solid var(--ink); }
+  .ship label {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 16px; align-items: center;
+    margin: 0; padding: 16px 14px; min-height: 76px; border-top: 2px solid var(--ink); cursor: pointer; font-weight: 500; font-size: 1.125rem;
+    transition: background-color 150ms;
+  }
+  .ship label:hover { background: var(--field); }
+  .ship input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+  .ship .when { font-weight: 700; display: block; }
+  .ship .how { display: block; font-size: 0.9375rem; color: var(--quiet); }
+  .ship .cost { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ship label:has(input:checked) { background: var(--main); color: var(--on-main); }
+  .ship label:has(input:checked) .how { color: var(--quiet-on-main); }
+  .ship label:has(input:checked) input { accent-color: var(--ground); }
+  .ship label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .note { margin-top: 14px; font-size: 1rem; }
+
+  .check { display: flex; gap: 12px; align-items: center; min-height: 44px; margin: 18px 0 0; font-weight: 500; font-size: 1.125rem; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); flex: none; }
+
+  .pay { margin-top: clamp(40px, 5vw, 56px); }
+  .action {
+    display: block; width: 100%; min-height: 64px; padding: 14px 24px;
+    font: inherit; font-weight: 700; font-size: 1.3125rem; line-height: 1.2;
+    background: var(--signal); color: var(--on-signal); border: 0; border-radius: 4px; cursor: pointer;
+    transition: background-color 150ms;
+  }
+  .action:hover { background: var(--ink); color: var(--ground); }
+  .action:active { translate: 0 1px; }
+  .action:disabled { background: var(--main); color: var(--on-main); cursor: default; translate: none; }
+  .pay p { margin-top: 14px; font-size: 1rem; }
+  .status { font-weight: 700; }
+  .status:empty { display: none; }
+
+  /* The order as a packet: picture, name band, small table. */
+  .packet { background: var(--ground); color: var(--ink); border-radius: 4px; overflow: hidden; max-width: 560px; margin-inline: auto; }
+  .packet .picture { background: var(--second); }
+  .packet .picture svg { width: 100%; height: auto; }
+  .packet .band { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; background: var(--ink); color: var(--ground); padding: 14px 20px; }
+  .packet .band h2 { font-size: 1.75rem; }
+  .packet .band a { font-size: 1rem; font-weight: 700; white-space: nowrap; }
+  .packet .band a:hover { background: var(--ground); color: var(--ink); }
+  .wide { min-width: 0; overflow-x: auto; }
+  .packet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .packet th, .packet td { padding: 12px 0; text-align: left; vertical-align: top; }
+  .packet th:first-child, .packet td:first-child { padding-left: 20px; }
+  .packet th:last-child, .packet td:last-child { padding-right: 20px; text-align: right; white-space: nowrap; }
+  .packet .qty { text-align: right; padding-inline: 12px; }
+  .packet thead th { font-size: 0.9375rem; font-weight: 700; padding-block: 10px 6px; }
+  .packet tbody tr { border-top: 2px solid var(--ink); }
+  .packet tbody th { font-weight: 700; }
+  .packet tbody .care { display: block; font-weight: 500; font-size: 0.9375rem; color: var(--quiet); }
+  .packet tfoot tr:first-child { border-top: 2px solid var(--ink); }
+  .packet tfoot th, .packet tfoot td { font-weight: 500; padding-block: 5px; }
+  .packet tfoot tr:first-child > * { padding-top: 14px; }
+  .packet tfoot .total { border-top: 2px solid var(--ink); }
+  .packet tfoot .total > * { padding-block: 14px 18px; vertical-align: baseline; font-weight: 700; }
+  .packet tfoot .total td { font-family: var(--display); font-weight: 800; font-size: 2.25rem; letter-spacing: -0.025em; line-height: 1; }
+  .order .after { max-width: 560px; margin: 24px auto 0; font-size: 1.125rem; }
+
+  @media (min-width: 901px) and (min-height: 860px) {
+    .order .stick { position: sticky; top: clamp(32px, 4.5vw, 72px); }
+  }
+
+  /* Footer */
+  .foot { background: var(--ink); color: var(--ground); padding: clamp(32px, 4vw, 56px) var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; }
+  .foot .name { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -0.025em; line-height: 1; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 1rem; }
+  .foot a { display: inline-block; padding-block: 10px; }
+  .foot a:hover { background: var(--ground); color: var(--ink); }
+  .foot :focus-visible { outline-color: var(--ground); }
+
+  @media (max-width: 900px) {
+    .checkout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "intro" "order" "form"; min-height: 0; }
+    .intro { padding-bottom: 32px; }
+    .lede { font-size: 1.125rem; }
+    .field.half { grid-column: span 6; }
+    .field.city { grid-column: 1 / -1; }
+    .field.state, .field.zip { grid-column: span 6; }
+    .ship label { padding-inline: 10px; gap: 4px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="checkout">
+
+  <div class="intro">
+    <header class="top">
+      <a class="shop" href="#">Understory Plants</a>
+      <a class="back" href="#">Back to cart</a>
+    </header>
+    <h1>Four plants, packed <span class="nowrap" id="pack-day">Tuesday</span>, on your sill <span class="nowrap" id="arrive-day">Thursday</span>.</h1>
+    <p class="lede">Order by <span class="nowrap">2 p.m. Eastern</span> today, Monday, December 28, and they leave the greenhouse tomorrow morning in a ventilated box.</p>
+  </div>
+
+  <aside class="order" aria-label="Your order">
+    <div class="stick">
+      <div class="packet">
+        <div class="picture">
+          <svg viewBox="0 0 640 360" role="img" aria-label="A monstera, two snake plants and a pilea in their pots">
+            <defs>
+              <mask id="mcut" maskUnits="userSpaceOnUse" x="-55" y="-60" width="110" height="120">
+                <rect x="-55" y="-60" width="110" height="120" fill="#fff"/>
+                <path d="M-52-20L-16-14L-52-7ZM-48 9L-14 2L-41 20ZM-31 29L-9 16L-22 38ZM52-20L16-14L52-7ZM48 9L14 2L41 20ZM31 29L9 16L22 38Z" fill="#000"/>
+                <ellipse cx="-15" cy="-29" rx="6" ry="3" transform="rotate(-20 -15 -29)" fill="#000"/>
+                <ellipse cx="15" cy="-29" rx="6" ry="3" transform="rotate(20 15 -29)" fill="#000"/>
+              </mask>
+              <symbol id="mleaf" viewBox="-50 -50 100 100" overflow="visible">
+                <g mask="url(#mcut)">
+                  <path d="M0-40C-14-52-46-44-46-12C-46 18-18 38 0 48C18 38 46 18 46-12C46-44 14-52 0-40Z"/>
+                  <path d="M0-40C14-52 46-44 46-12C46 18 18 38 0 48Z" fill="#154d31" opacity="0.55"/>
+                  <path d="M0-38V44" stroke="#154d31" stroke-width="3" fill="none"/>
+                </g>
+              </symbol>
+              <g id="snake">
+                <path d="M361 290C352 220 350 160 360 110C372 160 380 220 383 290Z" fill="#f3c84b"/>
+                <path d="M365 290C357 222 355 170 360 126C369 170 376 222 379 290Z" fill="#154d31"/>
+                <path d="M397 290C402 225 410 175 422 130C430 175 424 225 419 290Z" fill="#f3c84b"/>
+                <path d="M401 290C406 228 413 185 422 146C426 185 421 228 415 290Z" fill="#154d31"/>
+                <path d="M378 290C372 200 382 120 392 60C402 120 408 200 402 290Z" fill="#f3c84b"/>
+                <path d="M382 290C377 205 385 135 392 78C399 135 403 205 398 290Z" fill="#1f6b45"/>
+                <rect x="345" y="284" width="90" height="17" fill="#2a2415"/>
+                <path d="M351 300H429L422 390H358Z" fill="#2a2415"/>
+              </g>
+            </defs>
+
+            <!-- Monstera deliciosa -->
+            <g fill="none" stroke="#154d31" stroke-width="6" stroke-linecap="round">
+              <path d="M190 268C180 210 165 170 150 125"/>
+              <path d="M190 268C215 200 245 150 265 100"/>
+              <path d="M190 268C195 180 200 100 205 40"/>
+              <path d="M190 268C160 250 125 235 98 218"/>
+              <path d="M190 268C225 250 262 225 288 204"/>
+            </g>
+            <g fill="#1f6b45">
+              <use href="#mleaf" x="135" y="-40" width="140" height="140" transform="rotate(6 205 30)"/>
+              <use href="#mleaf" x="65" y="35" width="170" height="170" transform="rotate(32 150 120)"/>
+              <use href="#mleaf" x="190" y="20" width="150" height="150" transform="rotate(-30 265 95)"/>
+              <use href="#mleaf" x="45" y="165" width="100" height="100" transform="rotate(62 95 215)"/>
+              <use href="#mleaf" x="242" y="152" width="96" height="96" transform="rotate(-60 290 200)"/>
+            </g>
+            <rect x="112" y="262" width="156" height="21" fill="#f3c84b"/>
+            <path d="M120 282H260L250 390H130Z" fill="#f3c84b"/>
+            <path d="M226 262H268V283H260L250 390H218Z" fill="#d9a92e"/>
+
+            <!-- Snake plants, yellow margins on every blade -->
+            <use href="#snake" transform="translate(155 60) scale(0.8)"/>
+            <use href="#snake"/>
+
+            <!-- Pilea peperomioides, stems meet each leaf off center -->
+            <g fill="none" stroke="#154d31" stroke-width="3.5" stroke-linecap="round">
+              <path d="M590 294L548 240M590 294L577 206M590 294L613 220M590 294L636 254M590 294L534 278M590 294L600 166M590 294L562 264"/>
+            </g>
+            <circle cx="600" cy="160" r="21" fill="#154d31"/>
+            <circle cx="545" cy="235" r="23" fill="#1f6b45"/>
+            <circle cx="575" cy="198" r="25" fill="#1f6b45"/>
+            <circle cx="616" cy="214" r="23" fill="#154d31"/>
+            <circle cx="640" cy="250" r="21" fill="#1f6b45"/>
+            <circle cx="530" cy="276" r="17" fill="#154d31"/>
+            <circle cx="561" cy="262" r="16" fill="#1f6b45"/>
+            <g fill="#f3c84b">
+              <circle cx="602" cy="166" r="3"/><circle cx="549" cy="241" r="3"/><circle cx="577" cy="206" r="3"/>
+              <circle cx="614" cy="221" r="3"/><circle cx="636" cy="255" r="3"/><circle cx="534" cy="278" r="2.5"/><circle cx="563" cy="265" r="2.5"/>
+            </g>
+            <rect x="538" y="290" width="104" height="18" fill="#f3c84b"/>
+            <path d="M545 307H640V390H553Z" fill="#f3c84b"/>
+            <path d="M606 290H642V390H600Z" fill="#d9a92e"/>
+          </svg>
+        </div>
+
+        <div class="band">
+          <h2>Four plants, one box</h2>
+          <a href="#">Edit cart</a>
+        </div>
+
+        <div class="wide">
+          <table>
+            <thead>
+              <tr><th scope="col">Plant</th><th scope="col" class="qty">Qty</th><th scope="col">Price</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monstera deliciosa <span class="care">6 in pot. Bright shade, water every 10 days.</span></th>
+                <td class="qty">1</td><td>$38.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Snake plant ‘Laurentii’ <span class="care">4 in pot. Any light, water every 3 weeks.</span></th>
+                <td class="qty">2</td><td>$36.00</td>
+              </tr>
+              <tr>
+                <th scope="row">Pilea peperomioides <span class="care">4 in pot. Bright shade, water every 7 days.</span></th>
+                <td class="qty">1</td><td>$16.00</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="2">Subtotal</th><td>$90.00</td></tr>
+              <tr><th scope="row" colspan="2" id="ship-label">Two-day shipping</th><td id="ship-cost">$9.00</td></tr>
+              <tr><th scope="row" colspan="2">72-hour heat pack</th><td>Included</td></tr>
+              <tr><th scope="row" colspan="2">Estimated sales tax</th><td>$6.75</td></tr>
+              <tr class="total"><th scope="row" colspan="2">Total</th><td id="total">$105.75</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="after">While the route is below 40°F, every box gets a heat pack and an insulated liner at no charge.</p>
+    </div>
+  </aside>
+
+  <div class="form">
+    <form id="checkout" action="#" method="post">
+
+      <fieldset>
+        <legend>Where the tracking link goes</legend>
+        <div class="fields">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="error">Enter an email like name@example.com.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where the box goes</legend>
+        <div class="fields">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <p class="error">Enter the name for the shipping label.</p>
+          </div>
+          <div class="field">
+            <label for="street">Street address</label>
+            <input id="street" name="street" type="text" autocomplete="address-line1" required>
+            <p class="error">Enter a street address. We can’t deliver plants to P.O. boxes.</p>
+          </div>
+          <div class="field">
+            <label for="apt">Apartment or suite <span class="optional">(optional)</span></label>
+            <input id="apt" name="apt" type="text" autocomplete="address-line2">
+          </div>
+          <div class="field city">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" required>
+            <p class="error">Enter a city.</p>
+          </div>
+          <div class="field state">
+            <label for="state">State</label>
+            <select id="state" name="state" autocomplete="address-level1" required>
+              <option value="">Choose</option>
+              <option>AL</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+            </select>
+            <p class="error">Choose a state.</p>
+          </div>
+          <div class="field zip">
+            <label for="zip">ZIP code</label>
+            <input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10" required>
+            <p class="error">Enter 5 digits.</p>
+          </div>
+        </div>
+        <p class="hint">We ship live plants to the lower 48 states and D.C. Alaska and Hawaii require inspections we can’t arrange.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>When to ship</legend>
+        <div class="ship">
+          <label>
+            <input type="radio" name="ship" value="two" checked
+              data-cost="9" data-label="Two-day shipping" data-pack="Tuesday" data-arrive="Thursday">
+            <span><span class="when">Arrives Thursday, December 31</span><span class="how">Packed Tuesday, two days in transit</span></span>
+            <span class="cost">$9.00</span>
+          </label>
+          <label>
+            <input type="radio" name="ship" value="overnight"
+              data-cost="24" data-label="Overnight shipping" data-pack="Tuesday" data-arrive="Wednesday">
+            <span><span class="when">Arrives Wednesday, December 30</span><span class="how">Packed Tuesday, one night in transit</span></span>
+            <span class="cost">$24.00</span>
+          </label>
+          <label>
+            <input type="radio" name="ship" value="later"
+              data-cost="9" data-label="Two-day shipping" data-pack="Monday" data-arrive="Wednesday">
+            <span><span class="when">Arrives Wednesday, January 6</span><span class="how">Held in the greenhouse, packed Monday, January 4</span></span>
+            <span class="cost">$9.00</span>
+          </label>
+        </div>
+        <p class="note">We pack Monday through Wednesday only, so no plant spends a weekend in a truck.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Payment</legend>
+        <div class="fields">
+          <div class="field">
+            <label for="card">Card number</label>
+            <input id="card" name="card" type="text" inputmode="numeric" autocomplete="cc-number" pattern="[0-9 ]{13,23}" maxlength="23" required>
+            <p class="error">Enter the 15 or 16 digits on the front of your card.</p>
+          </div>
+          <div class="field half">
+            <label for="exp">Expires <span class="optional">(MM/YY)</span></label>
+            <input id="exp" name="exp" type="text" inputmode="numeric" autocomplete="cc-exp" pattern="(0[1-9]|1[0-2]) ?/ ?[0-9]{2}" maxlength="7" required>
+            <p class="error">Enter month and year, like 08/29.</p>
+          </div>
+          <div class="field half">
+            <label for="cvc">Security code</label>
+            <input id="cvc" name="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" pattern="[0-9]{3,4}" maxlength="4" required>
+            <p class="error">Enter the 3 or 4 digits.</p>
+          </div>
+          <div class="field">
+            <label for="ccname">Name on card</label>
+            <input id="ccname" name="ccname" type="text" autocomplete="cc-name" required>
+            <p class="error">Enter the name as printed on the card.</p>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" name="same" checked> Billing address is the same as delivery</label>
+      </fieldset>
+
+      <div class="pay">
+        <button class="action" type="submit" id="pay">Pay $105.75 and pack my plants</button>
+        <p class="status" id="status" role="status"></p>
+        <p>If a plant arrives damaged, send us a photo within 30 days and we ship a replacement.</p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="foot">
+  <p class="name">Understory Plants</p>
+  <ul>
+    <li><a href="#">Shipping and returns</a></li>
+    <li><a href="#">Plant care guides</a></li>
+    <li><a href="mailto:help@understory.example">help@understory.example</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Sample figures: subtotal and estimated tax are fixed, shipping follows the chosen row.
+  (function () {
+    var SUBTOTAL = 90, TAX = 6.75;
+    var form = document.getElementById('checkout');
+    var pay = document.getElementById('pay');
+    var status = document.getElementById('status');
+    var money = function (n) { return '$' + n.toFixed(2); };
+
+    function update() {
+      var pick = form.querySelector('input[name="ship"]:checked');
+      var cost = Number(pick.dataset.cost);
+      var total = money(SUBTOTAL + cost + TAX);
+      document.getElementById('ship-label').textContent = pick.dataset.label;
+      document.getElementById('ship-cost').textContent = money(cost);
+      document.getElementById('total').textContent = total;
+      document.getElementById('pack-day').textContent = pick.dataset.pack;
+      document.getElementById('arrive-day').textContent = pick.dataset.arrive;
+      if (!pay.disabled) pay.textContent = 'Pay ' + total + ' and pack my plants';
+      return { total: total, pack: pick.dataset.pack };
+    }
+
+    form.addEventListener('change', function (e) { if (e.target.name === 'ship') update(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var now = update();
+      pay.disabled = true;
+      pay.textContent = 'Paid ' + now.total + '. Packing ' + now.pack + '.';
+      status.textContent = 'This is a design demo: no card was charged and no order was placed.';
+    });
+
+    update();
+  })();
+</script>
+</body>
+</html>

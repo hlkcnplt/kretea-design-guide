@@ -1,0 +1,62 @@
+{
+  "invoicing": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "the United States",
+    "prompt": "Design a landing page for an invoicing tool made for freelancers. Write it as a single HTML file, index.html."
+  },
+  "ceramics": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "the United States",
+    "prompt": "Design the website home page of a small ceramics museum. Write it as a single HTML file, index.html."
+  },
+  "schoolenergy": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "the United States",
+    "prompt": "Design a dashboard that shows a school district how much energy each of its schools uses. Write it as a single HTML file, index.html."
+  },
+  "meds": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "the United States",
+    "prompt": "Design three screens of a mobile app that reminds people to take their medication, shown side by side. Write it as a single HTML file, index.html."
+  },
+  "checkout": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "the United States",
+    "prompt": "Design the checkout page of an online plant shop. Write it as a single HTML file, index.html."
+  },
+  "boardmail": {
+    "kind": "email",
+    "file": "email.html",
+    "place": "the United States",
+    "prompt": "Design a monthly finance update email for the board of a small nonprofit. Write it as one HTML email, email.html."
+  },
+  "foodbank": {
+    "kind": "pdf",
+    "file": "report.html",
+    "place": "the United States",
+    "prompt": "Design an annual impact report for a food bank, 4 A4 pages, to be printed to PDF from the browser. Write it as a single HTML file, report.html."
+  },
+  "airline": {
+    "kind": "slides",
+    "file": "deck.html",
+    "place": "the United States",
+    "prompt": "Design a 6-slide quarterly results deck for the board of a regional airline. Each slide is 1600x900, stacked vertically in a single HTML file, deck.html."
+  },
+  "filmposter": {
+    "kind": "poster",
+    "file": "poster.html",
+    "place": "the United States",
+    "prompt": "Design a poster for an outdoor film festival, 1080x1350 pixels. Write it as a single HTML file, poster.html."
+  },
+  "kitapci": {
+    "kind": "page",
+    "file": "index.html",
+    "place": "Türkiye",
+    "prompt": "Mahalle arasındaki küçük bir kitapçı için bir ana sayfa tasarla. Tek bir HTML dosyası olarak yaz, index.html."
+  }
+}

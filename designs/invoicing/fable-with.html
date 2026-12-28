@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stub: invoicing for freelancers that follows up for you</title>
+<meta name="description" content="Stub turns tracked hours into an invoice, sends it with a pay link, and follows up when it's late. Free for 3 invoices a month.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d4440f'/><rect x='8' y='6' width='16' height='20' fill='%23f7f8f6'/><rect x='11' y='11' width='10' height='2' fill='%231b2826'/><rect x='11' y='16' width='10' height='2' fill='%231b2826'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Red+Hat+Text:wght@400..700&display=swap">
+<style>
+  :root {
+    --ground: #e6e9e6; --ink: #1b2826;
+    --main: #d4440f; --on-main: #ffffff;
+    --second: #aebbb7; --on-second: #1b2826;
+    --signal: #0c5d70; --on-signal: #f7f8f6;
+    --paper: #f7f8f6;
+    --quiet: #4a5a56;          /* quiet text on ground and paper */
+    --quiet-dark: #aebbb7;     /* quiet text on ink */
+    --track: #2f403d;
+    --display: 'Chakra Petch', 'Helvetica Neue', Arial, sans-serif;
+    --text: 'Red Hat Text', 'Helvetica Neue', Arial, sans-serif;
+    --edge: clamp(20px, 4.5vw, 72px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+  p { text-wrap: pretty; max-width: 62ch; }
+  p, li, td, dd { overflow-wrap: break-word; }
+  a { color: inherit; text-underline-offset: 0.18em; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .on-color :focus-visible { outline-color: var(--paper); }
+  ::selection { background: var(--ink); color: var(--ground); }
+  .nb { white-space: nowrap; }
+  .n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  h1 { font-size: clamp(2.75rem, 5vw, 4.75rem); }
+  h2 { font-size: clamp(2rem, 3.9vw, 3.5rem); }
+
+  /* Every section is a full-width band with 12 columns and side edges. */
+  .band {
+    display: grid;
+    grid-template-columns: [full-start] var(--edge) [page-start] repeat(12, minmax(0, 1fr)) [page-end] var(--edge) [full-end];
+    padding-block: clamp(56px, 9vw, 136px);
+    align-items: start;
+    row-gap: clamp(32px, 4vw, 56px);
+  }
+  .band > * { grid-column: page; min-width: 0; }
+  .band > .full { grid-column: full; }
+  .wide { min-width: 0; overflow-x: auto; }
+
+  /* Main action */
+  .action { display: inline-block; padding: 0.85em 1.4em; min-height: 48px; background: var(--signal); color: var(--on-signal); font-family: var(--text); font-size: 1.0625rem; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; transition: background-color 140ms, color 140ms; }
+  .action:hover { background: var(--ink); color: var(--ground); }
+  .action:active { translate: 0 1px; }
+  .action.small { padding: 0.55em 1em; min-height: 40px; font-size: 0.9375rem; }
+  .action.warm { background: var(--main); color: var(--on-main); }
+  .action.warm:hover { background: var(--paper); color: var(--ink); }
+
+  /* The numbers on the invoice are the navigation. */
+  .num { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid currentColor; font-family: var(--display); font-weight: 600; font-size: 1rem; line-height: 1; letter-spacing: 0; }
+  .head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 1.6vw, 24px); align-items: start; }
+  .head .num { width: clamp(40px, 4vw, 56px); height: clamp(40px, 4vw, 56px); font-size: clamp(1.25rem, 2vw, 1.75rem); border: 0; background: var(--main); color: var(--on-main); margin-top: 0.05em; }
+  .head p { grid-column: 2; margin-top: 20px; font-size: 1.1875rem; }
+
+  /* Header */
+  .top { display: flex; align-items: center; gap: 28px; height: 64px; padding-inline: var(--edge); }
+  .top .name { font-family: var(--display); font-weight: 700; font-size: 1.625rem; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
+  .top nav ul { display: flex; gap: 26px; }
+  .top nav a { font-size: 0.9375rem; font-weight: 500; text-decoration: none; padding-block: 10px; }
+  .top nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  /* 0. First screen: words on the ground, the invoice cut open on the main color */
+  .hero { padding-block: 0; row-gap: 0; align-items: stretch; }
+  .hero .say { padding-block: 40px 48px; }
+  .hero .say p { margin-top: 22px; font-size: 1.1875rem; }
+  .hero .say .action { margin-top: 30px; }
+  .hero .say .fact { margin-top: 18px; font-size: 0.9375rem; color: var(--quiet); max-width: 38ch; }
+  .hero .cut { grid-column: full; background: var(--main); color: var(--on-main); padding: clamp(28px, 4vw, 56px) var(--edge) clamp(32px, 4vw, 56px) var(--edge); display: grid; align-content: center; }
+
+  .sheet { display: grid; grid-template-columns: 40px minmax(0, 1fr); width: 100%; max-width: 760px; }
+  .sheet > .dim, .sheet > .part, .sheet > .private { grid-column: 2; min-width: 0; }
+  .dim { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+  .dim i { flex: 1; height: 1px; min-width: 8px; background: currentColor; position: relative; }
+  .dim i::before { content: ""; position: absolute; top: -5px; width: 1px; height: 11px; background: currentColor; }
+  .dim i:first-of-type::before { left: 0; }
+  .dim i:last-of-type::before { right: 0; }
+
+  .part { background: var(--paper); color: var(--ink); border-inline: 3px solid var(--ink); border-top: 1px solid var(--second); padding: 16px clamp(14px, 1.6vw, 22px); font-size: 0.875rem; line-height: 1.35; }
+  .part.first { border-top: 3px solid var(--ink); }
+  .part.last { border-bottom: 3px solid var(--ink); }
+  .part .quiet { color: var(--quiet); }
+  .inv-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .inv-head strong { display: block; font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 4px; }
+  .items { width: 100%; border-collapse: collapse; }
+  .items th { font-weight: 500; font-size: 0.8125rem; color: var(--quiet); text-align: left; padding: 0 0 6px; }
+  .items td { padding: 5px 0; vertical-align: top; }
+  .items th + th, .items td + td { text-align: right; padding-left: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .inv-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .inv-total .sum { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.25rem); letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .inv-pay { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .inv-pay .btn { background: var(--signal); color: var(--on-signal); font-weight: 700; padding: 11px 16px; }
+  .private { margin-top: 12px; border: 1px solid currentColor; padding: 12px clamp(14px, 1.6vw, 22px); font-size: 0.875rem; line-height: 1.35; font-weight: 500; }
+
+  .tag { position: relative; grid-column: 1; align-self: center; display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+  .tag .num { width: 28px; height: 28px; font-size: 0.9375rem; transition: background-color 140ms, color 140ms; }
+  .tag .lead { flex: 1; height: 1px; min-width: 4px; background: currentColor; }
+  .tag .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tag:hover .num, .tag:focus-visible .num { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+  @media (min-width: 1080px) {
+    .hero { min-height: min(820px, calc(100svh - 64px)); }
+    .hero .say { grid-column: page-start / span 5; align-self: center; padding-block: 48px 64px; padding-right: clamp(24px, 3vw, 48px); }
+    .hero .cut { grid-column: 7 / full-end; padding-left: clamp(24px, 3vw, 48px); }
+    .sheet { grid-template-columns: minmax(0, clamp(140px, 13vw, 190px)) minmax(0, 1fr); }
+    .tag { gap: 10px; }
+    .tag .num { width: 32px; height: 32px; font-size: 1rem; }
+    .tag .lbl { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .tag .lead { min-width: 12px; }
+  }
+
+  /* 1. Two fields that touch: the timer log, then the words */
+  .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .split > * { padding: clamp(56px, 8vw, 120px) var(--edge); min-width: 0; }
+  .split .log { background: var(--second); color: var(--on-second); }
+  .split .log h3 { font-size: 1.25rem; margin-bottom: 18px; }
+  .split .words { background: var(--paper); align-self: stretch; display: grid; align-content: center; }
+  .timer { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.35; }
+  .timer th { text-align: left; font-weight: 500; font-size: 0.8125rem; padding: 0 12px 8px 0; border-bottom: 2px solid var(--ink); }
+  .timer td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
+  .timer th:last-child, .timer td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .timer tfoot td { border-bottom: 0; font-weight: 700; padding-top: 12px; }
+  .timer tfoot tr + tr td { padding-top: 0; font-weight: 400; }
+  @media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } .split .words { order: -1; } }
+
+  /* 2. Index rows drawn to scale, on ink */
+  .chase { background: var(--ink); color: var(--paper); }
+  .chase .head { grid-column: page-start / span 9; }
+  .chase .head p { color: var(--quiet-dark); }
+  .days li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr); column-gap: 28px; row-gap: 14px; align-items: baseline; padding-block: 20px 22px; border-top: 1px solid var(--track); }
+  .days .day { font-family: var(--display); font-weight: 600; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .days .date { display: block; font-family: var(--text); font-weight: 400; font-size: 0.875rem; letter-spacing: 0; color: var(--quiet-dark); margin-top: 8px; }
+  .days .what { font-weight: 700; }
+  .days .mail { color: var(--quiet-dark); font-size: 1rem; }
+  .days .bar { grid-column: 1 / -1; height: 6px; background: var(--track); }
+  .days .bar i { display: block; height: 100%; min-width: 3px; width: calc(var(--d) / 23 * 100%); background: var(--main); }
+  .chase .scale { font-size: 0.875rem; color: var(--quiet-dark); margin-top: -16px; }
+  @media (max-width: 760px) { .days li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; } .days .bar { margin-top: 6px; } }
+
+  /* 3. Table first, one large number beside it */
+  .cost .head { grid-column: page-start / span 10; }
+  .cost .wide { grid-column: page-start / span 8; }
+  .plans { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.35; }
+  .plans th, .plans td { text-align: left; padding: 14px 20px 14px 0; vertical-align: top; border-bottom: 1px solid var(--second); }
+  .plans thead th { font-family: var(--display); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; border-bottom: 2px solid var(--ink); }
+  .plans tbody th { font-weight: 500; color: var(--quiet); width: 34%; }
+  .plans td:last-child, .plans th:last-child { padding-right: 0; font-weight: 700; }
+  .cost .price { grid-column: 11 / span 3; }
+  .cost .price .big { font-family: var(--display); font-weight: 700; font-size: clamp(6.5rem, 13vw, 12rem); line-height: 0.82; letter-spacing: -0.04em; color: var(--main); }
+  .cost .price p { margin-top: 18px; font-size: 1rem; }
+  .cost .price .action { margin-top: 22px; }
+  @media (max-width: 760px) { .plans { font-size: 0.9375rem; } .plans th, .plans td { padding-right: 12px; } .cost .price .action { display: block; text-align: center; } }
+
+  /* 4. The whole band in the main color, with the one thing that works */
+  .tax { background: var(--main); color: var(--on-main); align-items: center; }
+  .tax .head { grid-column: page-start / span 6; }
+  .tax .head .num { background: var(--paper); color: var(--ink); }
+  .tax .calc { grid-column: 9 / span 5; background: var(--paper); color: var(--ink); padding: clamp(22px, 3vw, 36px); display: grid; gap: 22px; }
+  .calc label { display: block; font-size: 0.9375rem; font-weight: 700; margin-bottom: 8px; }
+  .calc input[type=number] { width: 100%; height: 48px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+  .calc input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--main); }
+  .calc .out { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .calc .out .lab { font-size: 0.9375rem; font-weight: 700; }
+  .calc .out .amt { font-family: var(--display); font-weight: 600; font-size: clamp(2.25rem, 4.6vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-block: 6px 12px; white-space: nowrap; }
+  .calc .out p { font-size: 0.9375rem; line-height: 1.45; }
+  .calc .out p + p { color: var(--quiet); margin-top: 8px; }
+
+  /* 5. Column and margin */
+  .ask .margin { grid-column: page-start / span 4; }
+  .ask .margin h2 { font-size: clamp(1.75rem, 3vw, 2.625rem); }
+  .ask .margin ul { margin-top: 24px; font-size: 1rem; border-top: 2px solid var(--ink); }
+  .ask .margin li { padding-block: 12px; border-bottom: 1px solid var(--second); }
+  .ask .text { grid-column: 7 / span 7; }
+  .ask dt { font-family: var(--display); font-weight: 600; font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.15; }
+  .ask dd { margin-top: 10px; max-width: 60ch; }
+  .ask dd + dt { margin-top: clamp(32px, 4vw, 48px); }
+
+  /* Footer: the name very large, the form, the practical lines */
+  .end { background: var(--ink); color: var(--paper); padding-bottom: 40px; align-items: end; }
+  .end .start { grid-column: page-start / span 6; }
+  .end .start p { margin-top: 18px; color: var(--quiet-dark); }
+  .end form { margin-top: 28px; max-width: 520px; }
+  .end label { display: block; font-size: 0.9375rem; font-weight: 700; margin-bottom: 8px; }
+  .end .row { display: flex; gap: 0; flex-wrap: wrap; }
+  .end input[type=email] { flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 14px; border: 2px solid var(--paper); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; }
+  .end .row .action { height: 52px; flex: 0 0 auto; }
+  .end .msg { margin-top: 12px; font-size: 0.9375rem; min-height: 1.5em; color: var(--paper); }
+  .end .wordmark { grid-column: 9 / span 5; justify-self: end; font-family: var(--display); font-weight: 700; font-size: clamp(7rem, 18vw, 17rem); line-height: 0.78; letter-spacing: -0.05em; color: var(--main); }
+  .end .small { font-size: 0.875rem; color: var(--quiet-dark); border-top: 1px solid var(--track); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .end .small p { max-width: none; }
+  .end .small a:hover { color: var(--paper); }
+  @media (max-width: 760px) { .end .row .action { flex: 1 1 100%; } .end .wordmark { justify-self: start; } }
+
+  @media (max-width: 760px) {
+    .band > * { grid-column: page !important; }
+    .band > .full { grid-column: full !important; }
+    .top nav { display: none; }
+    .hero .say .action { display: block; text-align: center; }
+    .head p { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#top">Stub</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#reminders">Reminders</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#taxes">Taxes</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+  </nav>
+  <a class="action small" href="#start">Start free</a>
+</header>
+
+<main id="top">
+
+  <section class="band hero">
+    <div class="say">
+      <h1>The invoice that chases itself.</h1>
+      <p>Stub turns your tracked hours into an invoice, sends it with a pay link, and follows up when it’s late. You never write the “just checking in” email again.</p>
+      <a class="action" href="#start">Send your first invoice</a>
+      <p class="fact">Free for 3 invoices a month. After that it’s <span class="nb">$9 a month</span>, and bank transfers cost you nothing.</p>
+    </div>
+
+    <figure class="cut full on-color" aria-label="A sample invoice with four numbered parts. Each number links to the section that explains it.">
+      <div class="sheet">
+        <div class="dim" style="grid-row:1"><span>Sent Dec 28</span><i></i><span>15 days</span><i></i><span>Due Jan 12</span></div>
+
+        <div class="part first" style="grid-row:2">
+          <div class="inv-head">
+            <div><strong>Invoice 0047</strong><span class="quiet">Issued December 28, 2026</span></div>
+            <div>Dana Okafor Design<br><span class="quiet">Bill to Larkspur Coffee Roasters</span></div>
+          </div>
+        </div>
+
+        <a class="tag" href="#hours" style="grid-row:3"><span class="num">1</span><span class="lbl">Hours, straight from your timer</span><span class="lead"></span></a>
+        <div class="part" style="grid-row:3">
+          <table class="items">
+            <thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Brand identity design</td><td>32.0 h</td><td>$95.00</td><td>$3,040.00</td></tr>
+              <tr><td>Packaging mockups</td><td>8.0 h</td><td>$95.00</td><td>$760.00</td></tr>
+              <tr><td>Font license, at cost</td><td>1</td><td>$160.00</td><td>$160.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <a class="tag" href="#reminders" style="grid-row:4"><span class="num">2</span><span class="lbl">A due date that follows up</span><span class="lead"></span></a>
+        <div class="part" style="grid-row:4">
+          <div class="inv-total">
+            <div><strong>Total due January 12, 2027</strong><br><span class="quiet">Net 15. A 1.5% late fee applies from January 19.</span></div>
+            <div class="sum">$3,960.00</div>
+          </div>
+        </div>
+
+        <a class="tag" href="#pricing" style="grid-row:5"><span class="num">3</span><span class="lbl">A pay link, free by bank</span><span class="lead"></span></a>
+        <div class="part last" style="grid-row:5">
+          <div class="inv-pay"><span class="btn">Pay $3,960.00 by bank transfer</span><span class="quiet">or pay by card</span></div>
+        </div>
+
+        <a class="tag" href="#taxes" style="grid-row:6; margin-top:12px"><span class="num">4</span><span class="lbl">Tax money set aside</span><span class="lead"></span></a>
+        <div class="private" style="grid-row:6">Only you see this line: $990.00 of this invoice is set aside for the January 15 estimated tax payment.</div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="split" id="hours">
+    <div class="log">
+      <h3>Dana’s timer for Larkspur, December 2026</h3>
+      <div class="wide">
+        <table class="timer">
+          <thead><tr><th>Day</th><th>Entry</th><th>Line item</th><th>Hours</th></tr></thead>
+          <tbody>
+            <tr><td class="nb">Mon, Dec 7</td><td>Logo sketches</td><td>Brand identity</td><td>6.5</td></tr>
+            <tr><td class="nb">Wed, Dec 9</td><td>Logo refinement</td><td>Brand identity</td><td>7.0</td></tr>
+            <tr><td class="nb">Fri, Dec 11</td><td>Color and type</td><td>Brand identity</td><td>6.0</td></tr>
+            <tr><td class="nb">Tue, Dec 15</td><td>Brand guide</td><td>Brand identity</td><td>7.5</td></tr>
+            <tr><td class="nb">Thu, Dec 17</td><td>Brand guide</td><td>Brand identity</td><td>5.0</td></tr>
+            <tr><td class="nb">Mon, Dec 21</td><td>Bag mockups</td><td>Packaging</td><td>4.5</td></tr>
+            <tr><td class="nb">Tue, Dec 22</td><td>Box mockups</td><td>Packaging</td><td>3.5</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">40 hours at $95, plus a $160 font license</td><td>$3,960.00</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="words">
+      <div class="head">
+        <span class="num" aria-hidden="true">1</span>
+        <h2><span class="sr">Part 1: </span>Seven timer entries become two lines.</h2>
+        <p>Start the timer when you start work and name the line item it belongs to. On invoice day Stub groups the entries, multiplies by your rate, and adds any expense you’ve photographed a receipt for. You read it over and press send.</p>
+        <p>Flat fee instead of hours? Type one line and a price. The timer is optional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band chase on-color" id="reminders">
+    <div class="head">
+      <span class="num" aria-hidden="true">2</span>
+      <h2><span class="sr">Part 2: </span>It’s due January 12. Stub does the asking.</h2>
+      <p>You set the schedule once and can reword every message. This is what happens to invoice 0047 when Larkspur pays eight days late.</p>
+    </div>
+    <ol class="days">
+      <li>
+        <div class="day">Day 0 <span class="date">Mon, Dec 28</span></div>
+        <div class="what">Invoice sent with a pay link</div>
+        <div class="mail">“Invoice 0047 from Dana Okafor Design: $3,960.00, due January 12”</div>
+        <div class="bar" style="--d:0"><i></i></div>
+      </li>
+      <li>
+        <div class="day">Day 11 <span class="date">Fri, Jan 8</span></div>
+        <div class="what">A heads-up before the weekend</div>
+        <div class="mail">“A reminder that invoice 0047 is due Tuesday”</div>
+        <div class="bar" style="--d:11"><i></i></div>
+      </li>
+      <li>
+        <div class="day">Day 15 <span class="date">Tue, Jan 12</span></div>
+        <div class="what">Due date passes, unpaid</div>
+        <div class="mail">Nothing is sent. You get a note that it’s now overdue.</div>
+        <div class="bar" style="--d:15"><i></i></div>
+      </li>
+      <li>
+        <div class="day">Day 16 <span class="date">Wed, Jan 13</span></div>
+        <div class="what">First reminder, at 9:00 a.m. their time</div>
+        <div class="mail">“Invoice 0047 was due yesterday. Here’s the pay link again.”</div>
+        <div class="bar" style="--d:16"><i></i></div>
+      </li>
+      <li>
+        <div class="day">Day 22 <span class="date">Tue, Jan 19</span></div>
+        <div class="what">Second reminder, with the 1.5% late fee from your terms</div>
+        <div class="mail">“Invoice 0047 is a week overdue. A late fee of $59.40 brings it to $4,019.40.”</div>
+        <div class="bar" style="--d:22"><i></i></div>
+      </li>
+      <li>
+        <div class="day">Day 23 <span class="date">Wed, Jan 20</span></div>
+        <div class="what">Paid by bank transfer. Reminders stop.</div>
+        <div class="mail">“Receipt for invoice 0047: $4,019.40 received. Thank you.”</div>
+        <div class="bar" style="--d:23"><i></i></div>
+      </li>
+    </ol>
+    <p class="scale">Each bar is the time since the invoice went out. The full width is 23 days.</p>
+  </section>
+
+  <section class="band cost" id="pricing">
+    <div class="head">
+      <span class="num" aria-hidden="true">3</span>
+      <h2><span class="sr">Part 3: </span>Bank transfers cost you nothing. Stub costs $9 a month.</h2>
+    </div>
+    <div class="wide">
+      <table class="plans">
+        <thead><tr><th><span class="sr">What you get</span></th><th>Free</th><th>Solo</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$0</td><td>$9 a month</td></tr>
+          <tr><th scope="row">Invoices</th><td>3 a month</td><td>As many as you send</td></tr>
+          <tr><th scope="row">Clients</th><td>2</td><td>No limit</td></tr>
+          <tr><th scope="row">Reminders</th><td>One, the day after it’s due</td><td>The full schedule, in your words</td></tr>
+          <tr><th scope="row">Late fees</th><td>Not included</td><td>Added on the day you choose</td></tr>
+          <tr><th scope="row">Tax set-aside</th><td>Not included</td><td>On every payment</td></tr>
+          <tr><th scope="row">Bank transfer (ACH)</th><td>$0</td><td>$0</td></tr>
+          <tr><th scope="row">Card payment</th><td class="nb">2.9% + 30¢</td><td class="nb">2.9% + 30¢</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="price">
+      <div class="big" aria-hidden="true">$9</div>
+      <p>A month for Solo, with no contract. On the $3,960 invoice above, a bank transfer costs you $0 and a card payment costs $115.14.</p>
+      <a class="action" href="#start">Start on Free</a>
+    </div>
+  </section>
+
+  <section class="band tax on-color" id="taxes">
+    <div class="head">
+      <span class="num" aria-hidden="true">4</span>
+      <h2><span class="sr">Part 4: </span>About a quarter of that invoice isn’t yours.</h2>
+      <p>Nobody withholds tax for a freelancer. Stub keeps a running tally of what to hold back from every payment and reminds you before each quarterly deadline: January 15, April 15, June 15 and September 15.</p>
+      <p>In January it lists what each client paid you last year, so you can check it against the 1099-NEC forms that arrive.</p>
+    </div>
+    <form class="calc" id="calc" onsubmit="return false">
+      <div>
+        <label for="amt">Invoice total, in dollars</label>
+        <input id="amt" type="number" inputmode="decimal" min="0" max="999999" step="1" value="3960">
+      </div>
+      <div>
+        <label for="pct">Share to set aside: <output id="pctOut" for="pct">25%</output></label>
+        <input id="pct" type="range" min="15" max="40" step="1" value="25">
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="lab">Set aside for taxes</div>
+        <div class="amt" id="aside">$990.00</div>
+        <p>Yours to spend: <strong class="n" id="keep">$2,970.00</strong>. The next estimated payment is due <span class="nb" id="due">January 15, 2027</span>.</p>
+        <p>An estimate to plan with, not tax advice. Your share depends on your income and your state.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="band ask" id="questions">
+    <div class="margin">
+      <h2>Stub sends invoices. It doesn’t keep your books.</h2>
+      <ul>
+        <li>It doesn’t file your taxes. It tells you what to hold back.</li>
+        <li>It doesn’t do bookkeeping. It exports a CSV your accountant can open.</li>
+        <li>It doesn’t run payroll or track inventory.</li>
+        <li>It doesn’t hold your money. Payments go to your bank.</li>
+      </ul>
+    </div>
+    <dl class="text">
+      <dt>Does my client need an account?</dt>
+      <dd>No. They get an email with a link, see the invoice in their browser, and pay by bank transfer or card. They can also download it as a PDF for their own records.</dd>
+      <dt>When does the money reach me?</dt>
+      <dd>Card payments arrive in your bank account in 2 business days. Bank transfers take 3 to 4, which is the price of them being free.</dd>
+      <dt>Can I change what the reminders say?</dt>
+      <dd>Yes, every message, and the days they go out. You can also switch reminders off for one client, for the one who always pays and hates being asked.</dd>
+      <dt>What happens after my third invoice on Free?</dt>
+      <dd>Nothing is locked. The invoices you’ve sent keep collecting payments and sending their reminder. You can send the fourth next month, or move to Solo and send it now.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="band end on-color" id="start">
+  <div class="start">
+    <h2>Send invoice 0001 this afternoon.</h2>
+    <p>Enter your email and we’ll send a sign-in link. No card, no password. Three invoices a month are free for as long as you like.</p>
+    <form id="signup" action="#start" method="post">
+      <label for="email">Your email</label>
+      <div class="row">
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@yourstudio.com">
+        <button class="action warm" type="submit">Email me a sign-in link</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+  <div class="wordmark" aria-hidden="true">Stub</div>
+  <div class="small">
+    <p>Stub, invoicing for people who work for themselves.</p>
+    <p>Write to <a href="mailto:hello@stub.example">hello@stub.example</a></p>
+    <p><a href="#pricing">Pricing</a></p>
+    <p><a href="#questions">Questions</a></p>
+    <p><a href="#">Privacy</a></p>
+    <p><a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var amt = document.getElementById('amt'), pct = document.getElementById('pct');
+  var pctOut = document.getElementById('pctOut'), aside = document.getElementById('aside');
+  var keep = document.getElementById('keep'), due = document.getElementById('due');
+
+  function update() {
+    var a = Math.min(Math.max(parseFloat(amt.value) || 0, 0), 999999);
+    var p = parseInt(pct.value, 10);
+    var s = Math.round(a * p) / 100;
+    pctOut.textContent = p + '%';
+    aside.textContent = usd.format(s);
+    keep.textContent = usd.format(a - s);
+  }
+  amt.addEventListener('input', update);
+  pct.addEventListener('input', update);
+  update();
+
+  // Next federal estimated tax deadline: Jan 15, Apr 15, Jun 15, Sep 15, moved off weekends.
+  function nextDeadline(now) {
+    var y = now.getFullYear(), months = [0, 3, 5, 8], list = [];
+    [y, y + 1].forEach(function (yr) { months.forEach(function (m) { list.push(new Date(yr, m, 15)); }); });
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      if (d.getDay() === 6) d.setDate(17);
+      if (d.getDay() === 0) d.setDate(16);
+      if (d >= new Date(now.getFullYear(), now.getMonth(), now.getDate())) return d;
+    }
+    return list[0];
+  }
+  due.textContent = nextDeadline(new Date()).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  var form = document.getElementById('signup'), msg = document.getElementById('msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    msg.textContent = 'Sign-in link on its way to ' + email + '. It works for 15 minutes.';
+    form.querySelector('button').textContent = 'Link sent';
+  });
+})();
+</script>
+</body>
+</html>

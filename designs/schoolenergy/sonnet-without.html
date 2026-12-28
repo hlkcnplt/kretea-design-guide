@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Energy Dashboard</title>
+<style>
+  :root{--bg:#f4f6f5;--card:#fff;--ink:#17252a;--muted:#5b6b70;--line:#dde4e2;--elec:#1f6f8b;--gas:#d9822b;--bad:#b23a2e;--good:#26734d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1150px;margin:auto;padding:24px 16px 48px}
+  h1{margin:0;font-size:1.7rem} h2{margin:0 0 12px;font-size:1.05rem}
+  .sub,.note{color:var(--muted)} .note{font-size:.85rem}
+  .banner{background:#fff4d6;border:1px solid #e6c766;border-radius:8px;padding:10px 14px;margin:14px 0}
+  .controls{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+  select,button{font:inherit;color:inherit}
+  select,.btn{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;min-width:0}
+  .grid .card{margin:0}
+  .kpi b{display:block;font-size:1.65rem;margin:4px 0}
+  .up{color:var(--bad)} .down{color:var(--good)}
+  .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:14px}
+  .row{display:grid;grid-template-columns:150px 1fr 82px;gap:8px;align-items:center;width:100%;border:0;background:none;padding:4px 6px;border-radius:6px;cursor:pointer;text-align:left}
+  .row:hover{background:#eef3f2} .row[aria-pressed=true]{background:#dcebe8;font-weight:600}
+  .bar{display:flex;height:14px} .bar i{display:block;height:100%}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .key span{margin-right:14px;font-size:.85rem}
+  .key i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px}
+  svg{width:100%;height:auto;display:block} svg text{font-size:11px;fill:var(--muted)}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;white-space:nowrap}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th button{border:0;background:none;padding:0;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>School Energy Dashboard</h1>
+  <div class="sub">Electricity and natural gas by school, December 2025 – November 2026, compared with the 12 months before</div>
+  <div class="banner"><strong>Sample data.</strong> The schools, usage figures and utility rates here are invented to show the design. Do not use them for decisions.</div>
+
+  <div class="controls">
+    <label>School level <select id="level"><option>All</option><option>Elementary</option><option>Middle</option><option>High</option></select></label>
+    <label>Compare schools by <select id="metric">
+      <option value="eui">Energy per square foot (kBtu/sq ft)</option>
+      <option value="total">Total energy (MMBtu)</option>
+      <option value="cost">Estimated cost ($)</option>
+      <option value="perStudent">Cost per student ($)</option>
+    </select></label>
+  </div>
+
+  <section class="grid" id="kpis" aria-live="polite"></section>
+
+  <div class="two">
+    <section class="card">
+      <h2>School ranking</h2>
+      <div class="key"><span><i style="background:var(--elec)"></i>Electricity</span><span><i style="background:var(--gas)"></i>Natural gas</span></div>
+      <div id="ranking"></div>
+      <div class="note">Select a school to see its monthly use. Bar colors show each fuel's share of the selected measure.</div>
+    </section>
+    <section class="card">
+      <h2 id="detailTitle"></h2>
+      <p id="detailText"></p>
+      <div class="key"><span><i style="background:var(--elec)"></i>Electricity</span><span><i style="background:var(--gas)"></i>Natural gas</span><span><i style="background:var(--ink);height:3px"></i>Total, prior year</span></div>
+      <div id="chart"></div>
+      <div class="note">Monthly energy in MMBtu. Hover over a bar for exact values.</div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>All figures</h2>
+    <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+    <p><button class="btn" id="csv">Download CSV</button></p>
+  </section>
+
+  <p class="note">1 kWh = 3.412 kBtu; 1 therm = 100 kBtu; 1 MMBtu = 1,000 kBtu. Cost assumes $0.13 per kWh and $1.10 per therm, with no demand charges or fees. Figures are not adjusted for weather, so a colder winter or hotter summer can change use without any change in how a building is run.</p>
+</main>
+
+<script>
+const RATE={kwh:0.13,therm:1.10};
+const MONTHS=["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+
+/* SAMPLE DATA. To use real data, replace SCHOOLS so each school has
+   name, level, sqft, students, and 12-value arrays (Dec to Nov):
+   kwh, therms, prevKwh, prevTherms. */
+const eShape=[.079,.082,.078,.081,.080,.087,.078,.070,.093,.100,.090,.082];
+const gShape=[.170,.200,.175,.125,.070,.030,.010,.008,.008,.020,.064,.120];
+// name, level, sq ft, students, kWh/sq ft, therms/sq ft, change in electricity, change in gas
+const SCHOOLS=[
+ ["Alder Creek Elementary","Elementary",58000,465,8.1,.27,-.04,-.02],
+ ["Birchwood Elementary","Elementary",49000,390,11.4,.41,.09,.12],
+ ["Cedar Hill Elementary","Elementary",62000,520,7.2,.22,-.11,-.08],
+ ["Dogwood Elementary","Elementary",54000,430,9.0,.30,.01,.03],
+ ["Elm Park Elementary","Elementary",46000,355,8.6,.36,-.02,.05],
+ ["Foxglove Middle","Middle",112000,810,9.3,.26,.02,-.01],
+ ["Granite Ridge Middle","Middle",98000,690,12.1,.33,.07,.02],
+ ["Hawthorn Middle","Middle",105000,760,8.0,.24,-.06,-.05],
+ ["Ironwood High","High",236000,1640,11.8,.29,-.03,.01],
+ ["Juniper Valley High","High",198000,1280,10.2,.34,.04,.06]
+].map(([name,level,sqft,students,e,g,de,dg])=>{
+  const kwh=eShape.map(s=>Math.round(sqft*e*s)), therms=gShape.map(s=>Math.round(sqft*g*s));
+  return {name,level,sqft,students,kwh,therms,
+    prevKwh:kwh.map(v=>Math.round(v/(1+de))),prevTherms:therms.map(v=>Math.round(v/(1+dg)))};
+});
+
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+function stats(s){
+  const kwh=sum(s.kwh), therms=sum(s.therms);
+  const eb=kwh*3.412, gb=therms*100;
+  const prev=sum(s.prevKwh)*3.412+sum(s.prevTherms)*100;
+  const ec=kwh*RATE.kwh, gc=therms*RATE.therm;
+  return {...s,kwhT:kwh,thermsT:therms,eb,gb,prev,ec,gc,
+    eui:(eb+gb)/s.sqft,total:(eb+gb)/1000,cost:ec+gc,perStudent:(ec+gc)/s.students,
+    change:((eb+gb)/prev-1)*100};
+}
+const ALL=SCHOOLS.map(stats);
+const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const MED=median(ALL.map(s=>s.eui));
+const changeHTML=c=>`<span class="${c>0?"up":"down"}">${c>0?"▲ up":"▼ down"} ${fmt(Math.abs(c),1)}%</span>`;
+const $=id=>document.getElementById(id);
+let selected=null, sortKey="eui", sortDir=-1;
+
+function parts(s,m){
+  const div={eui:s.sqft,total:1000};
+  if(m==="cost") return [s.ec,s.gc];
+  if(m==="perStudent") return [s.ec/s.students,s.gc/s.students];
+  return [s.eb/div[m],s.gb/div[m]];
+}
+const label=(v,m)=>m==="cost"||m==="perStudent"?"$"+fmt(v):fmt(v,m==="eui"?1:0);
+
+function render(){
+  const level=$("level").value, m=$("metric").value;
+  const list=ALL.filter(s=>level==="All"||s.level===level);
+  const ranked=[...list].sort((a,b)=>b[m]-a[m]);
+  if(!list.some(s=>s.name===selected)) selected=ranked[0].name;
+
+  const tot=k=>sum(list.map(s=>s[k]));
+  const change=((tot("eb")+tot("gb"))/tot("prev")-1)*100;
+  const top=[...list].sort((a,b)=>b.eui-a.eui)[0];
+  $("kpis").innerHTML=[
+    ["Total energy",fmt(tot("total"))+" MMBtu",changeHTML(change)+" from prior year"],
+    ["Estimated cost","$"+fmt(tot("cost")),"$"+fmt(tot("cost")/tot("students"))+" per student"],
+    ["Energy per square foot",fmt((tot("eb")+tot("gb"))/tot("sqft"),1)+" kBtu",`${list.length} schools, ${fmt(tot("sqft"))} sq ft`],
+    ["Highest use per square foot",top.name,fmt(top.eui,1)+" kBtu/sq ft"]
+  ].map(([a,b,c])=>`<div class="card kpi">${a}<b>${b}</b><span class="note">${c}</span></div>`).join("");
+
+  const max=Math.max(...list.map(s=>s[m]));
+  $("ranking").innerHTML=ranked.map(s=>{
+    const [e,g]=parts(s,m);
+    return `<button class="row" data-name="${s.name}" aria-pressed="${s.name===selected}">
+      <span>${s.name}</span><span class="bar"><i style="width:${e/max*100}%;background:var(--elec)"></i><i style="width:${g/max*100}%;background:var(--gas)"></i></span>
+      <span class="num">${label(s[m],m)}</span></button>`;
+  }).join("");
+
+  detail(ALL.find(s=>s.name===selected));
+  table(list);
+}
+
+function detail(s){
+  $("detailTitle").textContent=s.name;
+  const gap=(s.eui/MED-1)*100;
+  $("detailText").innerHTML=`${fmt(s.eui,1)} kBtu per sq ft, ${Math.abs(gap)<.5?"about equal to":fmt(Math.abs(gap))+"% "+(gap>0?"above":"below")} the district median of ${fmt(MED,1)}. Total energy is ${changeHTML(s.change)} from the prior year.`;
+  const E=s.kwh.map(v=>v*3.412/1000), G=s.therms.map(v=>v/10);
+  const P=s.prevKwh.map((v,i)=>v*3.412/1000+s.prevTherms[i]/10);
+  const max=Math.max(...P,...E.map((v,i)=>v+G[i]))*1.08;
+  const W=520,H=270,L=44,B=22,T=8,step=(W-L)/12,y=v=>H-B-v/max*(H-B-T);
+  let out="";
+  for(let i=0;i<=4;i++){const v=max*i/4;out+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  MONTHS.forEach((mo,i)=>{
+    const x=L+i*step+6,w=step-12;
+    out+=`<g><title>${mo}: electricity ${fmt(E[i])}, gas ${fmt(G[i])}, prior-year total ${fmt(P[i])} MMBtu</title>
+      <rect x="${x}" y="${y(E[i])}" width="${w}" height="${y(0)-y(E[i])}" fill="var(--elec)"/>
+      <rect x="${x}" y="${y(E[i]+G[i])}" width="${w}" height="${y(0)-y(G[i])}" fill="var(--gas)"/>
+      <line x1="${x-3}" x2="${x+w+3}" y1="${y(P[i])}" y2="${y(P[i])}" stroke="var(--ink)" stroke-width="2.5"/></g>
+      <text x="${x+w/2}" y="${H-6}" text-anchor="middle">${mo}</text>`;
+  });
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly energy use for ${s.name}">${out}</svg>`;
+}
+
+const COLS=[["name","School"],["sqft","Sq ft"],["students","Students"],["kwhT","Electricity (kWh)"],["thermsT","Gas (therms)"],["eui","kBtu/sq ft"],["cost","Est. cost"],["perStudent","Cost/student"],["change","Change"]];
+function sorted(list){
+  return [...list].sort((a,b)=>sortDir*(sortKey==="name"?a.name.localeCompare(b.name):a[sortKey]-b[sortKey]));
+}
+function table(list){
+  $("head").innerHTML=COLS.map(([k,t])=>`<th scope="col" aria-sort="${k===sortKey?(sortDir>0?"ascending":"descending"):"none"}"><button data-key="${k}">${t}${k===sortKey?(sortDir>0?" ↑":" ↓"):""}</button></th>`).join("");
+  $("body").innerHTML=sorted(list).map(s=>`<tr><td>${s.name}</td><td>${fmt(s.sqft)}</td><td>${fmt(s.students)}</td><td>${fmt(s.kwhT)}</td><td>${fmt(s.thermsT)}</td><td>${fmt(s.eui,1)}</td><td>$${fmt(s.cost)}</td><td>$${fmt(s.perStudent)}</td><td>${changeHTML(s.change)}</td></tr>`).join("");
+}
+
+$("level").onchange=$("metric").onchange=render;
+$("ranking").onclick=e=>{const b=e.target.closest("button");if(!b)return;selected=b.dataset.name;render();document.querySelector('.row[aria-pressed=true]').focus()};
+$("head").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.key;sortDir=k===sortKey?-sortDir:(k==="name"?1:-1);sortKey=k;render();document.querySelector(`[data-key="${k}"]`).focus()};
+$("csv").onclick=()=>{
+  const level=$("level").value;
+  const rows=sorted(ALL.filter(s=>level==="All"||s.level===level)).map(s=>COLS.map(([k])=>k==="name"?`"${s.name.replace(/"/g,'""')}"`:Math.round(s[k]*10)/10).join(","));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([[COLS.map(c=>c[1]).join(","),...rows].join("\n")],{type:"text/csv"}));
+  a.download="school-energy-sample.csv";a.click();URL.revokeObjectURL(a.href);
+};
+render();
+</script>
+</body>
+</html>

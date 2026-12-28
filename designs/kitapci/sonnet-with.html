@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köşe Rafı Kitabevi: mahallenin kitapçısı</title>
+<meta name="description" content="Rafta olmayan kitabı iki iş gününde getiren mahalle kitapçısı. Haftanın rafı, okuma grubu ve çalışma saatleri.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f2b632'/><path fill='%2323408e' d='M5 5h7v23H5z'/><path fill='%23b53019' d='M13 9h6v19h-6z'/><path fill='%231d1a3a' d='M20 7l6-1 3 22-6 1z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:opsz,wght@7..72,400..800&display=swap">
+<style>
+:root {
+  --ground: #f2b632; --ink: #1d1a3a; --main: #23408e; --cream: #f7f1df; --signal: #b53019;
+  --display: 'Literata', 'Palatino Linotype', Palatino, Georgia, serif;
+  --text: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --edge: clamp(20px, 5vw, 80px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, ul, dl, dd, figure, address { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7.4vw, 7.25rem); font-weight: 800; line-height: .98; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.75rem); font-weight: 700; }
+h3 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; }
+p { text-wrap: pretty; max-width: 60ch; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.nowrap { white-space: nowrap; }
+
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 12px var(--edge); border-bottom: 2px solid var(--ink); }
+.brand { font: 800 1.35rem var(--display); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+header a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.hero { padding: clamp(32px, 5vw, 72px) var(--edge) 0; }
+.hero h1 { max-width: 15ch; }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: 24px; }
+.intro p { font-size: 1.25rem; max-width: 42ch; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 28px; background: var(--ink); color: var(--cream); font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--signal); color: #fff; }
+.button:active { translate: 0 1px; }
+.status { margin-top: 8px; font-weight: 700; }
+
+/* Raf: her sırt aşağıdaki listeye gider */
+.shelf { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: clamp(2px, .5vw, 7px); height: clamp(330px, 42vw, 500px); margin-top: 40px; border-bottom: 18px solid var(--ink); }
+.spine { flex: var(--w) 1 0; min-width: 0; height: var(--h); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--c); color: var(--t, var(--cream)); text-decoration: none; border-radius: 4px 4px 0 0; transition: translate .18s; }
+.spine::before, .spine::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; border-block: 2px solid currentColor; }
+.spine::before { top: 14px; }
+.spine::after { bottom: 14px; }
+a.spine:hover, a.spine:focus-visible { translate: 0 -14px; outline-color: var(--ink); }
+.spine span { writing-mode: vertical-rl; white-space: nowrap; font: 700 clamp(.8rem, 1.7vw, 1.45rem)/1 var(--display); }
+.lean { flex: 1.4 1 0; height: 68%; transform: rotate(-9deg); transform-origin: bottom left; margin-left: clamp(30px, 4vw, 56px); background: var(--cream); border: 3px solid var(--ink); border-bottom: 0; }
+
+section.band { padding: clamp(56px, 8vw, 120px) var(--edge); }
+.books { background: var(--cream); }
+.books > p { margin: 12px 0 36px; }
+.books li { display: grid; grid-template-columns: 14px minmax(0, 5fr) minmax(0, 6fr) 6rem; gap: 8px 28px; align-items: center; padding-block: 20px; border-top: 2px solid var(--ink); scroll-margin-top: 16px; }
+.books li:target { background: var(--ground); box-shadow: 0 0 0 12px var(--ground); }
+.books li i { align-self: stretch; background: var(--c); }
+.author { display: block; }
+.price { text-align: right; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.order { background: var(--main); color: var(--cream); }
+.order h2 { max-width: 18ch; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 48px 40px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--cream); padding: 20px 32px 0 0; }
+.steps li::before { content: counter(s); display: block; font: 800 clamp(4rem, 9vw, 8rem)/1 var(--display); color: var(--ground); margin-bottom: 12px; }
+.order .button { background: var(--ground); color: var(--ink); }
+.order .button:hover { background: var(--cream); }
+
+.week { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px 64px; }
+.week h2 + p { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding-bottom: 12px; }
+th, td { padding: 18px 16px 18px 0; border-top: 2px solid var(--ink); vertical-align: top; }
+th { font: 700 1.35rem/1.3 var(--display); }
+td strong { display: block; }
+.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ink); color: var(--cream); }
+.visit > div { padding: clamp(48px, 6vw, 96px) var(--edge); }
+.visit address { font-style: normal; font-size: 1.25rem; margin-block: 20px 32px; }
+.visit dl { display: grid; grid-template-columns: 1fr auto; font-variant-numeric: tabular-nums; }
+.visit dt, .visit dd { padding-block: 12px; border-top: 1px solid var(--cream); }
+.visit dd { text-align: right; white-space: nowrap; }
+.visit svg { display: block; width: 100%; height: 100%; min-height: 340px; }
+
+footer { padding: 48px var(--edge) 32px; }
+footer .big { font: 800 clamp(3rem, 12.5vw, 12rem)/1 var(--display); letter-spacing: -.04em; }
+footer p + p { margin-top: 20px; }
+
+@media (max-width: 760px) {
+  .intro .button, .order .button { width: 100%; }
+  .intro > div { width: 100%; }
+  .lean, .filler { display: none; }
+  .spine::before, .spine::after { display: none; }
+  .books li { grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 14px; }
+  .books li i { grid-row: 1 / span 2; grid-column: 1; }
+  .books li > p:not(.price) { grid-column: 2 / -1; grid-row: 2; }
+  .books li > div { grid-column: 2; grid-row: 1; }
+  .books .price { grid-column: 3; grid-row: 1; }
+  .steps, .week, .visit { grid-template-columns: minmax(0, 1fr); }
+  .steps { gap: 40px; }
+  th, td { display: block; padding: 0; border: 0; }
+  tr { display: block; padding-block: 18px; border-top: 2px solid var(--ink); }
+  table, tbody, caption { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .spine { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Köşe Rafı</a>
+  <nav aria-label="Sayfa bölümleri">
+    <a href="#raf">Haftanın rafı</a>
+    <a href="#siparis">Sipariş</a>
+    <a href="#hafta">Etkinlikler</a>
+    <a href="#ugra">Adres</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="baslik">
+    <h1 id="baslik">Rafta yoksa iki günde getiririz.</h1>
+    <div class="intro">
+      <p>Köşe Rafı, Çınar Sokak’taki mahalle kitapçınız. Adını söyleyin, kitabı ayıralım, geçerken alın.</p>
+      <div>
+        <a class="button" href="#siparis">Kitap sipariş et</a>
+        <p class="status" id="durum">Pazartesiden cumartesiye <span class="nowrap">10.00–20.00</span> açığız.</p>
+      </div>
+    </div>
+    <nav class="shelf" aria-label="Haftanın rafındaki kitaplar">
+      <a class="spine" href="#madonna" style="--c:#b53019;--w:2;--h:82%"><span>Kürk Mantolu Madonna</span></a>
+      <a class="spine" href="#enstitu" style="--c:#23408e;--w:3;--h:96%"><span>Saatleri Ayarlama Enstitüsü</span></a>
+      <a class="spine" href="#semaver" style="--c:#f7f1df;--t:#1d1a3a;--w:1.6;--h:70%"><span>Semaver</span></a>
+      <a class="spine" href="#tutunamayanlar" style="--c:#1d1a3a;--w:3.8;--h:91%"><span>Tutunamayanlar</span></a>
+      <a class="spine" href="#aylak" style="--c:#1f5c45;--w:2;--h:76%"><span>Aylak Adam</span></a>
+      <a class="spine" href="#memed" style="--c:#6b2d5c;--w:3.2;--h:87%"><span>İnce Memed</span></a>
+      <a class="spine" href="#arsiz" style="--c:#12606b;--w:2.3;--h:93%"><span>Sevgili Arsız Ölüm</span></a>
+      <a class="spine" href="#prens" style="--c:#f3a99c;--t:#1d1a3a;--w:1.7;--h:66%"><span>Küçük Prens</span></a>
+      <div class="spine filler" style="--c:#23408e;--w:1.2;--h:79%" aria-hidden="true"></div>
+      <div class="spine filler" style="--c:#b53019;--w:1.8;--h:73%" aria-hidden="true"></div>
+      <div class="lean" aria-hidden="true"></div>
+    </nav>
+  </section>
+
+  <section class="band books" id="raf">
+    <h2>Bu hafta rafta sekiz kitap</h2>
+    <p>Yeni yıla girerken hediye etmeyi sevdiklerimiz. Hepsi dükkânda, paketlemesi ücretsiz.</p>
+    <ol>
+      <li id="madonna" style="--c:#b53019"><i></i><div><h3>Kürk Mantolu Madonna</h3><span class="author">Sabahattin Ali</span></div><p>Sessiz bir memurun defterinden Berlin’de yaşanmış bir aşk çıkar.</p><p class="price">180 TL</p></li>
+      <li id="enstitu" style="--c:#23408e"><i></i><div><h3>Saatleri Ayarlama Enstitüsü</h3><span class="author">Ahmet Hamdi Tanpınar</span></div><p>Hayri İrdal’ın anlattıklarıyla, hem güldüren hem düşündüren bir kurum hikâyesi.</p><p class="price">320 TL</p></li>
+      <li id="semaver" style="--c:#8a7b4f"><i></i><div><h3>Semaver</h3><span class="author">Sait Faik Abasıyanık</span></div><p>Yazarın ilk öykü kitabı. Vapurda, otobüste birer birer okunur.</p><p class="price">150 TL</p></li>
+      <li id="tutunamayanlar" style="--c:#1d1a3a"><i></i><div><h3>Tutunamayanlar</h3><span class="author">Oğuz Atay</span></div><p>Turgut, arkadaşı Selim’in izini sürer. Uzun kış akşamları için.</p><p class="price">450 TL</p></li>
+      <li id="aylak" style="--c:#1f5c45"><i></i><div><h3>Aylak Adam</h3><span class="author">Yusuf Atılgan</span></div><p>C., İstanbul sokaklarında aradığı insanı bir türlü bulamaz.</p><p class="price">210 TL</p></li>
+      <li id="memed" style="--c:#6b2d5c"><i></i><div><h3>İnce Memed</h3><span class="author">Yaşar Kemal</span></div><p>Çukurova’da ağanın zulmüne karşı dağa çıkan bir genç.</p><p class="price">380 TL</p></li>
+      <li id="arsiz" style="--c:#12606b"><i></i><div><h3>Sevgili Arsız Ölüm</h3><span class="author">Latife Tekin</span></div><p>Köyden kente göçen bir aile ve evin inatçı kızı Dirmit.</p><p class="price">260 TL</p></li>
+      <li id="prens" style="--c:#d9685a"><i></i><div><h3>Küçük Prens</h3><span class="author">Antoine de Saint-Exupéry</span></div><p>Çölde bir pilot, küçük bir gezegenden gelen bir çocuk.</p><p class="price">120 TL</p></li>
+    </ol>
+  </section>
+
+  <section class="band order" id="siparis">
+    <h2>Aradığınız kitap için bir telefon yeter</h2>
+    <ol class="steps">
+      <li><h3>Adını söyleyin</h3><p>Arayın ya da uğrayın. Kitabın adı yetmezse yazarından, konusundan birlikte buluruz.</p></li>
+      <li><h3>Biz getirtelim</h3><p>Hafta içi <span class="nowrap">16.00’ya</span> kadar verilen siparişler çoğunlukla iki iş gününde gelir. Baskısı tükenmişse hemen haber veririz.</p></li>
+      <li><h3>Geçerken alın</h3><p>Mesaj atarız, kitabınız kasada yedi gün bekler. Ödemeyi alırken yaparsınız.</p></li>
+    </ol>
+    <a class="button" href="tel:+902120000000">Sipariş için arayın: 0212 000 00 00</a>
+  </section>
+
+  <section class="band week" id="hafta">
+    <div>
+      <h2>Dükkânda her hafta</h2>
+      <p>Katılım ücretsiz. Sandalye sayımız on iki, bu yüzden önceden haber verin.</p>
+    </div>
+    <table>
+      <caption>31 Aralık Perşembe <span class="nowrap">18.00’de</span> kapatıyoruz, 1 Ocak Cuma kapalıyız. Bu haftanın cuma buluşması 8 Ocak’a kaldı.</caption>
+      <tbody>
+        <tr><th scope="row">Çarşamba</th><td class="time">17.00–18.00</td><td><strong>Çocuklarla masal saati</strong>4–8 yaş, bir büyükle birlikte.</td></tr>
+        <tr><th scope="row">Cuma</th><td class="time">18.30–20.00</td><td><strong>Okuma grubu</strong>8 Ocak’ta “Aylak Adam” konuşuyoruz.</td></tr>
+        <tr><th scope="row">Cumartesi</th><td class="time">11.00–13.00</td><td><strong>Kitap takası</strong>Okuduğunuz bir kitabı bırakın, takas sepetinden bir tane alın.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="visit" id="ugra">
+    <div>
+      <h2>Fırının yanındaki köşe</h2>
+      <address>Köşe Rafı Kitabevi<br>Çınar Sokak No: 14, köşe dükkân<br><a href="tel:+902120000000" class="nowrap">0212 000 00 00</a></address>
+      <dl>
+        <dt>Pazartesi – Cumartesi</dt><dd>10.00–20.00</dd>
+        <dt>Pazar</dt><dd>12.00–18.00</dd>
+      </dl>
+    </div>
+    <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kroki: Köşe Rafı, Çınar Sokak ile Okul Caddesi köşesinde, fırının yanında. Otobüs durağı Çınar Sokak üzerinde.">
+      <g fill="#35315c"><path d="M20 20h340v190H20zM460 20h120v190H460zM20 310h160v190H20zM460 310h120v190H460z"/></g>
+      <path fill="#1f5c45" d="M200 310h160v190H200z"/>
+      <g fill="#2f7a5c"><circle cx="240" cy="365" r="24"/><circle cx="310" cy="410" r="34"/><circle cx="245" cy="455" r="20"/></g>
+      <path fill="#23408e" d="M150 120h100v90H150z"/>
+      <path fill="#f2b632" d="M260 110h100v100H260z"/>
+      <path d="M40 260H385V190H366" fill="none" stroke="#f3a99c" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+      <path fill="#1d1a3a" d="M344 175h16v30h-16z"/>
+      <circle cx="40" cy="260" r="13" fill="#f3a99c"/>
+      <g fill="#f7f1df" font-family="Archivo, Arial, sans-serif" font-size="22" font-weight="700">
+        <text x="310" y="92" text-anchor="middle" fill="#f2b632">Köşe Rafı</text>
+        <text x="200" y="172" text-anchor="middle">Fırın</text>
+        <text x="30" y="298">Durak</text>
+        <text x="190" y="248">Çınar Sokak</text>
+        <text transform="translate(418 500) rotate(-90)">Okul Caddesi</text>
+        <text x="280" y="488" text-anchor="middle">Park</text>
+      </g>
+    </svg>
+  </section>
+</main>
+
+<footer>
+  <p class="big">Köşe Rafı</p>
+  <p>Çınar Sokak No: 14. Kitap sormak için <a href="tel:+902120000000" class="nowrap">0212 000 00 00</a>.</p>
+</footer>
+
+<script>
+(function () {
+  var p = {};
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  var date = p.year + '-' + p.month + '-' + p.day;
+  var now = +p.hour * 60 + +p.minute;
+  var day = new Date(date + 'T12:00:00Z').getUTCDay();
+  var open = day === 0 ? 720 : 600;
+  var close = day === 0 ? 1080 : 1200;
+  if (date === '2026-12-31') close = 1080;
+  var text;
+  if (date === '2027-01-01') text = 'Bugün kapalıyız. İyi yıllar!';
+  else if (now < open) text = 'Şu an kapalıyız, bugün ' + open / 60 + '.00’de açılıyoruz.';
+  else if (now < close) text = 'Şu an açığız, ' + close / 60 + '.00’ye kadar.';
+  else text = 'Bugünlük kapattık.';
+  /* ek uyumu: 18.00’e, 20.00’ye */
+  document.getElementById('durum').textContent = text.replace('18.00’ye', '18.00’e').replace('10.00’de', '10.00’da');
+  if (date > '2027-01-01') document.querySelector('caption').hidden = true;
+})();
+</script>
+</body>
+</html>

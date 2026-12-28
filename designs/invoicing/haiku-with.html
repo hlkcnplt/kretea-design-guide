@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: invoices for freelancers</title>
+<meta name="description" content="Tally builds invoices from your logged hours and fixed fees, sends them with a payment link, and shows which clients are late and by how many days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@400;700;800;900&family=Reddit+Sans:wght@400..800&display=swap">
+<style>
+:root {
+  --ground: #0f4a43;
+  --ink: #fff5df;
+  --main: #f6b53c;
+  --on-main: #0f4a43;
+  --second: #1c6359;
+  --on-second: #fff5df;
+  --signal: #ff9a7a;
+  --on-signal: #0f4a43;
+  --muted: #bcd6cf;
+  --rule: rgba(255, 245, 223, 0.22);
+  --display: 'Sansita', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+  --text: 'Reddit Sans', 'Helvetica Neue', Arial, sans-serif;
+  --pad: clamp(20px, 5vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--text); font-weight: 400; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.section { padding: clamp(56px, 8vw, 128px) var(--pad); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+.grid > * { min-width: 0; }
+
+/* header */
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 32px; padding-block: 28px; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.75rem; text-decoration: none; line-height: 1; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9375rem; }
+.nav a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 14px 24px; font: 700 1rem/1.2 var(--text); text-decoration: none; background: var(--main); color: var(--on-main); border: 2px solid var(--main); border-radius: 4px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* hero */
+.hero { align-items: end; }
+.hero-text { grid-column: 1 / span 7; padding-bottom: 8px; }
+h1 { font-size: clamp(3rem, 8.5vw, 8rem); letter-spacing: -0.01em; }
+.lede { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); max-width: 34em; margin-top: 28px; color: var(--muted); }
+.sheet { grid-column: 8 / -1; margin-right: calc(var(--pad) * -1); }
+.sheet svg { display: block; width: 100%; height: auto; }
+
+/* board: the list is the hero */
+.board { background: var(--main); color: var(--on-main); }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 40px; }
+.board-head h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); }
+.board-head p { font-size: 0.9375rem; max-width: 26em; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; padding: 22px 0; border-top: 2px solid var(--on-main); }
+.row:last-child { border-bottom: 2px solid var(--on-main); }
+.row .item { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 3rem); line-height: 1.05; }
+.row .amount { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 3rem); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .meta { grid-column: 1 / -1; font-size: 1rem; font-weight: 600; }
+.row.paid .item, .row.paid .amount { text-decoration: line-through; text-decoration-thickness: 3px; opacity: 0.8; }
+.row.paid .meta { opacity: 0.9; }
+
+/* late clients */
+.late-head { grid-column: 1 / -1; }
+.late-head h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); max-width: 16em; }
+.late-head p { margin-top: 20px; max-width: 36em; color: var(--muted); font-size: 1.0625rem; }
+.wide { grid-column: 1 / -1; overflow-x: auto; margin-top: 48px; }
+table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+th, td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+th { font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+td.late { color: var(--signal); font-weight: 700; }
+tfoot td { font-weight: 800; border-bottom: none; padding-top: 24px; }
+
+/* how it works: index rows */
+.steps { border-top: 2px solid var(--ink); }
+.step { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; padding: 40px 0; border-bottom: 1px solid var(--rule); }
+.step .n { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.9; color: var(--main); }
+.step h3 { font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.1; }
+.step p { font-size: 1.0625rem; color: var(--muted); }
+.section-title { font-size: clamp(2rem, 4.2vw, 3.75rem); grid-column: 1 / -1; margin-bottom: 40px; }
+
+/* pricing rows */
+.plan { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline; padding: 32px 0; border-top: 2px solid var(--ink); }
+.plan:last-child { border-bottom: 2px solid var(--ink); }
+.plan h3 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.plan .price { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.plan .price small { font-family: var(--text); font-size: 1rem; font-weight: 600; }
+.plan p { grid-column: 1 / -1; color: var(--muted); font-size: 1.0625rem; max-width: 40em; }
+
+/* closing */
+.close { background: var(--second); color: var(--on-second); }
+.close h2 { font-size: clamp(2.5rem, 6vw, 5.5rem); max-width: 12em; }
+.close p { margin-top: 24px; font-size: 1.125rem; max-width: 34em; }
+.close .btn { margin-top: 36px; background: var(--main); color: var(--on-main); border-color: var(--main); }
+
+footer { padding: 40px var(--pad); font-size: 0.875rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
+
+/* phone */
+@media (max-width: 760px) {
+  .hero-text, .sheet { grid-column: 1 / -1; }
+  .sheet { margin-top: 48px; }
+  .step { grid-template-columns: 1fr; }
+  .row .amount { grid-column: 1 / -1; grid-row: 2; }
+  .row { grid-template-columns: 1fr; }
+  .plan { grid-template-columns: 1fr; }
+  .late-head, .section-title { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<div class="section" style="padding-top:0; padding-bottom:0">
+  <header class="wrap top">
+    <a class="logo" href="#">Tally</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#board">Your invoices</a>
+      <a href="#late">Who is late</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <section class="section" style="padding-top:24px">
+    <div class="wrap grid hero">
+      <div class="hero-text">
+        <h1>Bill the work you did this week.</h1>
+        <p class="lede">Tally builds invoices from your logged hours and fixed fees, sends them with a payment link, and shows which clients are late and by how many days.</p>
+        <div class="actions">
+          <a class="btn" href="#">Start your first invoice</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <svg viewBox="0 0 520 640" role="img" aria-label="Drawing of an invoice sheet with three line items and a total due in a dark band at the bottom">
+          <rect x="70" y="30" width="380" height="580" fill="#fff5df"/>
+          <rect x="70" y="30" width="380" height="120" fill="#f6b53c"/>
+          <text x="100" y="100" font-family="Sansita, Georgia, serif" font-weight="800" font-size="46" fill="#0f4a43">Invoice 0042</text>
+          <rect x="100" y="180" width="130" height="14" fill="#0f4a43"/>
+          <rect x="100" y="222" width="200" height="14" fill="#1c6359"/>
+          <rect x="356" y="222" width="64" height="14" fill="#0f4a43"/>
+          <rect x="100" y="264" width="170" height="14" fill="#1c6359"/>
+          <rect x="356" y="264" width="64" height="14" fill="#0f4a43"/>
+          <rect x="100" y="306" width="230" height="14" fill="#1c6359"/>
+          <rect x="356" y="306" width="64" height="14" fill="#0f4a43"/>
+          <line x1="100" y1="370" x2="420" y2="370" stroke="#1c6359" stroke-width="3" stroke-dasharray="10 8"/>
+          <rect x="100" y="400" width="200" height="12" fill="#1c6359"/>
+          <rect x="100" y="430" width="150" height="12" fill="#1c6359"/>
+          <rect x="100" y="496" width="320" height="64" fill="#0f4a43"/>
+          <text x="120" y="536" font-family="Reddit Sans, Arial, sans-serif" font-weight="700" font-size="24" fill="#fff5df">Total due</text>
+          <text x="400" y="538" text-anchor="end" font-family="Sansita, Georgia, serif" font-weight="800" font-size="34" fill="#f6b53c">$4,800</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section board" id="board">
+    <div class="wrap">
+      <div class="board-head">
+        <h2>This week&rsquo;s invoices</h2>
+        <p>Sent invoices stay on the list until they are paid, then show as struck through.</p>
+      </div>
+
+      <div class="row">
+        <span class="item">Website rebuild</span>
+        <span class="amount">$4,800.00</span>
+        <span class="meta">Quill &amp; Co. &middot; Sent 22 Dec &middot; Due 14 Jan</span>
+      </div>
+      <div class="row paid">
+        <span class="item">Monthly retainer, May</span>
+        <span class="amount">$1,200.00</span>
+        <span class="meta">Harbor &amp; Pine &middot; Paid 3 Jan</span>
+      </div>
+      <div class="row paid">
+        <span class="item">Photo edit, 40 images</span>
+        <span class="amount">$360.00</span>
+        <span class="meta">Juniper Studio &middot; Paid 30 Dec</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="late">
+    <div class="wrap grid">
+      <div class="late-head">
+        <h2>Four invoices are late. Together they owe you $7,100.</h2>
+        <p>Tally lists every overdue invoice with the number of days it has been late, so you know who to chase first. Two of them are more than a week late.</p>
+      </div>
+      <div class="wide">
+        <table>
+          <caption style="text-align:left; padding-bottom:12px; color:var(--muted)">Overdue invoices, sorted by days late</caption>
+          <thead>
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col">Invoice</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col" class="num">Days late</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Northwind Co.</td><td>0038</td><td class="num">$2,400.00</td><td class="num late">34 days overdue</td></tr>
+            <tr><td>Harbor &amp; Pine</td><td>0041</td><td class="num">$950.00</td><td class="num late">12 days overdue</td></tr>
+            <tr><td>Juniper Studio</td><td>0044</td><td class="num">$3,150.00</td><td class="num late">4 days overdue</td></tr>
+            <tr><td>Keel Labs</td><td>0045</td><td class="num">$600.00</td><td class="num late">2 days overdue</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Total overdue</td><td class="num">$7,100.00</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap grid steps">
+      <h2 class="section-title">Three steps from hours to paid</h2>
+
+      <div class="step">
+        <span class="n">1</span>
+        <div>
+          <h3>Log the hours or add the fixed fee.</h3>
+          <p>Start a timer on a project, or type in a block of time at the end of the day. Each entry keeps its client, rate and date.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div>
+          <h3>Turn the work into an invoice in one click.</h3>
+          <p>Tally collects the entries for a client into line items with your rate, adds your tax if you charge it, and sets the due date from your terms.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div>
+          <h3>Get paid, and see who is late.</h3>
+          <p>Clients pay through the link on the invoice. Reminders go out on the days you choose, and the board shows what is still open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="wrap grid">
+      <h2 class="section-title">Pricing</h2>
+
+      <div class="plan">
+        <h3>Free</h3>
+        <span class="price">$0</span>
+        <p>Up to three invoices a month, one payment link per invoice, and a list of who is late.</p>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <span class="price">$12 <small>a month</small></span>
+        <p>Unlimited invoices, automatic reminders, recurring retainers, and tax set up for your country. Or $120 a year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section close">
+    <div class="wrap">
+      <h2>Send your next invoice today.</h2>
+      <p>Log this week&rsquo;s work, send it before you close the laptop, and let Tally remember who still owes you.</p>
+      <a class="btn" href="#">Start your first invoice</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tally. Invoices for freelancers who bill by the hour or by the project.</span>
+    <span>Sample invoices and clients on this page are made up.</span>
+  </div>
+</footer>
+
+</body>
+</html>

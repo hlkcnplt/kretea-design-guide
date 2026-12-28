@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout · Fernhouse Plants</title>
+<!--
+  Checkout page for an online plant shop. Single file, no dependencies.
+  DEMO NOTE: payment fields are not sent anywhere. Before going live, replace the
+  simulated submit in the "submit" handler with a payment provider's hosted fields
+  or tokenized elements (e.g. Stripe Elements) so raw card numbers never touch your server.
+-->
+<style>
+  :root {
+    --green-900: #1f3a2c;
+    --green-700: #2f5d43;
+    --green-500: #4f8f68;
+    --green-100: #e6f1ea;
+    --cream: #faf7f0;
+    --paper: #ffffff;
+    --ink: #1d241f;
+    --muted: #66706a;
+    --line: #dfe5df;
+    --field-border: #bfc9c1;
+    --danger: #b3261e;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { background: var(--paper); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; font-size: 1.15rem; color: var(--green-900); text-decoration: none; }
+  .secure { font-size: .85rem; color: var(--muted); }
+
+  /* Progress steps */
+  .steps {
+    display: flex; gap: 10px; justify-content: center; align-items: center;
+    list-style: none; padding: 22px 0 0; margin: 0; font-size: .9rem; color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .steps li { display: flex; align-items: center; gap: 8px; }
+  .steps .dot {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--line);
+    display: grid; place-items: center; font-size: .75rem; font-weight: 600;
+  }
+  .steps .bar { width: 36px; height: 1px; background: var(--line); }
+  .steps li.done { color: var(--green-700); }
+  .steps li.done .dot { background: var(--green-500); color: #fff; }
+  .steps li.current { color: var(--ink); font-weight: 600; }
+  .steps li.current .dot { background: var(--green-900); color: #fff; }
+
+  /* Layout */
+  .layout {
+    display: grid; grid-template-columns: 1fr 380px; gap: 32px;
+    padding: 28px 0 64px; align-items: start;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  h1 { font-size: 1.6rem; margin: 0 0 18px; color: var(--green-900); }
+
+  /* Cards */
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 16px; display: flex; justify-content: space-between; align-items: baseline; }
+  .card h2 small { font-weight: 400; color: var(--muted); font-size: .85rem; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+  .optional { font-weight: 400; color: var(--muted); }
+
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--field-border);
+    border-radius: 8px; font: inherit; background: #fff; color: var(--ink);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, select:focus, textarea:focus {
+    outline: 3px solid var(--green-100); border-color: var(--green-500);
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+
+  .err { color: var(--danger); font-size: .8rem; margin-top: 4px; display: none; }
+  .err.show { display: block; }
+
+  .check { display: flex; gap: 10px; align-items: center; font-weight: 400; margin-top: 14px; cursor: pointer; }
+  .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--green-700); }
+
+  /* Delivery & gift */
+  .option {
+    display: flex; align-items: center; gap: 14px; border: 1px solid var(--field-border);
+    border-radius: 10px; padding: 14px 16px; cursor: pointer; margin-bottom: 10px;
+  }
+  .option:has(input:checked) { border-color: var(--green-700); background: var(--green-100); }
+  .option input { width: 18px; height: 18px; margin: 0; accent-color: var(--green-700); }
+  .option .meta { flex: 1; }
+  .option .meta strong { display: block; font-size: .95rem; }
+  .option .meta small { color: var(--muted); }
+  .option .price { font-weight: 600; white-space: nowrap; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-size: .85rem; font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .hidden { display: none !important; }
+  .sub-block { margin-top: 14px; }
+
+  /* Payment badge */
+  .pay-note { font-size: .8rem; color: var(--muted); margin: 14px 0 0; }
+
+  /* Submit */
+  .btn {
+    width: 100%; padding: 15px; border: 0; border-radius: 999px; font: inherit; font-weight: 700;
+    background: var(--green-700); color: #fff; cursor: pointer; font-size: 1rem;
+    transition: background .15s;
+  }
+  .btn:hover:not(:disabled) { background: var(--green-900); }
+  .btn:disabled { background: #9bb3a4; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--green-100); outline-offset: 2px; }
+  .legal { font-size: .78rem; color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+  /* Summary */
+  .summary {
+    position: sticky; top: 20px; background: var(--paper); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px;
+  }
+  @media (max-width: 900px) { .summary { position: static; } }
+  .summary h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .item {
+    display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .thumb {
+    width: 56px; height: 56px; border-radius: 10px; background: var(--green-100);
+    display: grid; place-items: center; font-size: 28px;
+  }
+  .item .name { font-weight: 600; font-size: .95rem; }
+  .item .variant { font-size: .8rem; color: var(--muted); }
+  .item .price { font-weight: 600; font-size: .95rem; text-align: right; }
+  .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .qty {
+    display: inline-flex; align-items: center; border: 1px solid var(--field-border); border-radius: 8px; overflow: hidden;
+  }
+  .qty button {
+    width: 28px; height: 28px; border: 0; background: #fff; cursor: pointer; font-size: 1rem; color: var(--ink);
+  }
+  .qty button:hover { background: var(--green-100); }
+  .qty span { min-width: 28px; text-align: center; font-size: .9rem; }
+  .remove {
+    background: none; border: 0; color: var(--muted); font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 0;
+  }
+  .remove:hover { color: var(--danger); }
+
+  .promo { display: flex; gap: 8px; margin: 16px 0 4px; }
+  .promo input { flex: 1; }
+  .promo button {
+    padding: 0 16px; border: 1px solid var(--green-700); background: #fff; color: var(--green-700);
+    border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .promo button:hover { background: var(--green-100); }
+  .promo-msg { font-size: .8rem; min-height: 1.2em; }
+  .promo-msg.ok { color: var(--green-700); }
+  .promo-msg.bad { color: var(--danger); }
+
+  .totals { margin-top: 12px; font-size: .95rem; }
+  .totals div { display: flex; justify-content: space-between; padding: 5px 0; }
+  .totals .discount { color: var(--green-700); }
+  .totals .grand {
+    font-size: 1.15rem; font-weight: 700; border-top: 1px solid var(--line);
+    margin-top: 8px; padding-top: 12px;
+  }
+  .totals small { color: var(--muted); font-size: .75rem; display: block; text-align: right; }
+
+  .perk {
+    background: var(--cream); border-radius: 10px; padding: 12px 14px; font-size: .85rem;
+    margin-top: 16px; color: var(--green-900);
+  }
+  .empty { text-align: center; color: var(--muted); padding: 24px 0; }
+
+  /* Confirmation */
+  #confirm { display: none; max-width: 620px; margin: 56px auto; text-align: center; }
+  #confirm .big { font-size: 3rem; }
+  #confirm h1 { margin-top: 8px; }
+  #confirm .card { text-align: left; }
+  #confirm .row { display: flex; justify-content: space-between; padding: 6px 0; font-size: .95rem; }
+  .link-btn {
+    display: inline-block; margin-top: 20px; color: var(--green-700); font-weight: 600;
+  }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">🌿 Fernhouse Plants</a>
+    <span class="secure">🔒 Secure checkout</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="steps" aria-label="Checkout progress">
+    <li class="done"><span class="dot">✓</span> Cart</li>
+    <li class="bar" aria-hidden="true"></li>
+    <li class="current" aria-current="step"><span class="dot">2</span> Checkout</li>
+    <li class="bar" aria-hidden="true"></li>
+    <li><span class="dot">3</span> Confirmation</li>
+  </ol>
+
+  <div class="layout" id="layout">
+
+    <!-- ============ LEFT: FORM ============ -->
+    <form id="checkout" novalidate>
+      <h1>Checkout</h1>
+
+      <!-- Contact -->
+      <section class="card" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <div class="grid">
+          <div class="full">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+            <div class="err" id="email-err"></div>
+          </div>
+          <div class="full">
+            <label for="phone">Phone <span class="optional">(optional, for delivery updates)</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 123-4567">
+          </div>
+        </div>
+      </section>
+
+      <!-- Shipping address -->
+      <section class="card" aria-labelledby="ship-h">
+        <h2 id="ship-h">Shipping address <small>We ship within the continental US</small></h2>
+        <div class="grid">
+          <div>
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name">
+            <div class="err" id="firstName-err"></div>
+          </div>
+          <div>
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name">
+            <div class="err" id="lastName-err"></div>
+          </div>
+          <div class="full">
+            <label for="address1">Street address</label>
+            <input type="text" id="address1" name="address1" autocomplete="address-line1" placeholder="House number and street">
+            <div class="err" id="address1-err"></div>
+          </div>
+          <div class="full">
+            <label for="address2">Apartment, suite, etc. <span class="optional">(optional)</span></label>
+            <input type="text" id="address2" name="address2" autocomplete="address-line2">
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" autocomplete="address-level2">
+            <div class="err" id="city-err"></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <label for="state">State</label>
+              <select id="state" name="state" autocomplete="address-level1"></select>
+              <div class="err" id="state-err"></div>
+            </div>
+            <div>
+              <label for="zip">ZIP code</label>
+              <input type="text" id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10">
+              <div class="err" id="zip-err"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Delivery -->
+      <section class="card" aria-labelledby="delivery-h">
+        <fieldset>
+          <legend id="delivery-h" style="font-size:1.05rem;">Delivery method</legend>
+
+          <label class="option">
+            <input type="radio" name="shipping" value="standard" checked>
+            <span class="meta">
+              <strong>Standard</strong>
+              <small>3–5 business days · free over $75</small>
+            </span>
+            <span class="price" data-ship-price="standard"></span>
+          </label>
+
+          <label class="option">
+            <input type="radio" name="shipping" value="express">
+            <span class="meta">
+              <strong>Express</strong>
+              <small>2 business days</small>
+            </span>
+            <span class="price" data-ship-price="express"></span>
+          </label>
+
+          <label class="option">
+            <input type="radio" name="shipping" value="overnight">
+            <span class="meta">
+              <strong>Next-day plant saver</strong>
+              <small>Order by noon · includes insulated packaging</small>
+            </span>
+            <span class="price" data-ship-price="overnight"></span>
+          </label>
+        </fieldset>
+
+        <label class="check">
+          <input type="checkbox" id="giftToggle">
+          This is a gift — add a gift message
+        </label>
+        <div class="sub-block hidden" id="giftBox">
+          <label for="giftMessage">Gift message <span class="optional">(max 200 characters)</span></label>
+          <textarea id="giftMessage" maxlength="200" placeholder="Happy growing! 🌱"></textarea>
+        </div>
+      </section>
+
+      <!-- Payment -->
+      <section class="card" aria-labelledby="pay-h">
+        <h2 id="pay-h">Payment <small>All transactions are encrypted</small></h2>
+        <div class="grid">
+          <div class="full">
+            <label for="cardName">Name on card</label>
+            <input type="text" id="cardName" name="cardName" autocomplete="cc-name">
+            <div class="err" id="cardName-err"></div>
+          </div>
+          <div class="full">
+            <label for="cardNumber">Card number</label>
+            <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+            <div class="err" id="cardNumber-err"></div>
+          </div>
+          <div>
+            <label for="cardExpiry">Expiry (MM/YY)</label>
+            <input type="text" id="cardExpiry" name="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
+            <div class="err" id="cardExpiry-err"></div>
+          </div>
+          <div>
+            <label for="cardCvc">Security code</label>
+            <input type="text" id="cardCvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4">
+            <div class="err" id="cardCvc-err"></div>
+          </div>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="sameBilling" checked>
+          Billing address is the same as shipping
+        </label>
+
+        <div class="sub-block hidden" id="billBox">
+          <div class="grid">
+            <div class="full">
+              <label for="billAddress1">Billing street address</label>
+              <input type="text" id="billAddress1" name="billAddress1" autocomplete="billing address-line1">
+              <div class="err" id="billAddress1-err"></div>
+            </div>
+            <div>
+              <label for="billCity">City</label>
+              <input type="text" id="billCity" name="billCity" autocomplete="billing address-level2">
+              <div class="err" id="billCity-err"></div>
+            </div>
+            <div>
+              <label for="billZip">ZIP code</label>
+              <input type="text" id="billZip" name="billZip" inputmode="numeric" autocomplete="billing postal-code" maxlength="10">
+              <div class="err" id="billZip-err"></div>
+            </div>
+            <div class="full">
+              <label for="billState">State</label>
+              <select id="billState" name="billState" autocomplete="billing address-level1"></select>
+              <div class="err" id="billState-err"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn" type="submit" id="placeBtn">Place order</button>
+      <p class="legal">By placing your order you agree to our terms. Live plants are guaranteed to arrive healthy or we replace them.</p>
+    </form>
+
+    <!-- ============ RIGHT: SUMMARY ============ -->
+    <aside class="summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">Order summary</h2>
+      <div id="items"></div>
+      <div class="empty hidden" id="emptyMsg">Your cart is empty. <a href="#">Continue shopping</a></div>
+
+      <div class="promo">
+        <label for="promoInput" class="visually-hidden">Promo code</label>
+        <input type="text" id="promoInput" placeholder="Promo code" autocomplete="off">
+        <button type="button" id="promoBtn">Apply</button>
+      </div>
+      <div class="promo-msg" id="promoMsg" role="status" aria-live="polite"></div>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal"></span></div>
+        <div class="discount hidden" id="discountRow"><span id="discountLabel">Discount</span><span id="discount"></span></div>
+        <div><span>Shipping</span><span id="shipping"></span></div>
+        <div><span>Estimated tax</span><span id="tax"></span></div>
+        <div class="grand"><span>Total</span><span id="total"></span></div>
+        <small>Tax is estimated at 7% and finalized at payment.</small>
+      </div>
+
+      <div class="perk">🌱 Every plant ships with a care card and a 14-day arrival guarantee.</div>
+    </aside>
+  </div>
+
+  <!-- ============ CONFIRMATION ============ -->
+  <section id="confirm" aria-live="polite">
+    <div class="big">🪴</div>
+    <h1 tabindex="-1">Thanks for your order!</h1>
+    <p>We're potting your plants now. A confirmation has been sent to <strong id="confirmEmail"></strong>.</p>
+    <div class="card">
+      <div class="row"><span>Order number</span><strong id="orderId"></strong></div>
+      <div class="row"><span>Delivery method</span><span id="confirmShip"></span></div>
+      <div class="row"><span>Total charged</span><strong id="confirmTotal"></strong></div>
+    </div>
+    <a class="link-btn" href="#">Back to the plant shop →</a>
+  </section>
+</main>
+
+<script>
+  // ---------- Data ----------
+  const TAX_RATE = 0.07;
+  const FREE_STANDARD_MIN = 75;
+  const SHIP = {
+    standard:  { label: "Standard",             price: 6.95 },
+    express:   { label: "Express",              price: 14.95 },
+    overnight: { label: "Next-day plant saver", price: 24.95 }
+  };
+  const PROMOS = { PLANTLOVE10: { rate: 0.10, label: "PLANTLOVE10 (10% off)" } };
+  const STATES = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY").split(" ");
+
+  let cart = [
+    { id: 1, name: "Monstera deliciosa", variant: '6" ceramic pot',  price: 32.00, qty: 1, icon: "🌿" },
+    { id: 2, name: "Snake plant 'Laurentii'", variant: '4" nursery pot', price: 18.50, qty: 2, icon: "🪴" },
+    { id: 3, name: "Chinese money plant", variant: '4" nursery pot', price: 24.00, qty: 1, icon: "🌱" }
+  ];
+  let promo = null;
+
+  // ---------- Helpers ----------
+  const $ = id => document.getElementById(id);
+  const money = n => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+  function luhn(digits) {
+    let sum = 0, alt = false;
+    for (let i = digits.length - 1; i >= 0; i--) {
+      let d = +digits[i];
+      if (alt) { d *= 2; if (d > 9) d -= 9; }
+      sum += d; alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+
+  function totals() {
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promo ? +(subtotal * promo.rate).toFixed(2) : 0;
+    const method = document.querySelector('input[name="shipping"]:checked').value;
+    let shipping = SHIP[method].price;
+    if (method === "standard" && subtotal >= FREE_STANDARD_MIN) shipping = 0;
+    const taxable = subtotal - discount;
+    const tax = +(taxable * TAX_RATE).toFixed(2);
+    const total = taxable + shipping + tax;
+    return { subtotal, discount, shipping, tax, total, method };
+  }
+
+  // ---------- Render ----------
+  function render() {
+    // Cart items
+    const list = $("items");
+    list.innerHTML = cart.map(i => `
+      <div class="item">
+        <div class="thumb" aria-hidden="true">${i.icon}</div>
+        <div>
+          <div class="name">${i.name}</div>
+          <div class="variant">${i.variant}</div>
+          <div class="qty-row">
+            <div class="qty" role="group" aria-label="Quantity for ${i.name}">
+              <button type="button" data-act="dec" data-id="${i.id}" aria-label="Decrease quantity">−</button>
+              <span aria-live="polite">${i.qty}</span>
+              <button type="button" data-act="inc" data-id="${i.id}" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="remove" data-act="remove" data-id="${i.id}">Remove</button>
+          </div>
+        </div>
+        <div class="price">${money(i.price * i.qty)}</div>
+      </div>`).join("");
+
+    $("emptyMsg").classList.toggle("hidden", cart.length > 0);
+    $("placeBtn").disabled = cart.length === 0;
+
+    // Shipping labels
+    const t = totals();
+    document.querySelectorAll("[data-ship-price]").forEach(el => {
+      const key = el.dataset.shipPrice;
+      const free = key === "standard" && t.subtotal >= FREE_STANDARD_MIN;
+      el.textContent = free ? "FREE" : money(SHIP[key].price);
+    });
+
+    // Totals
+    $("subtotal").textContent = money(t.subtotal);
+    $("discountRow").classList.toggle("hidden", !promo);
+    if (promo) {
+      $("discountLabel").textContent = promo.label;
+      $("discount").textContent = "−" + money(t.discount);
+    }
+    $("shipping").textContent = t.shipping === 0 ? "FREE" : money(t.shipping);
+    $("tax").textContent = money(t.tax);
+    $("total").textContent = money(t.total);
+  }
+
+  // ---------- Cart actions ----------
+  $("items").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const id = +btn.dataset.id;
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    if (btn.dataset.act === "inc") item.qty = Math.min(item.qty + 1, 20);
+    if (btn.dataset.act === "dec") item.qty = Math.max(item.qty - 1, 1);
+    if (btn.dataset.act === "remove") cart = cart.filter(i => i.id !== id);
+    render();
+  });
+
+  $("promoBtn").addEventListener("click", () => {
+    const code = $("promoInput").value.trim().toUpperCase();
+    const msg = $("promoMsg");
+    if (!code) { promo = null; msg.textContent = ""; render(); return; }
+    if (PROMOS[code]) {
+      promo = PROMOS[code];
+      msg.textContent = "Promo applied.";
+      msg.className = "promo-msg ok";
+    } else {
+      promo = null;
+      msg.textContent = "That code isn't valid.";
+      msg.className = "promo-msg bad";
+    }
+    render();
+  });
+
+  // ---------- Form setup ----------
+  const stateOptions = `<option value="">Select…</option>` + STATES.map(s => `<option>${s}</option>`).join("");
+  $("state").innerHTML = stateOptions;
+  $("billState").innerHTML = stateOptions;
+
+  // Toggles
+  $("giftToggle").addEventListener("change", e => $("giftBox").classList.toggle("hidden", !e.target.checked));
+  $("sameBilling").addEventListener("change", e => $("billBox").classList.toggle("hidden", e.target.checked));
+  document.querySelectorAll('input[name="shipping"]').forEach(r => r.addEventListener("change", render));
+
+  // Input formatting
+  $("cardNumber").addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 19).replace(/(.{4})/g, "$1 ").trim();
+  });
+  $("cardExpiry").addEventListener("input", e => {
+    let d = e.target.value.replace(/\D/g, "").slice(0, 4);
+    if (d.length > 2) d = d.slice(0, 2) + "/" + d.slice(2);
+    e.target.value = d;
+  });
+  $("cardCvc").addEventListener("input", e => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  });
+
+  // ---------- Validation ----------
+  const required = msg => ({ test: v => v.trim().length > 0, msg });
+  const rules = {
+    email: { test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: "Enter a valid email address." },
+    firstName: required("Enter your first name."),
+    lastName: required("Enter your last name."),
+    address1: required("Enter your street address."),
+    city: required("Enter your city."),
+    state: { test: v => v !== "", msg: "Choose a state." },
+    zip: { test: v => /^\d{5}(-\d{4})?$/.test(v.trim()), msg: "Enter a 5-digit ZIP code." },
+    cardName: required("Enter the name on the card."),
+    cardNumber: {
+      test: v => { const d = v.replace(/\D/g, ""); return d.length >= 13 && d.length <= 19 && luhn(d); },
+      msg: "Enter a valid card number."
+    },
+    cardExpiry: {
+      test: v => {
+        const m = v.match(/^(\d{2})\/(\d{2})$/);
+        if (!m) return false;
+        const month = +m[1], year = 2000 + +m[2];
+        if (month < 1 || month > 12) return false;
+        const endOfMonth = new Date(year, month, 0, 23, 59, 59);
+        return endOfMonth >= new Date();
+      },
+      msg: "Enter a valid, unexpired date (MM/YY)."
+    },
+    cardCvc: { test: v => /^\d{3,4}$/.test(v), msg: "Enter a 3- or 4-digit security code." },
+    billAddress1: required("Enter the billing street address."),
+    billCity: required("Enter the billing city."),
+    billState: { test: v => v !== "", msg: "Choose a billing state." },
+    billZip: { test: v => /^\d{5}(-\d{4})?$/.test(v.trim()), msg: "Enter a 5-digit ZIP code." }
+  };
+
+  function activeKeys() {
+    const keys = ["email", "firstName", "lastName", "address1", "city", "state", "zip",
+                  "cardName", "cardNumber", "cardExpiry", "cardCvc"];
+    if (!$("sameBilling").checked) keys.push("billAddress1", "billCity", "billState", "billZip");
+    return keys;
+  }
+
+  function validate(keys, moveFocus = true) {
+    let firstInvalid = null;
+    let allValid = true;
+    keys.forEach(k => {
+      const el = $(k);
+      const ok = rules[k].test(el.value);
+      el.setAttribute("aria-invalid", String(!ok));
+      const err = $(k + "-err");
+      err.textContent = ok ? "" : rules[k].msg;
+      err.classList.toggle("show", !ok);
+      if (!ok) {
+        allValid = false;
+        if (!firstInvalid) firstInvalid = el;
+      }
+    });
+    if (moveFocus && firstInvalid) firstInvalid.focus();
+    return allValid;
+  }
+
+  // Validate a field on blur, only once it has content (avoids nagging on untouched fields)
+  Object.keys(rules).forEach(k => {
+    const el = $(k);
+    if (!el) return;
+    el.addEventListener("blur", () => { if (el.value.trim()) validate([k], false); });
+    el.addEventListener("input", () => {
+      if (el.getAttribute("aria-invalid") === "true") validate([k], false);
+    });
+  });
+
+  // ---------- Submit ----------
+  $("checkout").addEventListener("submit", e => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    if (!validate(activeKeys())) return;
+
+    const btn = $("placeBtn");
+    btn.disabled = true;
+    btn.textContent = "Placing order…";
+
+    // Simulated request. Replace with a real payment-provider call.
+    setTimeout(() => {
+      const t = totals();
+      const orderId = "FH-" + Math.floor(100000 + Math.random() * 900000);
+      $("confirmEmail").textContent = $("email").value.trim();
+      $("orderId").textContent = orderId;
+      $("confirmShip").textContent = SHIP[t.method].label;
+      $("confirmTotal").textContent = money(t.total);
+
+      $("layout").style.display = "none";
+      $("checkout").style.display = "none";
+      $("confirm").style.display = "block";
+      $("confirm").querySelector("h1").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1200);
+  });
+
+  render();
+</script>
+</body>
+</html>

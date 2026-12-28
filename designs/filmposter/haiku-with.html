@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Field Lights Outdoor Film Festival 2027 · Poster</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<style>
+/* Departure board direction: navy ground, yellow next row, blue second, coral signal */
+:root {
+  --ground: #0f2747;
+  --ink: #ffffff;
+  --main: #ffd21f;
+  --on-main: #0f2747;
+  --second: #2b4e7e;
+  --deep: #1d3c66;
+  --night: #0a1d38;
+  --mute: #b9c8dd;
+  --signal: #ff7a66;
+  --display: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #06142a; }
+body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; }
+
+.poster {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--text);
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 72px;
+  display: grid;
+  grid-template-rows: auto auto 320px 1fr auto;
+  row-gap: 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--main);
+  letter-spacing: 0.01em;
+}
+.topbar span:last-child { color: var(--mute); font-weight: 400; }
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 118px;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  white-space: nowrap;
+}
+
+.picture { display: block; width: 100%; height: 320px; }
+
+.board { min-height: 0; display: flex; flex-direction: column; }
+.board h2 {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 230px 1fr 210px;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 62px;
+  padding: 0 20px;
+  border-top: 2px solid var(--second);
+  font-variant-numeric: tabular-nums;
+}
+.row:last-child { border-bottom: 2px solid var(--second); }
+.row .when { font-size: 26px; font-weight: 700; white-space: nowrap; }
+.row .film { font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.row .film small { display: block; font-size: 20px; font-weight: 400; color: var(--mute); margin-top: 2px; }
+.row .state { font-size: 22px; font-weight: 700; text-align: right; white-space: nowrap; }
+
+.row.next {
+  min-height: 128px;
+  background: var(--main);
+  color: var(--on-main);
+  border-top-color: var(--main);
+  border-bottom-color: var(--main);
+}
+.row.next .film small { color: var(--on-main); }
+.row.next .when, .row.next .state { font-size: 28px; }
+.row.next .film { font-size: 40px; }
+.row .sold { text-decoration: line-through; color: var(--mute); font-weight: 400; }
+.row .few { color: var(--signal); }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 22px;
+  color: var(--mute);
+  border-top: 0;
+}
+.foot strong { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<article class="poster" aria-label="Field Lights Outdoor Film Festival 2027 poster">
+
+  <header class="topbar">
+    <span>Field Lights Outdoor Film Festival</span>
+    <span>June 18–20, 2027</span>
+  </header>
+
+  <h1>Films under<br>the stars</h1>
+
+  <svg class="picture" viewBox="0 0 936 320" role="img" aria-label="A large outdoor screen on posts in a field at dusk, with a projector beam from the lower left and silhouetted people on the lawn">
+    <!-- far hill -->
+    <path d="M0 250 Q200 196 400 240 T936 226 L936 320 L0 320Z" fill="var(--deep)"/>
+    <!-- projector beam -->
+    <polygon points="92,292 290,34 290,206" fill="var(--second)"/>
+    <!-- posts -->
+    <rect x="318" y="206" width="12" height="114" fill="var(--deep)"/>
+    <rect x="606" y="206" width="12" height="114" fill="var(--deep)"/>
+    <!-- screen -->
+    <rect x="290" y="20" width="350" height="190" fill="var(--ink)"/>
+    <!-- picture on the screen: sky, moon, hill -->
+    <rect x="306" y="36" width="318" height="158" fill="var(--second)"/>
+    <circle cx="526" cy="84" r="22" fill="var(--main)"/>
+    <path d="M306 194 Q392 132 474 168 T624 156 L624 194Z" fill="var(--deep)"/>
+    <!-- projector -->
+    <rect x="30" y="278" width="72" height="34" fill="var(--main)"/>
+    <rect x="98" y="287" width="14" height="16" fill="var(--on-main)"/>
+    <!-- audience on the lawn -->
+    <g fill="var(--night)">
+      <circle cx="652" cy="296" r="15"/><rect x="637" y="308" width="30" height="12"/>
+      <circle cx="724" cy="290" r="17"/><rect x="707" y="303" width="34" height="17"/>
+      <circle cx="800" cy="298" r="15"/><rect x="785" y="310" width="30" height="10"/>
+      <circle cx="872" cy="292" r="16"/><rect x="856" y="305" width="32" height="15"/>
+    </g>
+  </svg>
+
+  <section class="board" aria-label="Screening schedule">
+    <h2>Three nights, five films</h2>
+
+    <div class="row next">
+      <div class="when">Fri 18 · 20:30</div>
+      <div class="film">The Lantern Keeper<small>Lawn A · Opening night, free entry</small></div>
+      <div class="state">Next up</div>
+    </div>
+    <div class="row">
+      <div class="when">Sat 19 · 20:00</div>
+      <div class="film">Salt Road<small>Lawn A</small></div>
+      <div class="state"><span class="sold">Sold out</span></div>
+    </div>
+    <div class="row">
+      <div class="when">Sat 19 · 22:15</div>
+      <div class="film">Small Hours<small>Mill Pond</small></div>
+      <div class="state"><span class="few">12 seats left</span></div>
+    </div>
+    <div class="row">
+      <div class="when">Sun 20 · 19:45</div>
+      <div class="film">Paper Orchestra<small>Lawn A · Family screening, free</small></div>
+      <div class="state">Tickets open</div>
+    </div>
+    <div class="row">
+      <div class="when">Sun 20 · 21:30</div>
+      <div class="film">Tide of Glass<small>Mill Pond · Closing film</small></div>
+      <div class="state">Tickets open</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><strong>Gates 18:00</strong> · Bring a blanket</span>
+    <span>Tickets at the gate or online</span>
+  </footer>
+
+</article>
+
+</body>
+</html>

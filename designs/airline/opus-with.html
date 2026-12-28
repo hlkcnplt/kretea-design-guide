@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>Larkspur Air: third quarter 2026 results for the board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..900&display=swap">
+<style>
+:root {
+  --navy: #0f2747; --white: #ffffff; --yellow: #ffd21f; --blue: #2b4e7e; --coral: #ff7a66;
+  --pale: #e6edf5; --sky: #a9c0dd; --wing: #1d3d69;
+  --font: 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+}
+@page { size: 1600px 900px; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1600px; margin: 0 auto; background: var(--navy); }
+.slide {
+  position: relative; isolation: isolate; width: 1600px; height: 900px; padding: 88px 96px 44px;
+  overflow: hidden; contain: strict; break-after: page;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: 40px;
+  background: var(--navy); color: var(--white); font: 400 30px/1.4 var(--font);
+}
+.slide:last-child { break-after: auto; }
+.slide > * { min-width: 0; }
+h1, h2 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: 68px; max-width: 1340px; }
+.claim p { margin-top: 14px; }
+.proof { display: block; width: 100%; height: 100%; min-height: 0; }
+.source { display: flex; justify-content: space-between; font-size: 18px; line-height: 1; }
+svg text { font-family: var(--font); }
+.nowrap { white-space: nowrap; }
+
+/* 1 Cover: the wing divides the headline from the note */
+.cover { grid-template: 496px minmax(0, 1fr) / 692px; gap: 150px; padding: 80px 96px 36px; }
+.cover .bleed { position: absolute; inset: 0; z-index: -1; width: 1600px; height: 900px; }
+.cover h1 { margin-top: 28px; font-size: 92px; line-height: 1; }
+.cover small { display: block; margin-top: 14px; font-size: 18px; line-height: 1; }
+
+/* 2 Table */
+.on-pale { background: var(--pale); color: var(--navy); }
+table { width: 100%; border-collapse: collapse; align-self: start; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; font-weight: 400; font-size: 34px; line-height: 1; height: 80px; padding: 4px 32px 0; }
+th:first-child { text-align: left; }
+thead th { height: 44px; font-size: 24px; padding-bottom: 12px; }
+tbody tr + tr + tr { border-top: 2px solid #b9c8da; }
+tbody td:last-child { font-weight: 800; }
+.lead th, .lead td { height: 140px; font-size: 50px; white-space: nowrap; font-weight: 800; background: var(--navy); color: var(--white); }
+.lead td:last-child { color: var(--yellow); }
+
+/* 3, 4 */
+.on-yellow { background: var(--yellow); color: var(--navy); }
+.on-blue { background: var(--blue); }
+
+/* 6 Decision */
+.halves { grid-template: minmax(0, 1fr) / 800px 800px; gap: 0; padding: 0; }
+.ask { background: var(--yellow); color: var(--navy); padding: 80px 64px 40px 96px; display: grid; grid-template-rows: auto 1fr auto; gap: 36px; }
+.ask h2 { font-size: 76px; }
+dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-content: start; font-size: 28px; line-height: 1.32; }
+dt, dd { border-top: 2px solid var(--navy); padding: 14px 0 12px; }
+dt { font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide cover">
+  <svg class="bleed" viewBox="0 0 1600 900" role="img" aria-label="Plan of a 72-seat turboprop cabin: 52 seats cover the cost of the flight, 4 are profit and 16 are empty">
+    <defs>
+      <symbol id="seat" viewBox="0 0 46 36" overflow="visible">
+        <rect width="46" height="36" rx="8" fill="currentColor"/>
+        <rect x="4" y="27" width="38" height="6" rx="3" fill="#0f2747" fill-opacity=".45"/>
+      </symbol>
+      <symbol id="free" viewBox="0 0 46 36" overflow="visible">
+        <rect x="1.5" y="1.5" width="43" height="33" rx="7" fill="none" stroke="#a9c0dd" stroke-width="2.5"/>
+        <rect x="7" y="27" width="32" height="3" rx="1.5" fill="#a9c0dd"/>
+      </symbol>
+      <g id="row">
+        <use href="#seat" x="1058" width="46" height="36"/><use href="#seat" x="1108" width="46" height="36"/>
+        <use href="#seat" x="1206" width="46" height="36"/><use href="#seat" x="1256" width="46" height="36"/>
+      </g>
+      <g id="freerow">
+        <use href="#free" x="1058" width="46" height="36"/><use href="#free" x="1108" width="46" height="36"/>
+        <use href="#free" x="1206" width="46" height="36"/><use href="#free" x="1256" width="46" height="36"/>
+      </g>
+      <g id="nacelle">
+        <path d="M-30 500Q-30 474 0 470Q30 474 30 500V690Q24 736 0 748Q-24 736 -30 690Z" fill="#2b4e7e"/>
+        <path d="M0 470Q30 474 30 500V690Q24 736 0 748Z" fill="#244470"/>
+        <path d="M-72 467Q-40 456 0 462Q40 456 72 467Q40 476 0 472Q-40 476 -72 467Z" fill="#a9c0dd"/>
+        <path d="M-14 472Q-10 444 0 440Q10 444 14 472Z" fill="#ffffff"/>
+      </g>
+    </defs>
+    <path d="M0 594L1050 572V712L0 690Z" fill="#1d3d69"/>
+    <path d="M1310 572L1600 578V706L1310 712Z" fill="#1d3d69"/>
+    <path d="M0 672L1050 692V712L0 690Z" fill="#173358"/>
+    <path d="M1310 692L1600 687V706L1310 712Z" fill="#173358"/>
+    <use href="#nacelle" x="940"/><use href="#nacelle" x="1420"/>
+    <rect x="1034" y="-10" width="292" height="920" fill="#a9c0dd"/>
+    <rect x="1042" y="-10" width="276" height="920" fill="#2b4e7e"/>
+    <rect x="1160" y="-10" width="40" height="920" fill="#244470"/>
+    <use href="#freerow" y="54"/><use href="#freerow" y="98"/><use href="#freerow" y="142"/><use href="#freerow" y="186"/>
+    <g color="#ffd21f"><use href="#row" y="230"/></g>
+    <g color="#a9c0dd">
+      <use href="#row" y="274"/><use href="#row" y="318"/><use href="#row" y="362"/><use href="#row" y="406"/><use href="#row" y="450"/>
+      <use href="#row" y="494"/><use href="#row" y="538"/><use href="#row" y="582"/><use href="#row" y="626"/><use href="#row" y="670"/>
+      <use href="#row" y="714"/><use href="#row" y="758"/><use href="#row" y="802"/>
+    </g>
+    <g font-size="24" fill="#ffffff">
+      <text x="1352" y="124" font-size="52" font-weight="800">16</text><text x="1352" y="156">flew empty</text>
+      <text x="1352" y="264" font-size="52" font-weight="800" fill="#ffd21f">4</text><text x="1352" y="296" fill="#ffd21f">are the profit</text>
+      <text x="1352" y="802" font-size="52" font-weight="800">52</text><text x="1352" y="834">cover the cost</text>
+    </g>
+  </svg>
+  <div>
+    <p>Larkspur Air, third quarter 2026</p>
+    <h1>Four seats on each flight earned our <span class="nowrap">$3.0 million</span></h1>
+  </div>
+  <div>
+    <p>We sold 56 of 72 seats on the average flight. The first 52 only paid for flying it.</p>
+    <small>Results for the board, July to September 2026. Sample data.</small>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide on-pale">
+  <h2>Profit came in $1.2 million short because 240 flights never left</h2>
+  <table>
+    <thead><tr><th scope="col">July to September 2026</th><th scope="col">Actual</th><th scope="col">Plan</th><th scope="col">Against plan</th></tr></thead>
+    <tbody>
+      <tr class="lead"><th scope="row">Operating profit</th><td>$3.0M</td><td>$4.2M</td><td>$1.2M short</td></tr>
+      <tr><th scope="row">Revenue</th><td>$42.3M</td><td>$44.2M</td><td>$1.9M less</td></tr>
+      <tr><th scope="row">Operating costs</th><td>$39.3M</td><td>$40.0M</td><td>$0.7M less</td></tr>
+      <tr><th scope="row">Flights flown</th><td>5,400</td><td>5,640</td><td>240 fewer</td></tr>
+      <tr><th scope="row">Passengers per flight</th><td>56</td><td>56</td><td>On plan</td></tr>
+    </tbody>
+  </table>
+  <p class="source"><span>Management accounts, unaudited. Sample data.</span><span>2</span></p>
+</section>
+
+<!-- 3 -->
+<section class="slide on-yellow">
+  <div class="claim">
+    <h2>Of 240 cancelled flights, 151 were waiting for an engine</h2>
+    <p>Two engines were in the repair shop at once, and we own no spare.</p>
+  </div>
+  <svg class="proof" viewBox="0 0 1408 470" role="img" aria-label="240 cancelled flights drawn as aircraft: 151 waiting for an engine, 48 weather, 41 crew out of hours">
+    <defs>
+      <symbol id="p" viewBox="0 0 40 40"><path d="M20 2C22 2 23 5 23 8V14H38V19L23 21V31L29 34V37L20 36L11 37V34L17 31V21L2 19V14H17V8C17 5 18 2 20 2Z" fill="#0f2747"/></symbol>
+      <g id="c5"><use href="#p" y="0" width="36" height="36"/><use href="#p" y="37" width="36" height="36"/><use href="#p" y="74" width="36" height="36"/><use href="#p" y="111" width="36" height="36"/><use href="#p" y="148" width="36" height="36"/></g>
+      <g id="c10"><use href="#c5"/><use href="#c5" y="185"/></g>
+    </defs>
+    <g fill="#0f2747" font-size="26">
+      <text x="0" y="46" font-size="60" font-weight="800">151</text><text x="116" y="46">waiting for an engine</text>
+      <text x="848" y="46" font-size="60" font-weight="800">48</text><text x="928" y="46">weather</text>
+      <text x="1168" y="46" font-size="60" font-weight="800">41</text><text x="1248" y="46">crew hours</text>
+    </g>
+    <g transform="translate(0 92)">
+      <use href="#c10" x="0"/><use href="#c10" x="48"/><use href="#c10" x="96"/><use href="#c10" x="144"/><use href="#c10" x="192"/>
+      <use href="#c10" x="240"/><use href="#c10" x="288"/><use href="#c10" x="336"/><use href="#c10" x="384"/><use href="#c10" x="432"/>
+      <use href="#c10" x="480"/><use href="#c10" x="528"/><use href="#c10" x="576"/><use href="#c10" x="624"/><use href="#c10" x="672"/>
+      <use href="#p" x="720" width="36" height="36"/>
+    </g>
+    <g transform="translate(848 92)" opacity=".42">
+      <use href="#c10" x="0"/><use href="#c10" x="48"/><use href="#c10" x="96"/><use href="#c10" x="144"/>
+      <use href="#c5" x="192"/><use href="#p" x="192" y="185" width="36" height="36"/><use href="#p" x="192" y="222" width="36" height="36"/><use href="#p" x="192" y="259" width="36" height="36"/>
+    </g>
+    <g transform="translate(1168 92)" opacity=".42">
+      <use href="#c10" x="0"/><use href="#c10" x="48"/><use href="#c10" x="96"/><use href="#c10" x="144"/>
+      <use href="#p" x="192" width="36" height="36"/>
+    </g>
+  </svg>
+  <p class="source"><span>Each aircraft is one cancelled flight, July to September 2026. Sample data.</span><span>3</span></p>
+</section>
+
+<!-- 4 -->
+<section class="slide on-blue">
+  <h2>Great Falls lost $400,000. Seattle and Boise earned $2.3 million</h2>
+  <svg class="proof" viewBox="0 0 1408 528" role="img" aria-label="Route map from Spokane with operating profit: Seattle 1.2 million, Boise 1.1, Bozeman 0.7, Portland 0.5, Kalispell minus 0.1, Great Falls minus 0.4">
+    <g fill="none" stroke="#ffd21f">
+      <path d="M649 90L311 108" stroke-width="30"/>
+      <path d="M649 90L742 504" stroke-width="27.5"/>
+      <path d="M649 90L1102 278" stroke-width="17.5"/>
+      <path d="M649 90L290 297" stroke-width="12.5"/>
+    </g>
+    <g fill="none" stroke="#ff7a66" stroke-dasharray="18 10">
+      <path d="M649 90L881 20" stroke-width="2.5"/>
+      <path d="M649 90L1086 105" stroke-width="10"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="649" cy="90" r="26"/>
+      <circle cx="311" cy="108" r="11"/><circle cx="742" cy="504" r="11"/><circle cx="1102" cy="278" r="11"/>
+      <circle cx="290" cy="297" r="11"/><circle cx="881" cy="20" r="11"/><circle cx="1086" cy="105" r="11"/>
+    </g>
+    <g fill="#ffffff" font-size="28">
+      <text x="649" y="46" text-anchor="middle" font-weight="800">Spokane</text>
+      <g text-anchor="end">
+        <text x="284" y="100">Seattle</text><text x="284" y="136" font-size="36" font-weight="800">+$1.2M</text>
+        <text x="264" y="289">Portland</text><text x="264" y="325" font-size="36" font-weight="800">+$0.5M</text>
+      </g>
+      <text x="768" y="484">Boise</text><text x="768" y="520" font-size="36" font-weight="800">+$1.1M</text>
+      <text x="1126" y="270">Bozeman</text><text x="1126" y="306" font-size="36" font-weight="800">+$0.7M</text>
+      <text x="904" y="26">Kalispell</text><text x="904" y="62" font-size="36" font-weight="800">−$0.1M</text>
+      <text x="1110" y="97">Great Falls</text><text x="1110" y="133" font-size="36" font-weight="800">−$0.4M</text>
+      <text x="1000" y="448">From March 1, Great Falls</text>
+      <text x="1000" y="484">goes from three flights a</text>
+      <text x="1000" y="520">day to two.</text>
+    </g>
+    <g fill="#ffffff" font-size="22">
+      <text x="0" y="490">Thicker line, larger profit or loss.</text>
+      <text x="0" y="520">Dashed routes lost money.</text>
+    </g>
+  </svg>
+  <p class="source"><span>Operating profit by route, July to September 2026. Routes total $3.0M. Sample data.</span><span>4</span></p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2>Our cushion halved in a year, from eight seats a flight to four</h2>
+  <svg class="proof" viewBox="0 0 1408 528" role="img" aria-label="Passengers per flight against break-even, eight quarters. The gap was 8 seats in the third quarter of 2025 and 4 in the third quarter of 2026">
+    <g stroke="#ffffff" stroke-opacity=".2"><path d="M70 20H1130M70 130H1130M70 240H1130M70 350H1130M70 460H1130"/></g>
+    <path d="M70 212.5L221.4 295L372.9 185L524.3 102.5L675.7 185L827.1 267.5L978.6 157.5L1130 130V240L978.6 267.5L827.1 267.5L675.7 295L524.3 322.5L372.9 322.5L221.4 350L70 350Z" fill="#ffd21f"/>
+    <path d="M70 212.5L221.4 295L372.9 185L524.3 102.5L675.7 185L827.1 267.5L978.6 157.5L1130 130" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M70 350L221.4 350L372.9 322.5L524.3 322.5L675.7 295L827.1 267.5L978.6 267.5L1130 240" fill="none" stroke="#a9c0dd" stroke-width="7" stroke-linejoin="round"/>
+    <g font-size="22" fill="#ffffff" text-anchor="end">
+      <text x="54" y="28">60</text><text x="54" y="138">56</text><text x="54" y="248">52</text><text x="54" y="358">48</text><text x="54" y="468">44</text>
+    </g>
+    <text x="80" y="52" font-size="22" fill="#ffffff">Passengers per 72-seat flight</text>
+    <g font-size="22" fill="#ffffff" text-anchor="middle">
+      <text x="70" y="502">Q4 2024</text><text x="221.4" y="502">Q1 2025</text><text x="372.9" y="502">Q2</text><text x="524.3" y="502">Q3</text>
+      <text x="675.7" y="502">Q4</text><text x="827.1" y="502">Q1 2026</text><text x="978.6" y="502">Q2</text><text x="1130" y="502">Q3</text>
+    </g>
+    <g fill="#0f2747" font-weight="800">
+      <text x="524.3" y="236" font-size="40" text-anchor="middle">8 seats</text>
+      <text x="1116" y="207" font-size="32" text-anchor="end">4 seats</text>
+    </g>
+    <path d="M827.1 280V384" stroke="#ffffff" stroke-width="2"/>
+    <text x="827.1" y="412" font-size="24" fill="#ffffff" text-anchor="middle">Last winter: no cushion</text>
+    <g font-size="24" fill="#ffffff">
+      <text x="1154" y="130" font-size="36" font-weight="800">56</text><text x="1204" y="130">seats sold</text>
+      <text x="1154" y="244" font-size="36" font-weight="800" fill="#a9c0dd">52</text><text x="1204" y="244" fill="#a9c0dd">to break even</text>
+    </g>
+  </svg>
+  <p class="source"><span>Quarterly averages. The vertical axis starts at 44. Sample data.</span><span>5</span></p>
+</section>
+
+<!-- 6 -->
+<section class="slide halves">
+  <div class="ask">
+    <h2>Approve <span class="nowrap">$2.6 million</span> for a spare engine</h2>
+    <dl>
+      <dt>Without it</dt><dd>Engine cancellations cost about $750,000 in the third quarter.</dd>
+      <dt>Payback</dt><dd>Under four quarters at that rate.</dd>
+      <dt>Deadline</dt><dd>Order by January 31 for delivery in May, before the summer schedule.</dd>
+    </dl>
+    <p class="source"><span>$1.2M shortfall x 151 of 240 flights. Sample data.</span><span>6</span></p>
+  </div>
+  <svg viewBox="0 0 800 900" width="800" height="900" role="img" aria-label="Six-blade turboprop propeller and engine seen from the front">
+    <defs>
+      <g id="blade">
+        <path d="M-20 -60L-24 -130C-56 -210 -58 -380 -40 -490Q-30 -528 0 -530Q30 -528 40 -490C58 -380 52 -210 24 -130L20 -60Z" fill="#e6edf5"/>
+        <path d="M0 -60V-530Q30 -528 40 -490C58 -380 52 -210 24 -130L20 -60Z" fill="#a9c0dd"/>
+        <path d="M-52 -400Q0 -388 52 -400L49 -432Q0 -420 -49 -432Z" fill="#ffd21f"/>
+      </g>
+    </defs>
+    <rect width="800" height="900" fill="#0f2747"/>
+    <path d="M0 372L800 352V432L0 420Z" fill="#1d3d69"/>
+    <path d="M280 450C280 330 350 270 450 270S620 330 620 450V560C620 660 550 710 450 710S280 660 280 560Z" fill="#2b4e7e"/>
+    <path d="M345 604Q450 648 555 604Q540 676 450 678Q360 676 345 604Z" fill="#0b1c34"/>
+    <g transform="translate(450 450)">
+      <use href="#blade" transform="rotate(12)"/><use href="#blade" transform="rotate(72)"/><use href="#blade" transform="rotate(132)"/>
+      <use href="#blade" transform="rotate(192)"/><use href="#blade" transform="rotate(252)"/><use href="#blade" transform="rotate(312)"/>
+      <circle r="92" fill="#ffd21f"/>
+      <path d="M0 92A92 92 0 0 0 65 -65A120 120 0 0 1 -65 65A92 92 0 0 0 0 92Z" fill="#d9ad00"/>
+      <circle cx="-8" cy="-8" r="12" fill="#0f2747"/>
+    </g>
+  </svg>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dose — medication reminder app</title>
+<style>
+  :root {
+    --paper: #F5F0E6;
+    --card: #FFFCF6;
+    --ink: #1D3229;
+    --ink-soft: #5E6F66;
+    --line: #E4DCCB;
+    --forest: #1F4034;
+    --forest-deep: #163027;
+    --leaf: #3E7F63;
+    --mint: #DCEBDD;
+    --coral: #DD5B3A;
+    --coral-soft: #FBE3D8;
+    --butter: #F3C95B;
+    --butter-soft: #FBF0CC;
+    --sky: #7FA9C9;
+    --sky-soft: #DFEAF2;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(900px 500px at 15% 0%, #EFE6D2 0%, transparent 60%),
+      radial-gradient(800px 500px at 90% 100%, #E3EBDD 0%, transparent 60%),
+      #EAE3D3;
+    min-height: 100vh;
+    padding: 48px 24px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .intro { text-align: center; margin-bottom: 40px; }
+  .intro .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--serif); font-size: 30px; letter-spacing: -0.5px;
+  }
+  .intro .brand i {
+    width: 30px; height: 14px; border-radius: 7px; transform: rotate(-35deg);
+    background: linear-gradient(90deg, var(--coral) 50%, var(--card) 50%);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .intro p { color: var(--ink-soft); font-size: 15px; margin-top: 8px; }
+
+  .stage {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: 44px; flex-wrap: nowrap;
+  }
+  @media (max-width: 1140px) { .stage { zoom: .82; } }
+  @media (max-width: 940px)  { .stage { zoom: .66; gap: 32px; } }
+  @media (max-width: 760px)  { .stage { zoom: 1; flex-wrap: wrap; gap: 40px; } }
+
+  figure { display: flex; flex-direction: column; align-items: center; }
+  figcaption { margin-top: 20px; text-align: center; }
+  figcaption b {
+    display: block; font-family: var(--serif); font-weight: 600; font-size: 18px;
+  }
+  figcaption span { font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Phone shell ---------- */
+  .phone {
+    width: 336px; height: 708px; padding: 8px;
+    border-radius: 52px; background: #14201B;
+    box-shadow: 0 30px 60px -20px rgba(29, 50, 41, .45), 0 0 0 1px #2B3A34 inset;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 44px; overflow: hidden;
+    background: var(--paper);
+    display: flex; flex-direction: column;
+  }
+  .status {
+    height: 46px; flex: none; padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 600; position: relative;
+  }
+  .status::after {
+    content: ""; position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+    width: 92px; height: 26px; border-radius: 14px; background: #14201B;
+  }
+  .status .sys { display: flex; align-items: center; gap: 6px; }
+  .status svg { display: block; }
+  .home-bar {
+    position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 4px; border-radius: 2px; background: var(--ink); opacity: .85;
+  }
+  .content { flex: 1; padding: 6px 20px 0; overflow: hidden; }
+
+  .tabs {
+    flex: none; height: 76px; padding: 8px 14px 22px;
+    display: flex; justify-content: space-around;
+    background: var(--card); border-top: 1px solid var(--line);
+  }
+  .tabs button {
+    all: unset; cursor: pointer; width: 64px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 600; color: #8E988F;
+  }
+  .tabs button.on { color: var(--forest); }
+  .tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Pill glyphs ---------- */
+  .glyph {
+    width: 44px; height: 44px; border-radius: 14px; flex: none;
+    display: grid; place-items: center;
+  }
+  .capsule {
+    width: 26px; height: 12px; border-radius: 6px; transform: rotate(-35deg);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .tablet {
+    width: 20px; height: 20px; border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-size: 100% 1.5px; background-repeat: no-repeat; background-position: center;
+  }
+  .g-sky    { background: var(--sky-soft); }
+  .g-sky .tablet { background-color: var(--sky); }
+  .g-coral  { background: var(--coral-soft); }
+  .g-coral .capsule { background: linear-gradient(90deg, var(--coral) 50%, #fff 50%); }
+  .g-butter { background: var(--butter-soft); }
+  .g-butter .capsule { background: linear-gradient(90deg, var(--butter) 50%, #FFF6D6 50%); }
+  .g-mint   { background: var(--mint); }
+  .g-mint .tablet { background-color: #9CC7AC; }
+
+  /* ---------- Screen 1: Today ---------- */
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .head small { font-size: 12.5px; color: var(--ink-soft); font-weight: 500; }
+  .head h1 { font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: -0.4px; margin-top: 2px; }
+  .round {
+    all: unset; cursor: pointer; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--forest); color: var(--paper);
+    display: grid; place-items: center; font-size: 24px; line-height: 1; font-weight: 300;
+  }
+
+  .week { display: flex; justify-content: space-between; margin-top: 16px; }
+  .week div {
+    width: 36px; padding: 7px 0 8px; border-radius: 14px; text-align: center;
+    font-size: 10.5px; font-weight: 600; color: var(--ink-soft);
+  }
+  .week div b { display: block; margin-top: 4px; font-size: 15px; color: var(--ink); font-weight: 600; }
+  .week .past::after {
+    content: ""; display: block; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--leaf); margin: 4px auto 0;
+  }
+  .week .now { background: var(--forest); color: #BFD3C6; }
+  .week .now b { color: #fff; }
+  .week .now::after {
+    content: ""; display: block; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--butter); margin: 4px auto 0;
+  }
+  .week .next::after { content: ""; display: block; height: 5px; margin-top: 4px; }
+
+  .summary {
+    margin-top: 14px; padding: 14px 16px; border-radius: 22px;
+    background: var(--card); border: 1px solid var(--line);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .ring { position: relative; width: 58px; height: 58px; flex: none; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring span {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 17px; font-weight: 600;
+  }
+  .summary p { font-size: 15px; font-weight: 600; }
+  .summary small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--ink-soft); font-weight: 400; }
+
+  .label {
+    margin: 16px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  .dose {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 20px; margin-bottom: 8px;
+    background: var(--card); border: 1px solid var(--line);
+  }
+  .dose .info { flex: 1; min-width: 0; }
+  .dose .time { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); }
+  .dose .name { font-size: 15.5px; font-weight: 600; margin-top: 1px; }
+  .dose .meta { font-size: 12px; color: var(--ink-soft); margin-top: 1px; }
+  .dose.done { background: transparent; border-style: dashed; }
+  .dose.done .name { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: #A9B3AB; }
+  .dose.due { border: 1.5px solid var(--coral); background: #FFF8F3; }
+  .dose.due .time { color: #B8401F; }
+  .check {
+    width: 30px; height: 30px; border-radius: 50%; flex: none;
+    background: var(--leaf); display: grid; place-items: center;
+  }
+  .check svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .take {
+    all: unset; cursor: pointer; flex: none;
+    padding: 9px 16px; border-radius: 999px;
+    background: var(--coral); color: #fff; font-size: 13.5px; font-weight: 700;
+  }
+  .empty { width: 30px; height: 30px; border-radius: 50%; flex: none; border: 1.5px solid #C9C2B2; }
+
+  /* ---------- Screen 2: Reminder ---------- */
+  .screen.dark { background: var(--forest); color: #F5F0E6; }
+  .screen.dark .status::after { background: #0C1814; }
+  .screen.dark .home-bar { background: #F5F0E6; }
+  .rem { flex: 1; display: flex; flex-direction: column; padding: 6px 22px 30px; }
+  .rem-top { display: flex; justify-content: space-between; align-items: center; }
+  .rem-top span {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #A9C4B4;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .rem-top span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--butter); }
+  .close {
+    all: unset; cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,.1); display: grid; place-items: center;
+  }
+  .close svg { width: 14px; height: 14px; stroke: #F5F0E6; stroke-width: 2; stroke-linecap: round; }
+
+  .halo {
+    margin: 22px auto 0; width: 208px; height: 208px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.09);
+    display: grid; place-items: center;
+  }
+  .halo > div {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    display: grid; place-items: center;
+  }
+  .halo > div > div {
+    width: 112px; height: 112px; border-radius: 50%;
+    background: var(--paper); display: grid; place-items: center;
+    box-shadow: 0 14px 30px -8px rgba(0,0,0,.45);
+  }
+  .big-capsule {
+    width: 68px; height: 30px; border-radius: 15px; transform: rotate(-35deg);
+    background: linear-gradient(90deg, var(--coral) 50%, #fff 50%);
+    box-shadow: inset 0 0 0 2px var(--ink), inset 0 -6px 0 rgba(0,0,0,.08);
+  }
+
+  .rem-time { text-align: center; margin-top: 20px; font-family: var(--serif); font-size: 50px; letter-spacing: -1.5px; line-height: 1; }
+  .rem-time sup { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; margin-left: 5px; color: #A9C4B4; vertical-align: top; position: relative; top: 8px; }
+  .rem h2 { text-align: center; font-size: 19px; font-weight: 600; margin-top: 12px; }
+  .rem .sub { text-align: center; font-size: 13.5px; color: #A9C4B4; margin-top: 4px; }
+
+  .chips { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+  .chips span {
+    padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12);
+  }
+
+  .actions { margin-top: auto; }
+  .primary {
+    all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; height: 56px; border-radius: 20px; box-sizing: border-box;
+    background: var(--butter); color: var(--forest-deep); font-size: 16.5px; font-weight: 700;
+  }
+  .primary svg { width: 18px; height: 18px; stroke: var(--forest-deep); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .pair { display: flex; gap: 10px; margin-top: 10px; }
+  .ghost {
+    all: unset; cursor: pointer; flex: 1; height: 48px; border-radius: 18px; text-align: center;
+    line-height: 48px; font-size: 14.5px; font-weight: 600;
+    border: 1px solid rgba(255,255,255,.22);
+  }
+  .refill { text-align: center; font-size: 12px; color: #A9C4B4; margin-top: 14px; }
+  .refill b { color: #F5F0E6; font-weight: 600; }
+
+  /* ---------- Screen 3: Progress ---------- */
+  .stats { display: flex; gap: 10px; margin-top: 14px; }
+  .stat { flex: 1; padding: 13px 14px; border-radius: 20px; }
+  .stat small { font-size: 11.5px; font-weight: 600; opacity: .8; }
+  .stat strong { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -0.8px; line-height: 1.15; margin-top: 2px; }
+  .stat strong em { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0; margin-left: 3px; }
+  .stat.a { background: var(--forest); color: #F5F0E6; }
+  .stat.b { background: var(--butter-soft); border: 1px solid #EBDCA6; }
+
+  .cal {
+    margin-top: 12px; padding: 12px 12px 10px; border-radius: 22px;
+    background: var(--card); border: 1px solid var(--line);
+  }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; justify-items: center; }
+  .grid .dow { font-size: 10px; font-weight: 700; color: #97A198; padding-bottom: 3px; }
+  .grid .d {
+    width: 27px; height: 27px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 11.5px; font-weight: 600;
+  }
+  .d.full    { background: var(--leaf); color: #fff; }
+  .d.part    { background: var(--butter); color: var(--forest-deep); }
+  .d.miss    { background: var(--coral-soft); color: #A93A1C; box-shadow: inset 0 0 0 1.5px var(--coral); }
+  .d.today   { box-shadow: inset 0 0 0 2px var(--forest); color: var(--forest); }
+  .d.future  { color: #B4B9AE; }
+  .legend { display: flex; justify-content: center; gap: 14px; margin-top: 8px; font-size: 10.5px; color: var(--ink-soft); font-weight: 500; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+
+  .med { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .med .nm { width: 96px; font-size: 13px; font-weight: 600; }
+  .med .bar { flex: 1; height: 8px; border-radius: 4px; background: #E6DFCE; overflow: hidden; }
+  .med .bar i { display: block; height: 100%; border-radius: 4px; }
+  .med .pc { width: 36px; text-align: right; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <div class="brand"><i></i>Dose</div>
+  <p>A calm medication reminder — today's schedule, the reminder itself, and monthly progress.</p>
+</header>
+
+<main class="stage">
+
+  <!-- ============ 1. TODAY ============ -->
+  <figure>
+    <div class="phone">
+      <div class="screen">
+        <div class="status">
+          <span>9:00</span>
+          <span class="sys">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <div class="content">
+          <div class="head">
+            <div>
+              <small>Monday, December 28</small>
+              <h1>Good morning, Sam</h1>
+            </div>
+            <button class="round" aria-label="Add medication">+</button>
+          </div>
+
+          <div class="week" aria-label="This week">
+            <div class="past">SUN<b>27</b></div>
+            <div class="now">MON<b>28</b></div>
+            <div class="next">TUE<b>29</b></div>
+            <div class="next">WED<b>30</b></div>
+            <div class="next">THU<b>31</b></div>
+            <div class="next">FRI<b>1</b></div>
+            <div class="next">SAT<b>2</b></div>
+          </div>
+
+          <div class="summary">
+            <div class="ring">
+              <svg width="58" height="58" viewBox="0 0 58 58">
+                <circle cx="29" cy="29" r="25" fill="none" stroke="#E6DFCE" stroke-width="6"/>
+                <circle cx="29" cy="29" r="25" fill="none" stroke="#3E7F63" stroke-width="6" stroke-linecap="round" stroke-dasharray="39.3 157.1"/>
+              </svg>
+              <span>1/4</span>
+            </div>
+            <p>1 of 4 doses taken<small>Next up: Metformin, due now</small></p>
+          </div>
+
+          <div class="label">Today's schedule</div>
+
+          <div class="dose done">
+            <div class="glyph g-sky"><div class="tablet"></div></div>
+            <div class="info">
+              <div class="time">8:00 AM · Taken at 8:04</div>
+              <div class="name">Levothyroxine</div>
+            </div>
+            <div class="check" aria-label="Taken"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></div>
+          </div>
+
+          <div class="dose due">
+            <div class="glyph g-coral"><div class="capsule"></div></div>
+            <div class="info">
+              <div class="time">9:00 AM · Due now</div>
+              <div class="name">Metformin</div>
+              <div class="meta">500 mg · 1 tablet with food</div>
+            </div>
+            <button class="take">Take</button>
+          </div>
+
+          <div class="dose">
+            <div class="glyph g-butter"><div class="capsule"></div></div>
+            <div class="info">
+              <div class="time">1:00 PM</div>
+              <div class="name">Vitamin D3</div>
+              <div class="meta">1,000 IU · 1 softgel</div>
+            </div>
+            <div class="empty"></div>
+          </div>
+
+          <div class="dose">
+            <div class="glyph g-mint"><div class="tablet"></div></div>
+            <div class="info">
+              <div class="time">9:00 PM</div>
+              <div class="name">Atorvastatin</div>
+              <div class="meta">20 mg · 1 tablet</div>
+            </div>
+            <div class="empty"></div>
+          </div>
+        </div>
+
+        <nav class="tabs">
+          <button class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Today</button>
+          <button><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M12 7.4v9.2" transform="rotate(-35 12 12)"/></svg>Meds</button>
+          <button><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>Progress</button>
+          <button><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.200 1.900 7 5.500"/></svg>Profile</button>
+        </nav>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+    <figcaption><b>Today</b><span>The day's doses at a glance</span></figcaption>
+  </figure>
+
+  <!-- ============ 2. REMINDER ============ -->
+  <figure>
+    <div class="phone">
+      <div class="screen dark">
+        <div class="status">
+          <span>9:00</span>
+          <span class="sys">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <div class="rem">
+          <div class="rem-top">
+            <span>Reminder</span>
+            <button class="close" aria-label="Close"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+          </div>
+
+          <div class="halo"><div><div><div class="big-capsule"></div></div></div></div>
+
+          <div class="rem-time">9:00<sup>AM</sup></div>
+          <h2>Time for your Metformin</h2>
+          <p class="sub">Second dose of the day</p>
+
+          <div class="chips">
+            <span>500 mg</span><span>1 tablet</span><span>With food</span>
+          </div>
+
+          <div class="actions">
+            <button class="primary"><svg viewBox="0 0 18 18"><path d="M3.500 9.500l3.700 3.700L14.500 5.500"/></svg>Mark as taken</button>
+            <div class="pair">
+              <button class="ghost">Snooze 10 min</button>
+              <button class="ghost">Skip dose</button>
+            </div>
+            <p class="refill"><b>12 tablets left</b> · Refill by Jan 3</p>
+          </div>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+    <figcaption><b>Reminder</b><span>One clear action when a dose is due</span></figcaption>
+  </figure>
+
+  <!-- ============ 3. PROGRESS ============ -->
+  <figure>
+    <div class="phone">
+      <div class="screen">
+        <div class="status">
+          <span>9:00</span>
+          <span class="sys">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg>
+          </span>
+        </div>
+
+        <div class="content">
+          <div class="head">
+            <div>
+              <small>Your progress</small>
+              <h1>December 2026</h1>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat a"><small>Doses taken</small><strong>96<em>%</em></strong></div>
+            <div class="stat b"><small>Current streak</small><strong>10<em>days</em></strong></div>
+          </div>
+
+          <div class="cal">
+            <div class="grid" id="cal"></div>
+            <div class="legend">
+              <span><i style="background:var(--leaf)"></i>All taken</span>
+              <span><i style="background:var(--butter)"></i>Some missed</span>
+              <span><i style="background:var(--coral)"></i>None taken</span>
+            </div>
+          </div>
+
+          <div class="label">By medication</div>
+          <div class="med"><span class="nm">Levothyroxine</span><span class="bar"><i style="width:100%;background:var(--sky)"></i></span><span class="pc">100%</span></div>
+          <div class="med"><span class="nm">Metformin</span><span class="bar"><i style="width:93%;background:var(--coral)"></i></span><span class="pc">93%</span></div>
+          <div class="med"><span class="nm">Vitamin D3</span><span class="bar"><i style="width:96%;background:var(--butter)"></i></span><span class="pc">96%</span></div>
+          <div class="med"><span class="nm">Atorvastatin</span><span class="bar"><i style="width:93%;background:#9CC7AC"></i></span><span class="pc">93%</span></div>
+        </div>
+
+        <nav class="tabs">
+          <button><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Today</button>
+          <button><svg viewBox="0 0 24 24"><rect x="2.500" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M12 7.400v9.200" transform="rotate(-35 12 12)"/></svg>Meds</button>
+          <button class="on"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>Progress</button>
+          <button><svg viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.8-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/></svg>Profile</button>
+        </nav>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+    <figcaption><b>Progress</b><span>Streaks and a month of history</span></figcaption>
+  </figure>
+
+</main>
+
+<script>
+  // December 2026 starts on a Tuesday; today is Monday the 28th.
+  (function () {
+    var cal = document.getElementById('cal');
+    var html = '';
+    ['S','M','T','W','T','F','S'].forEach(function (d) { html += '<span class="dow">' + d + '</span>'; });
+    var offset = 2, today = 28, partial = [6, 13], missed = [17];
+    for (var i = 0; i < offset; i++) html += '<span></span>';
+    for (var day = 1; day <= 31; day++) {
+      var cls = 'full';
+      if (day > today) cls = 'future';
+      else if (day === today) cls = 'today';
+      else if (missed.indexOf(day) > -1) cls = 'miss';
+      else if (partial.indexOf(day) > -1) cls = 'part';
+      html += '<span class="d ' + cls + '">' + day + '</span>';
+    }
+    cal.innerHTML = html;
+  })();
+</script>
+</body>
+</html>

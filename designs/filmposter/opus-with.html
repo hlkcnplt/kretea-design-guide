@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Bring a chair: outdoor film festival, August 5 to 7, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root {
+  --night: #0c2143;
+  --pale: #eaf0f8;
+  --day: #f8e08e;
+  --coral: #f4775c;
+  --coral-shade: #c9543c;
+  --day-shade: #d9b954;
+  --pale-shade: #b3c3da;
+  --display: 'Jost', 'Century Gothic', Futura, 'Avenir Next', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--night); }
+.poster {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 1080px; height: 1350px; padding: 248px 80px 60px;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--night); color: var(--pale);
+  font-family: var(--display);
+}
+.scene { position: absolute; inset: 0; z-index: -1; display: block; width: 1080px; height: 1350px; }
+h1, h2, p { margin: 0; }
+h1 {
+  grid-row: 1; padding-left: 50px;
+  font-size: 176px; font-weight: 500; line-height: 0.92; letter-spacing: -0.03em;
+  color: var(--night);
+}
+h1 span, h2 span, p span { display: block; white-space: nowrap; }
+.details { grid-row: 3; }
+h2 {
+  font-size: 96px; font-weight: 500; line-height: 1; letter-spacing: -0.03em;
+  color: var(--day);
+}
+.facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px;
+  margin-top: 24px; font-size: 29px; line-height: 40px; font-weight: 400;
+}
+
+/* The same land is drawn twice: once at night, once by day inside the screen */
+.at-night { --far: #1f4070; --near: #16315a; --tree: #2c5288; }
+.by-day   { --far: #8dbb78; --near: #3f7d57; --tree: #2f6146; }
+</style>
+</head>
+<body>
+<main class="poster">
+
+  <svg class="scene" viewBox="0 0 1080 1350" role="img" aria-label="A field at night. A large screen shows the same field in daylight, and five mismatched chairs face it.">
+    <defs>
+      <clipPath id="screen"><rect x="80" y="210" width="920" height="640"/></clipPath>
+      <g id="land">
+        <path fill="var(--far)" d="M0 690C150 640 300 640 470 690S800 740 1080 650V1350H0Z"/>
+        <path fill="none" stroke="var(--tree)" stroke-width="13" stroke-linecap="round" d="M988 690V590M988 648L1018 612M988 632L962 604"/>
+        <path fill="var(--tree)" d="M936 634C908 624 908 586 932 576C926 542 962 520 986 534C1012 514 1048 536 1042 570C1068 584 1064 624 1036 632C1018 648 1000 640 988 634C972 646 950 646 936 634Z"/>
+        <path fill="var(--near)" d="M0 790C200 740 420 760 620 790S930 800 1080 750V1350H0Z"/>
+      </g>
+    </defs>
+
+    <!-- Star trails. Each arc is 24 degrees, the turn of the sky in a 96-minute film. -->
+    <g transform="translate(760 715)" fill="none" stroke="var(--pale)" stroke-width="2.5" stroke-linecap="round">
+      <circle r="338" pathLength="360" stroke-dasharray="24 17 24 39" stroke-dashoffset="12"/>
+      <circle r="366" pathLength="360" stroke-dasharray="24 31 24 12" stroke-dashoffset="47" opacity=".6"/>
+      <circle r="398" pathLength="360" stroke-dasharray="24 22 24 44" stroke-dashoffset="71"/>
+      <circle r="424" pathLength="360" stroke-dasharray="24 13 24 36" stroke-dashoffset="20" opacity=".5"/>
+      <circle r="456" pathLength="360" stroke-dasharray="24 28 24 19" stroke-dashoffset="88" opacity=".8"/>
+      <circle r="484" pathLength="360" stroke-dasharray="24 41 24 15" stroke-dashoffset="33" opacity=".6"/>
+      <circle r="520" pathLength="360" stroke-dasharray="24 16 24 27" stroke-dashoffset="58" stroke="var(--day)" stroke-width="4"/>
+      <circle r="546" pathLength="360" stroke-dasharray="24 33 24 21" stroke-dashoffset="5" opacity=".6"/>
+      <circle r="574" pathLength="360" stroke-dasharray="24 19 24 46" stroke-dashoffset="76"/>
+      <circle r="598" pathLength="360" stroke-dasharray="24 25 24 14" stroke-dashoffset="41" opacity=".5"/>
+      <circle r="630" pathLength="360" stroke-dasharray="24 37 24 18" stroke-dashoffset="94" stroke-width="4"/>
+      <circle r="656" pathLength="360" stroke-dasharray="24 14 24 32" stroke-dashoffset="27" opacity=".7"/>
+      <circle r="686" pathLength="360" stroke-dasharray="24 29 24 23" stroke-dashoffset="63" stroke="var(--coral)" stroke-width="4"/>
+      <circle r="714" pathLength="360" stroke-dasharray="24 20 24 38" stroke-dashoffset="9" opacity=".6"/>
+      <circle r="744" pathLength="360" stroke-dasharray="24 35 24 16" stroke-dashoffset="82"/>
+      <circle r="770" pathLength="360" stroke-dasharray="24 18 24 26" stroke-dashoffset="50" opacity=".5"/>
+      <circle r="802" pathLength="360" stroke-dasharray="24 27 24 42" stroke-dashoffset="18" stroke="var(--day)" stroke-width="4"/>
+      <circle r="830" pathLength="360" stroke-dasharray="24 15 24 30" stroke-dashoffset="69" opacity=".7"/>
+      <circle r="862" pathLength="360" stroke-dasharray="24 34 24 20" stroke-dashoffset="37"/>
+      <circle r="890" pathLength="360" stroke-dasharray="24 21 24 28" stroke-dashoffset="90" opacity=".5"/>
+      <circle r="922" pathLength="360" stroke-dasharray="24 17 24 40" stroke-dashoffset="25" stroke-width="4"/>
+      <circle r="950" pathLength="360" stroke-dasharray="24 30 24 15" stroke-dashoffset="54" opacity=".7"/>
+      <circle r="980" pathLength="360" stroke-dasharray="24 23 24 33" stroke-dashoffset="79"/>
+      <circle r="1010" pathLength="360" stroke-dasharray="24 16 24 24" stroke-dashoffset="14" opacity=".6"/>
+    </g>
+
+    <!-- Night land, light spilling on the grass, posts -->
+    <use href="#land" class="at-night"/>
+    <ellipse cx="540" cy="912" rx="530" ry="64" fill="#244a78"/>
+    <path d="M190 850V900M890 850V900" stroke="var(--pale-shade)" stroke-width="16"/>
+
+    <!-- The screen: the same land by day -->
+    <g clip-path="url(#screen)">
+      <rect x="80" y="210" width="920" height="640" fill="var(--day)"/>
+      <circle cx="760" cy="715" r="120" fill="var(--coral)"/>
+      <use href="#land" class="by-day"/>
+    </g>
+    <rect x="80" y="210" width="920" height="640" fill="none" stroke="var(--pale)" stroke-width="10"/>
+
+    <!-- Adirondack chair -->
+    <g transform="translate(160 962) scale(1.08)">
+      <path d="M-66 -96L-72 0M66 -96L72 0" stroke="var(--pale-shade)" stroke-width="15"/>
+      <g fill="var(--pale)">
+        <path d="M-40 -30L-62 -196Q-54 -212 -38 -210L-24 -30Z"/>
+        <path d="M-22 -30L-34 -214Q-24 -228 -11 -226L-7 -30Z"/>
+        <path d="M-5 -30L-7 -230Q0 -236 7 -230L5 -30Z"/>
+        <path d="M22 -30L34 -214Q24 -228 11 -226L7 -30Z"/>
+        <path d="M40 -30L62 -196Q54 -212 38 -210L24 -30Z"/>
+      </g>
+      <path d="M-56 -158H56V-143H-56ZM-46 -58H46V-43H-46Z" fill="var(--pale-shade)"/>
+      <path d="M-88 -110H-48V-96H-88ZM48 -110H88V-96H48Z" fill="var(--pale)"/>
+    </g>
+
+    <!-- Ladder-back kitchen chair -->
+    <g transform="translate(352 962) scale(1.08)">
+      <path d="M-46 -24H46M-46 -52H46" stroke="var(--coral-shade)" stroke-width="8"/>
+      <path d="M-58 -106H58L54 -88H-54Z" fill="var(--coral-shade)"/>
+      <g fill="var(--coral)">
+        <path d="M-50 -216Q0 -238 50 -216V-192Q0 -212 -50 -192Z"/>
+        <path d="M-50 -178Q0 -198 50 -178V-156Q0 -175 -50 -156Z"/>
+        <path d="M-50 -142Q0 -160 50 -142V-122Q0 -139 -50 -122Z"/>
+      </g>
+      <path d="M-50 -232L-48 0M50 -232L48 0" stroke="var(--coral)" stroke-width="13" stroke-linecap="round"/>
+    </g>
+
+    <!-- Director's chair -->
+    <g transform="translate(556 962) scale(1.08)">
+      <path d="M-70 -98L70 -8M70 -98L-70 -8" stroke="var(--pale-shade)" stroke-width="11"/>
+      <circle cx="0" cy="-53" r="6" fill="var(--night)"/>
+      <path d="M-74 -226V-94M74 -226V-94" stroke="var(--pale)" stroke-width="11"/>
+      <path d="M-86 -146H-60V-134H-86ZM60 -146H86V-134H60ZM-84 -10H-52V2H-84ZM52 -10H84V2H52Z" fill="var(--pale)"/>
+      <path d="M-74 -106H74L66 -86Q0 -78 -66 -86Z" fill="var(--day-shade)"/>
+      <path d="M-82 -224H82V-164H-82Z" fill="var(--day)"/>
+      <path d="M-66 -224V-164M66 -224V-164" stroke="var(--day-shade)" stroke-width="3"/>
+    </g>
+
+    <!-- Child's chair -->
+    <g transform="translate(732 962) scale(1.08)">
+      <path d="M-30 -58L-36 0M30 -58L36 0" stroke="var(--coral-shade)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-28 -60V-100M28 -60V-100" stroke="var(--coral-shade)" stroke-width="9"/>
+      <path d="M-42 -66H42V-54H-42Z" fill="var(--coral-shade)"/>
+      <path fill="var(--coral)" fill-rule="evenodd" d="M-40 -84V-114Q-40 -138 -16 -138H16Q40 -138 40 -114V-84ZM-14 -122H14V-111H-14Z"/>
+    </g>
+
+    <!-- Webbed aluminum lawn chair -->
+    <g transform="translate(912 962) scale(1.08)">
+      <path d="M-62 -98L-70 0M62 -98L70 0M-67 -30H67" fill="none" stroke="var(--pale-shade)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M-50 -228h19v132h-19ZM-23 -228h19v132h-19ZM4 -228h19v132h-19ZM31 -228h19v132h-19Z" fill="var(--day)"/>
+      <path d="M-60 -218H60v19H-60ZM-60 -188H60v19H-60ZM-60 -158H60v19H-60ZM-60 -128H60v19H-60Z" fill="var(--coral)"/>
+      <path d="M-50 -218h19v19h-19ZM4 -218h19v19h-19ZM-23 -188h19v19h-19ZM31 -188h19v19h-19ZM-50 -158h19v19h-19ZM4 -158h19v19h-19ZM-23 -128h19v19h-19ZM31 -128h19v19h-19Z" fill="var(--day)"/>
+      <path d="M-62 -96V-218Q-62 -232 -48 -232H48Q62 -232 62 -218V-96Z" fill="none" stroke="var(--pale)" stroke-width="8"/>
+      <path d="M-88 -148H-60V-136H-88ZM60 -148H88V-136H60Z" fill="var(--pale)"/>
+    </g>
+  </svg>
+
+  <h1><span>Bring</span> <span>a chair</span></h1>
+
+  <section class="details">
+    <h2><span>Outdoor film festival</span> <span>August 5 to 7, 2027</span></h2>
+    <div class="facts">
+      <p><span>Thursday to Saturday</span> <span>Gates 7:00 p.m., film 9:00 p.m.</span></p>
+      <p><span>Harlan Meadow, 410 Creek Road</span> <span>$12 a night, under 12 free</span></p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

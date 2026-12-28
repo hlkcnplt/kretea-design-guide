@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Fernhouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sansita:wght@400;700;800;900&family=Reddit+Sans:wght@400..800&display=swap">
+<style>
+:root {
+  --ground: #0f4a43;   /* greenhouse glass, dark */
+  --ink: #fff5df;      /* warm paper white */
+  --main: #f6b53c;     /* the amber of a painted price board */
+  --on-main: #0f4a43;
+  --second: #1c6359;   /* selected rows, leaf green */
+  --signal: #ff9a7a;   /* the one action: place order */
+  --on-signal: #0f4a43;
+  --display: 'Sansita', 'Gill Sans', Calibri, 'Trebuchet MS', sans-serif;
+  --text: 'Reddit Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 1rem; line-height: 1.5; font-weight: 400; }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; overflow-wrap: break-word; }
+.nowrap { white-space: nowrap; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+/* Top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  padding: 20px clamp(20px, 5vw, 80px); border-bottom: 1px solid rgba(255, 245, 223, .16); }
+.mark { font-family: var(--display); font-weight: 800; font-size: 1.625rem; text-decoration: none; letter-spacing: -0.01em; }
+.steps { display: flex; gap: 8px 24px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: .875rem; }
+.steps li { color: #b9d3c6; }
+.steps li[aria-current="step"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--main); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.back { font-size: .875rem; font-weight: 700; color: #b9d3c6; }
+
+/* Headline */
+.hero { padding: clamp(48px, 7vw, 96px) clamp(20px, 5vw, 80px) clamp(40px, 5vw, 64px); }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 18ch; }
+.hero h1 em { font-style: normal; color: var(--main); }
+.hero p { margin-top: 24px; max-width: 52ch; font-size: 1.125rem; color: #b9d3c6; }
+
+/* Two fields: form on the glass, the board on amber */
+.checkout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.form { padding: 0 clamp(20px, 5vw, 80px) clamp(64px, 8vw, 120px); min-width: 0; }
+.group { padding: 40px 0; border-top: 1px solid rgba(255, 245, 223, .16); }
+.group:first-child { border-top: 0; padding-top: 0; }
+.group > h2 { font-size: 1.75rem; margin-bottom: 24px; }
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.fields .full { grid-column: 1 / -1; }
+.field { min-width: 0; }
+.field label, .field .lbl { display: block; font-size: .875rem; font-weight: 700; margin-bottom: 6px; }
+.field .opt { font-weight: 400; color: #b9d3c6; }
+.field input, .field select {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-radius: 4px;
+  background: var(--ink); color: var(--ground); font: inherit; font-size: 1rem;
+}
+.field input::placeholder { color: #4f7d74; }
+.field input:invalid:not(:placeholder-shown):not(:focus) { box-shadow: inset 0 0 0 2px var(--signal); }
+.hint { display: block; margin-top: 6px; font-size: .875rem; color: #b9d3c6; }
+
+/* Delivery speed: rows you pick */
+.choices { display: grid; gap: 0; border-top: 1px solid rgba(255, 245, 223, .16); }
+.choice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 16px;
+  padding: 20px 16px; margin: 0 -16px; border-bottom: 1px solid rgba(255, 245, 223, .16); border-radius: 4px; cursor: pointer; }
+.choice:has(input:checked) { background: var(--second); }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--signal); }
+.choice strong { display: block; font-size: 1.0625rem; }
+.choice small { display: block; color: #b9d3c6; font-size: .875rem; }
+.choice .cost { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+.pay-note { margin-top: 16px; font-size: .875rem; color: #b9d3c6; }
+
+.actions { margin-top: 40px; display: grid; gap: 16px; }
+.place { width: 100%; min-height: 56px; padding: 16px 28px; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--signal); color: var(--on-signal); font: inherit; font-size: 1.0625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.place:hover { background: #ffb29a; }
+.place:active { transform: translateY(1px); }
+.status { min-height: 1.5em; font-weight: 700; color: var(--ink); }
+
+/* Summary: the price board */
+.summary { background: var(--main); color: var(--on-main); position: sticky; top: 0; align-self: start; min-width: 0; }
+.summary .pic { display: block; width: 100%; height: auto; }
+.sum-body { padding: 8px clamp(24px, 3.5vw, 56px) clamp(48px, 6vw, 80px); }
+.sum-body h2 { font-size: 1.75rem; margin-bottom: 8px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: baseline;
+  padding: 16px 0; border-bottom: 2px solid rgba(15, 74, 67, .25); }
+.items .name strong { display: block; font-size: 1.0625rem; font-weight: 700; }
+.items .name small { font-size: .875rem; }
+.items .qty { font-variant-numeric: tabular-nums; font-weight: 700; }
+.items .price { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; min-width: 6ch; }
+.totals { display: grid; gap: 10px; padding-top: 20px; font-variant-numeric: tabular-nums; }
+.totals div { display: flex; justify-content: space-between; gap: 16px; }
+.totals .grand { align-items: baseline; margin-top: 14px; padding-top: 16px; border-top: 2px solid var(--on-main); }
+.totals .grand span:first-child { font-family: var(--display); font-weight: 800; font-size: 1.75rem; }
+.totals .grand span:last-child { font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1; }
+.sum-note { margin-top: 20px; font-size: .875rem; }
+
+/* Small screens: one column, board after the form */
+@media (max-width: 900px) {
+  .checkout { grid-template-columns: minmax(0, 1fr); }
+  .summary { position: static; }
+  .hero h1 { max-width: 20ch; }
+}
+@media (max-width: 560px) {
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .bar { padding-top: 16px; padding-bottom: 16px; }
+  .steps { font-size: .8125rem; gap: 6px 16px; }
+  .choice { margin: 0 -8px; padding: 18px 8px; }
+  .choice { grid-template-columns: auto minmax(0, 1fr); }
+  .choice .cost { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#">Fernhouse</a>
+  <ol class="steps">
+    <li>Cart</li>
+    <li aria-current="step">Checkout</li>
+    <li>Confirmed</li>
+  </ol>
+  <a class="back" href="#">Back to cart</a>
+</header>
+
+<section class="hero">
+  <h1>Order before <span class="nowrap">2 p.m.</span> and it arrives <em>Wednesday 30 December.</em></h1>
+  <p>Plants are packed on the morning they ship, in insulated boxes with a little extra soil for the roots. If one arrives damaged, we send a replacement.</p>
+</section>
+
+<main class="checkout">
+
+  <form class="form" id="checkout" novalidate>
+
+    <section class="group">
+      <h2>Contact</h2>
+      <div class="fields">
+        <div class="field full">
+          <label for="email">Email for your receipt</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Delivery address</h2>
+      <div class="fields">
+        <div class="field full">
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field full">
+          <label for="addr1">Street address</label>
+          <input id="addr1" name="address1" autocomplete="address-line1" required>
+        </div>
+        <div class="field full">
+          <label for="addr2">Apartment, suite, etc. <span class="opt">(optional)</span></label>
+          <input id="addr2" name="address2" autocomplete="address-line2">
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <select id="state" name="state" autocomplete="address-level1" required></select>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" required>
+          <span class="hint">Five digits. Sales tax is worked out from this.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Delivery speed</h2>
+      <div class="choices" role="radiogroup" aria-label="Delivery speed">
+        <label class="choice">
+          <input type="radio" name="speed" value="standard" checked>
+          <span><strong>Standard</strong><small>Arrives Wednesday 30 December</small></span>
+          <span class="cost">Free</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="speed" value="express">
+          <span><strong>Express</strong><small>Arrives Wednesday 30 December, before noon</small></span>
+          <span class="cost">$18.00</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Payment</h2>
+      <div class="fields">
+        <div class="field full">
+          <label for="card">Card number</label>
+          <input id="card" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" pattern="[0-9 ]{13,19}" required>
+        </div>
+        <div class="field">
+          <label for="exp">Expiry</label>
+          <input id="exp" name="exp" autocomplete="cc-exp" placeholder="MM / YY" pattern="[0-9]{2} ?/ ?[0-9]{2}" required>
+        </div>
+        <div class="field">
+          <label for="cvc">Security code</label>
+          <input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="3 or 4 digits" pattern="[0-9]{3,4}" required>
+        </div>
+      </div>
+      <p class="pay-note">Payment is encrypted and processed by our payment provider.</p>
+    </section>
+
+    <div class="actions">
+      <button class="place" type="submit" id="place">Place order for $146.00</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <aside class="summary" aria-labelledby="order-title">
+    <div>
+      <svg class="pic" viewBox="0 0 520 300" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#0f4a43" stroke-width="6" stroke-linecap="round">
+          <path d="M260 236 C232 170 170 120 118 58"/>
+          <path d="M262 236 C286 176 344 126 404 62"/>
+          <path d="M258 236 C252 180 258 130 276 40"/>
+        </g>
+        <g fill="#1c6359" stroke="#0f4a43" stroke-width="2">
+          <g transform="translate(112 70) rotate(-32)"><ellipse rx="48" ry="74"/></g>
+          <g transform="translate(400 76) rotate(30)"><ellipse rx="46" ry="72"/></g>
+          <g transform="translate(276 58) rotate(8)"><ellipse rx="40" ry="66"/></g>
+          <g transform="translate(170 150) rotate(-62)"><ellipse rx="40" ry="62"/></g>
+          <g transform="translate(352 150) rotate(60)"><ellipse rx="40" ry="62"/></g>
+        </g>
+        <g fill="none" stroke="#f6b53c" stroke-width="3" stroke-linecap="round">
+          <path d="M112 -4 V144" transform="translate(0 0) rotate(-32 112 70)"/>
+          <path d="M400 4 V148" transform="rotate(30 400 76)"/>
+          <path d="M276 -8 V124" transform="rotate(8 276 58)"/>
+          <path d="M170 88 V212" transform="rotate(-62 170 150)"/>
+          <path d="M352 88 V212" transform="rotate(60 352 150)"/>
+        </g>
+        <path d="M176 236 H344 L326 300 H194 Z" fill="#ff9a7a"/>
+        <rect x="162" y="218" width="196" height="26" fill="#ff9a7a"/>
+        <rect x="162" y="236" width="196" height="4" fill="#e8785a"/>
+      </svg>
+    </div>
+
+    <div class="sum-body">
+      <h2 id="order-title">Your order</h2>
+      <ul class="items">
+        <li>
+          <span class="name"><strong>Monstera deliciosa</strong><small>20 cm pot, about 60 cm tall</small></span>
+          <span class="qty">×1</span>
+          <span class="price">$58.00</span>
+        </li>
+        <li>
+          <span class="name"><strong>Calathea orbifolia</strong><small>14 cm pot</small></span>
+          <span class="qty">×2</span>
+          <span class="price">$64.00</span>
+        </li>
+        <li>
+          <span class="name"><strong>Sage ceramic pot</strong><small>14 cm, glazed inside</small></span>
+          <span class="qty">×1</span>
+          <span class="price">$24.00</span>
+        </li>
+      </ul>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span>$146.00</span></div>
+        <div><span>Delivery</span><span id="ship-amt">Free</span></div>
+        <div class="grand"><span>Total</span><span id="total-amt">$146.00</span></div>
+      </div>
+      <p class="sum-note">Sales tax is added once your ZIP code is entered.</p>
+    </div>
+  </aside>
+
+</main>
+
+<script>
+  (function () {
+    var STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+    var select = document.getElementById('state');
+    select.innerHTML = '<option value="">Choose a state</option>' + STATES.map(function (s) {
+      return '<option>' + s + '</option>';
+    }).join('');
+
+    var BASE = 146;
+    var COST = { standard: 0, express: 18 };
+    var form = document.getElementById('checkout');
+    var ship = document.getElementById('ship-amt');
+    var total = document.getElementById('total-amt');
+    var place = document.getElementById('place');
+    var status = document.getElementById('status');
+
+    function money(n) { return '$' + n.toFixed(2); }
+
+    function update() {
+      var speed = form.elements.speed.value;
+      var fee = COST[speed];
+      ship.textContent = fee === 0 ? 'Free' : money(fee);
+      total.textContent = money(BASE + fee);
+      place.textContent = 'Place order for ' + money(BASE + fee);
+    }
+    form.addEventListener('change', update);
+    update();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = form.checkValidity() && select.value !== '';
+      if (!ok) {
+        status.textContent = 'Check the highlighted fields. Each one needs a value.';
+        var firstBad = form.querySelector(':invalid') || select;
+        firstBad.focus();
+        return;
+      }
+      status.textContent = 'Demo only: nothing was charged. In the live shop this page goes to the confirmation step.';
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashby Ceramics Museum, Millbrook, Ohio</title>
+<meta name="description" content="All 1,840 pots on open shelves in an 1887 pottery works. Open Wednesday to Sunday at 41 Kiln Street, Millbrook, Ohio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316508a'/><path d='M11 5h10l-1 3c6 2 8 7 8 11 0 5-4 8-7 9H11c-3-1-7-4-7-9 0-4 2-9 8-11z' fill='%23f1f6f9'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@300..700&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+  :root {
+    --ground: #f1f6f9;      /* unglazed porcelain */
+    --ink: #0e2235;
+    --main: #16508a;        /* cobalt under the glaze */
+    --on-main: #f1f6f9;
+    --second: #a7c9e2;      /* thin cobalt wash */
+    --on-second: #0e2235;
+    --signal: #d2451f;      /* iron red */
+    --on-signal: #ffffff;
+    --quiet: #3a546e;       /* quiet text on the pale ground */
+    --display: 'Petrona', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --text: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --edge: clamp(20px, 4.5vw, 72px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, ol, figure, dl, dd, table { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 1.125rem; font-weight: 400; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4.4vw, 4rem); }
+  h3 { font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em; font-weight: 400; }
+  p { text-wrap: pretty; max-width: 62ch; }
+  p, li, td { overflow-wrap: break-word; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  ::selection { background: var(--ink); color: var(--ground); }
+  .nowrap { white-space: nowrap; }
+  .small { font-size: 0.875rem; line-height: 1.45; }
+
+  /* Every section is a full-width band with 12 columns and side edges. */
+  .band {
+    display: grid;
+    grid-template-columns: [full-start] var(--edge) [page-start] repeat(12, minmax(0, 1fr)) [page-end] var(--edge) [full-end];
+    padding-block: clamp(56px, 9vw, 136px);
+    align-items: start;
+  }
+  .band > * { grid-column: page; min-width: 0; }
+
+  /* A print: cobalt from edge to edge, white objects, small words at the side. */
+  .print { background: var(--main); color: var(--on-main); }
+  .print .caption { color: var(--second); }
+  .caption { font-size: 0.875rem; line-height: 1.45; color: var(--quiet); }
+
+  .action { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.6em 1.5em; background: var(--signal); color: var(--on-signal); font-weight: 700; text-decoration: none; transition: background-color 140ms, color 140ms; }
+  .action:hover { background: var(--ink); color: var(--ground); }
+  .print .action:hover, .top .action:hover { background: var(--ground); color: var(--ink); }
+  .action:active { translate: 0 1px; }
+
+  /* Header */
+  .top { background: var(--main); color: var(--on-main); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; min-height: 68px; padding: 8px var(--edge); }
+  .top .name { font-family: var(--display); font-size: 1.5rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; text-decoration: none; margin-right: auto; padding-block: 8px; }
+  .top nav ul { display: flex; flex-wrap: wrap; gap: 0 4px; }
+  .top nav a { display: block; padding: 10px 12px; font-size: 1rem; text-decoration: none; transition: background-color 140ms, color 140ms; }
+  .top nav a:hover { background: var(--on-main); color: var(--main); }
+  .top .action { min-height: 44px; padding: 0.4em 1.1em; font-size: 1rem; }
+
+  /* 1. First print: the shelf */
+  .hero { padding-block: 0; min-height: min(800px, calc(100svh - 68px)); grid-template-rows: 1fr; align-items: stretch; overflow: clip; }
+  .hero .words { grid-column: page-start / span 5; grid-row: 1; align-self: end; padding: 56px 32px 48px 0; }
+  .hero h1 { font-size: clamp(2.75rem, 5.4vw, 5.5rem); }
+  .hero .lede { margin-top: 24px; }
+  .hero .now { margin-top: 28px; font-weight: 700; }
+  .hero .fact { color: var(--second); }
+  .hero .action { margin-top: 20px; }
+  .hero .caption { margin-top: 40px; }
+  .hero .picture { grid-column: 7 / full-end; grid-row: 1; position: relative; min-height: 440px; }
+  .hero .picture svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* 2. Visit: words left, two tables right */
+  .visit .words { grid-column: page-start / span 5; }
+  .visit .words p { margin-top: 24px; }
+  .visit .tables { grid-column: 8 / page-end; display: grid; gap: 56px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding-bottom: 12px; font-family: var(--display); font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em; }
+  th, td { padding: 11px 12px; border-top: 1.5px solid var(--ink); text-align: left; font-weight: 400; vertical-align: baseline; }
+  tr:last-child th, tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+  td { text-align: right; white-space: nowrap; }
+  td.shut { color: var(--quiet); }
+  tr.today th, tr.today td { background: var(--second); color: var(--on-second); font-weight: 700; }
+  .tables .small { margin-top: 12px; color: var(--quiet); }
+
+  /* 3. Second print: the exhibition, pots standing on the bottom edge */
+  .show { padding-bottom: 0; row-gap: 0; }
+  .show h2 { grid-column: page-start / span 7; }
+  .show .detail { grid-column: 10 / page-end; display: grid; gap: 20px; }
+  .show .dates { font-weight: 700; }
+  .show .picture { grid-column: full; margin-top: clamp(40px, 6vw, 88px); height: clamp(200px, 29vw, 430px); }
+  .show .picture svg { width: 100%; height: 100%; }
+
+  /* 4. Collection: an index in large type */
+  .collection h2 { grid-column: page-start / span 6; }
+  .collection .intro { grid-column: 9 / page-end; align-self: end; }
+  .index { margin-top: clamp(40px, 5vw, 72px); }
+  .index li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 5.5rem; gap: 8px 32px; align-items: baseline; padding-block: 18px; border-top: 1.5px solid var(--ink); }
+  .index li:last-child { border-bottom: 1.5px solid var(--ink); }
+  .index .pot { font-family: var(--display); font-weight: 300; font-size: clamp(1.625rem, 3vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .index .note { color: var(--quiet); }
+  .index .bay { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* 5. Third print: the firing, drawn from its own numbers */
+  .firing { row-gap: clamp(32px, 4vw, 56px); }
+  .firing h2 { grid-column: page-start / span 9; }
+  .firing .chart { grid-column: page-start / span 8; padding-right: clamp(24px, 3.5vw, 56px); }
+  .firing .chart figcaption { font-weight: 700; margin-bottom: 12px; }
+  .firing .wide { min-width: 0; overflow-x: auto; }
+  .firing .wide svg { width: 100%; min-width: 720px; height: auto; }
+  .firing svg text { font-family: var(--text); font-size: 22px; }
+  .firing .words { grid-column: 10 / page-end; display: grid; gap: 24px; }
+  .steps li { display: grid; grid-template-columns: 4.2em 4.6em minmax(0, 1fr); gap: 0 10px; padding-block: 9px; border-top: 1.5px solid var(--second); font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .steps li:last-child { border-bottom: 1.5px solid var(--second); }
+  .steps .temp { text-align: right; font-weight: 700; }
+  .steps .when, .steps .temp { white-space: nowrap; }
+
+  /* 6. Calendar: five dates in a strip */
+  .calendar h2 { grid-column: page-start / span 7; }
+  .calendar .book { grid-column: 10 / page-end; align-self: end; }
+  .strip { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .strip li { border-top: 1.5px solid var(--ink); padding: 16px 24px 0 0; }
+  .strip .day { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(3.5rem, 6.4vw, 6rem); line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+  .strip .weekday { display: block; margin-top: 6px; color: var(--quiet); }
+  .strip .what { display: block; margin-top: 20px; font-weight: 700; line-height: 1.3; }
+  .strip .more { display: block; margin-top: 6px; font-size: 0.9375rem; line-height: 1.45; }
+  .strip .cost { display: block; margin-top: 10px; font-size: 0.9375rem; color: var(--quiet); }
+
+  /* Footer: the name, very large */
+  .foot { background: var(--ink); color: var(--ground); row-gap: clamp(40px, 5vw, 72px); padding-block: clamp(56px, 7vw, 104px) 40px; }
+  .foot .big { font-family: var(--display); font-weight: 300; font-size: clamp(3.25rem, 9vw, 9rem); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+  .foot .col { font-size: 1rem; }
+  .foot .col h3 { font-family: var(--text); font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.55; color: var(--second); }
+  .foot .c1 { grid-column: page-start / span 4; }
+  .foot .c1, .foot .c2 { padding-right: 24px; }
+  .foot .c2 { grid-column: 7 / span 4; }
+  .foot .c3 { grid-column: 11 / page-end; }
+  .foot .col a { display: inline-block; padding-block: 4px; }
+  .foot .legal { color: var(--second); font-size: 0.875rem; }
+
+  @media (max-width: 1100px) {
+    .firing h2, .firing .chart, .firing .words { grid-column: page; }
+    .firing .chart { padding-right: 0; }
+    .firing .words { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+    .firing .words .caption { grid-column: 1 / -1; }
+  }
+  @media (max-width: 900px) {
+    .strip { grid-template-columns: minmax(0, 1fr); }
+    .strip li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 20px; padding: 16px 0 20px; }
+    .strip .day, .strip .weekday { grid-column: 1; }
+    .strip .day { grid-row: 1 / span 2; font-size: 3.5rem; }
+    .strip .weekday { grid-row: 3; margin-top: 0; font-size: 0.9375rem; }
+    .strip .what, .strip .more, .strip .cost { grid-column: 2; }
+    .strip .what { grid-row: 1; margin-top: 6px; }
+    .strip .more { grid-row: 2; }
+    .strip .cost { grid-row: 3; margin-top: 4px; }
+    .strip li:last-child { border-bottom: 1.5px solid var(--ink); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 1.0625rem; }
+    .band > * { grid-column: page !important; }
+    .top { padding-block: 10px 4px; gap: 0 16px; }
+    .top nav { order: 3; width: 100%; margin-inline: -12px; }
+    .top nav a { padding: 12px; }
+    .hero { min-height: 0; grid-template-rows: auto auto; }
+    .hero .picture { grid-column: full !important; grid-row: 1; height: 36svh; min-height: 240px; }
+    .hero .words { grid-row: 2; padding: 28px 0 40px; }
+    .hero .lede { margin-top: 16px; }
+    .hero .now { margin-top: 20px; }
+    .hero .action { display: flex; margin-top: 16px; }
+    .hero .caption { margin-top: 24px; }
+    .visit .tables { margin-top: 40px; gap: 40px; }
+    .show .detail, .collection .intro, .calendar .book { margin-top: 24px; }
+    .show .picture { grid-column: full !important; }
+    .index li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; }
+    .index .note { grid-column: 1 / -1; grid-row: 2; }
+    .firing .words { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pot outlines, used by the prints below -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="jar" viewBox="-90 0 180 320" overflow="visible">
+      <path d="M-32 0H32L28 14L20 22V78C56 90 78 118 78 150C78 214 30 262 14 298L28 320H-28L-14 298C-30 262-78 214-78 150C-78 118-56 90-20 78V22L-28 14Z"/>
+      <path d="M20 30C74 26 84 76 60 104M-20 30C-74 26-84 76-60 104" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="moon" viewBox="-100 0 200 194">
+      <path d="M-34 0H34L38 14C80 28 100 68 100 102C100 150 70 186 36 194H-36C-70 186-100 150-100 102C-100 68-80 28-38 14Z"/>
+    </symbol>
+    <symbol id="meiping" viewBox="-70 0 140 300">
+      <path d="M-16 0H16L14 16C50 26 70 56 70 92C70 160 40 220 36 284L40 300H-40L-36 284C-40 220-70 160-70 92C-70 56-50 26-14 16Z"/>
+    </symbol>
+    <symbol id="bottle" viewBox="-60 0 120 300">
+      <path d="M-14 0H14L10 10V110C14 140 60 160 60 214C60 262 36 290 28 300H-28C-36 290-60 262-60 214C-60 160-14 140-10 110V10Z"/>
+    </symbol>
+    <symbol id="bowl" viewBox="-110 0 220 110">
+      <path d="M-110 0H110C106 50 70 88 36 94L40 110H-40L-36 94C-70 88-106 50-110 0Z"/>
+    </symbol>
+    <symbol id="jug" viewBox="-80 -2 192 242" overflow="visible">
+      <path d="M-46 0L34 6L30 40C64 70 74 110 74 150C74 200 50 232 40 240H-40C-50 232-74 200-74 150C-74 110-64 70-30 40L-32 16Z"/>
+      <path d="M30 34C96 30 104 110 70 132" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="teabowl" viewBox="-50 0 100 90">
+      <path d="M-50 0H50C50 42 38 70 24 80L26 90H-26L-24 80C-38 70-50 42-50 0Z"/>
+    </symbol>
+    <symbol id="teapot" viewBox="0 18 300 192" preserveAspectRatio="none">
+      <path d="M90 60H210C250 70 262 110 262 136C262 180 230 206 200 210H100C70 206 38 180 38 136C38 110 50 70 90 60Z"/>
+      <path d="M96 60C110 36 190 36 204 60Z"/>
+      <circle cx="150" cy="31" r="11"/>
+      <path d="M48 152C20 140 24 96 2 78L18 66C48 84 50 110 66 118Z"/>
+      <path d="M252 96C298 88 298 168 248 172" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="name" href="#top">Ashby Ceramics Museum</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#exhibition">Exhibition</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#firing">Firing days</a></li>
+      <li><a href="#calendar">Calendar</a></li>
+    </ul>
+  </nav>
+  <a class="action" href="#visit">Hours and prices</a>
+</header>
+
+<main id="top">
+
+  <section class="band print hero">
+    <div class="words">
+      <h1>All 1,840 pots are out on the shelves.</h1>
+      <p class="lede">The Ashby Ceramics Museum fills the 1887 Ashby &amp; Sons pottery works with 28 centuries of fired clay, and keeps none of it in storage.</p>
+      <p class="now" id="now">Open Wednesday to Sunday from <span class="nowrap">10 a.m.</span></p>
+      <p class="fact">Adults $12, under 6 free. 41 Kiln Street, Millbrook, Ohio.</p>
+      <a class="action" href="#visit">Plan your visit</a>
+      <p class="caption">Seven pots from bays 1 to 6, printed in the kiln yard. Millbrook, June 2026.</p>
+    </div>
+    <div class="picture">
+      <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="White silhouettes of seven pots on blue: a two-handled storage jar, a moon jar, a tall shouldered vase, a long-necked bottle, a bowl, a jug and a tea bowl" fill="#f1f6f9" color="#f1f6f9">
+        <use href="#meiping" x="560" y="260" width="252" height="540" opacity="0.3"/>
+        <use href="#bowl" x="330" y="270" width="300" height="150" opacity="0.3"/>
+        <use href="#jar" x="20" y="200" width="337.5" height="600" opacity="0.6"/>
+        <use href="#bottle" x="690" y="330" width="188" height="470" opacity="0.6"/>
+        <use href="#moon" x="250" y="393" width="420" height="407"/>
+        <use href="#jug" x="60" y="550" width="198" height="250"/>
+        <use href="#teabowl" x="610" y="665" width="150" height="135"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band visit" id="visit">
+    <div class="words">
+      <h2>Five days a week at 41 Kiln Street</h2>
+      <p>Tickets are sold at the door and you never need to book, except for classes. Most people stay about 90 minutes. The shelves start on the ground floor and end under the roof.</p>
+      <p>We are two blocks east of the Millbrook courthouse. Parking is free in the yard behind the bottle kiln, and the number 4 bus stops at Kiln and Third.</p>
+      <p>The yard entrance has no steps, and an elevator reaches all three floors.</p>
+    </div>
+    <div class="tables">
+      <div>
+        <table id="hours">
+          <caption>Hours</caption>
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td class="shut">Closed</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td class="shut">Closed</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>10 a.m. to 5 p.m.</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>10 a.m. to 8 p.m.</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>10 a.m. to 5 p.m.</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>10 a.m. to 5 p.m.</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>10 a.m. to 5 p.m.</td></tr>
+          </tbody>
+        </table>
+        <p class="small">On the first Saturday of each month the kiln is firing and we stay open until <span class="nowrap">9 p.m.</span></p>
+      </div>
+      <div>
+        <table>
+          <caption>Admission</caption>
+          <tbody>
+            <tr><th scope="row">Adults</th><td>$12</td></tr>
+            <tr><th scope="row">Seniors 65 and over, students with ID</th><td>$9</td></tr>
+            <tr><th scope="row">Ages 6 to 17</th><td>$6</td></tr>
+            <tr><th scope="row">Under 6, and members</th><td>Free</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Thursdays after <span class="nowrap">5 p.m.</span>, pay what you like.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band print show" id="exhibition">
+    <h2>The spout problem: 64 teapots that pour, drip and dribble</h2>
+    <div class="detail">
+      <p>A teapot has to hold heat, pour clean and keep its lid on when tipped. Potters have been getting it slightly wrong since the 1760s. Here are 64 attempts, from Staffordshire creamware to a 2025 pot with no handle at all.</p>
+      <p class="dates">Through Sunday, March 14, 2027. Bay 9, second floor, included with admission.</p>
+      <p class="caption">Seven of the 64 teapots, printed on the loading dock. Millbrook, October 2026.</p>
+    </div>
+    <div class="picture">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="White silhouettes of seven teapots of different heights, overlapping in a row" fill="#f1f6f9" color="#f1f6f9">
+        <use href="#teapot" x="400" y="190" width="380" height="210" opacity="0.3"/>
+        <use href="#teapot" x="1210" y="80" width="300" height="320" opacity="0.3" transform="translate(2720 0) scale(-1 1)"/>
+        <use href="#teapot" x="-60" y="170" width="330" height="230" opacity="0.6"/>
+        <use href="#teapot" x="700" y="60" width="300" height="340" opacity="0.6" transform="translate(1700 0) scale(-1 1)"/>
+        <use href="#teapot" x="1330" y="210" width="240" height="190" opacity="0.6"/>
+        <use href="#teapot" x="200" y="100" width="260" height="300"/>
+        <use href="#teapot" x="930" y="150" width="360" height="250"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band collection" id="collection">
+    <h2>Start with these six</h2>
+    <p class="intro">The shelves run in order of making, from bay 1 by the front door to bay 14 under the roof. Every pot has a number on its foot and a line in the shelf book beside it.</p>
+    <ul class="index">
+      <li><span class="pot">Storage jar, Cyprus</span><span class="note">Banded with a brush on a turning wheel, about 750 BCE. The oldest thing in the building.</span><span class="bay">Bay 1</span></li>
+      <li><span class="pot">Moon jar, Korea</span><span class="note">Two bowls joined rim to rim in the 1700s. Look for the seam at the waist.</span><span class="bay">Bay 3</span></li>
+      <li><span class="pot">Slipware dish, Pennsylvania</span><span class="note">A yellow tulip trailed in slip in the 1820s, under a century of knife marks.</span><span class="bay">Bay 5</span></li>
+      <li><span class="pot">Five-gallon crock, Ashby &amp; Sons</span><span class="note">Salt-glazed in this building in 1891. The cobalt bird took its painter a few seconds.</span><span class="bay">Bay 6</span></li>
+      <li><span class="pot">Matte green vase, Zanesville</span><span class="note">Molded in 1908, when half of Ohio's potteries were chasing the same green.</span><span class="bay">Bay 8</span></li>
+      <li><span class="pot">Tea bowl, our Thursday class</span><span class="note">Thrown upstairs in November 2026. The newest pot on the shelves until the next firing.</span><span class="bay">Bay 14</span></li>
+    </ul>
+  </section>
+
+  <section class="band print firing" id="firing">
+    <h2>On the first Saturday of the month we fire the kiln to 2,345°F</h2>
+    <figure class="chart">
+      <figcaption>Fourteen hours up, three and a half days down</figcaption>
+      <div class="wide">
+        <svg viewBox="0 0 1200 500" role="img" aria-label="Kiln temperature in degrees Fahrenheit from Saturday 6 a.m. to Wednesday 10 a.m. It climbs from 70 to 2,345 degrees in 14 hours, then cools to 150 degrees over the next 86 hours.">
+          <path d="M80 429L112 406L156 272L188 171L231 69L237 69L264 102L291 133L318 161L345 186L372 208L404 233L453 265L534 306L615 338L696 361L777 378L890 395L993 406L1160 416V440H80Z" fill="#f1f6f9" opacity="0.15"/>
+          <path d="M80 440H1160" stroke="#a7c9e2" stroke-width="2"/>
+          <path d="M80 440v12M339 440v12M598 440v12M858 440v12M1117 440v12M1160 440v12" stroke="#a7c9e2" stroke-width="2"/>
+          <path d="M80 429L112 406L156 272L188 171L231 69L237 69L264 102L291 133L318 161L345 186L372 208L404 233L453 265L534 306L615 338L696 361L777 378L890 395L993 406L1160 416" fill="none" stroke="#f1f6f9" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="#f1f6f9">
+            <circle cx="234" cy="69" r="8"/>
+            <circle cx="404" cy="233" r="8"/>
+            <circle cx="1160" cy="416" r="8"/>
+            <text x="252" y="50">2,345°F at 8 p.m. Saturday</text>
+            <text x="420" y="216">Sunday noon, still 1,300°F</text>
+            <text x="1160" y="366" text-anchor="end">150°F, cool enough to unpack</text>
+          </g>
+          <g fill="#a7c9e2">
+            <text x="80" y="484">Sat 6 a.m.</text>
+            <text x="339" y="484" text-anchor="middle">Sun</text>
+            <text x="598" y="484" text-anchor="middle">Mon</text>
+            <text x="858" y="484" text-anchor="middle">Tue</text>
+            <text x="1160" y="484" text-anchor="end">Wed 10 a.m.</text>
+          </g>
+        </svg>
+      </div>
+    </figure>
+    <div class="words">
+      <p>The gas kiln stands in the yard beside the old bottle kiln. Come any time on firing day and the crew will show you the cones through the spy hole glass. The door comes off the following Wednesday at <span class="nowrap">10 a.m.</span>, and you can help carry.</p>
+      <ol class="steps" aria-label="Firing day, hour by hour">
+        <li><span class="when">6 a.m.</span><span class="temp">70°F</span><span class="what">Burners lit</span></li>
+        <li><span class="when">9 a.m.</span><span class="temp">212°F</span><span class="what">Water leaves the clay as steam</span></li>
+        <li><span class="when">1 p.m.</span><span class="temp">1,063°F</span><span class="what">Quartz shifts. Rush it and pots crack</span></li>
+        <li><span class="when">4 p.m.</span><span class="temp">1,700°F</span><span class="what">Air cut back, glazes begin to turn</span></li>
+        <li><span class="when">8 p.m.</span><span class="temp">2,345°F</span><span class="what">Cone 10 bends, burners off</span></li>
+      </ol>
+      <p class="caption">Kiln log, firing 212. Millbrook, December 5, 2026.</p>
+    </div>
+  </section>
+
+  <section class="band calendar" id="calendar">
+    <h2>January on Kiln Street</h2>
+    <p class="book">To book a class, call <a class="nowrap" href="tel:+17405550142">(740) 555-0142</a> or write to <a href="mailto:classes@ashbyceramics.example">classes@ashbyceramics.example</a>. Everything else is walk-in.</p>
+    <ol class="strip">
+      <li>
+        <time class="day" datetime="2027-01-02">2</time>
+        <span class="weekday">Saturday</span>
+        <span class="what">Firing day</span>
+        <span class="more">Kiln lit at <span class="nowrap">6 a.m.</span> Open until <span class="nowrap">9 p.m.</span></span>
+        <span class="cost">With admission</span>
+      </li>
+      <li>
+        <time class="day" datetime="2027-01-06">6</time>
+        <span class="weekday">Wednesday</span>
+        <span class="what">Unpacking the kiln</span>
+        <span class="more"><span class="nowrap">10 a.m.</span> in the yard. Bring gloves.</span>
+        <span class="cost">With admission</span>
+      </li>
+      <li>
+        <time class="day" datetime="2027-01-10">10</time>
+        <span class="weekday">Sunday</span>
+        <span class="what">Curator's tour of The spout problem</span>
+        <span class="more"><span class="nowrap">2 p.m.</span>, bay 9. About 45 minutes.</span>
+        <span class="cost">With admission</span>
+      </li>
+      <li>
+        <time class="day" datetime="2027-01-14">14</time>
+        <span class="weekday">Thursday</span>
+        <span class="what">Wheel class for beginners</span>
+        <span class="more"><span class="nowrap">6 p.m.</span> The first of six Thursdays.</span>
+        <span class="cost">$240 with clay and firing</span>
+      </li>
+      <li>
+        <time class="day" datetime="2027-01-23">23</time>
+        <span class="weekday">Saturday</span>
+        <span class="what">Family clay hour</span>
+        <span class="more"><span class="nowrap">11 a.m.</span> Ages 5 and up, with an adult.</span>
+        <span class="cost">$8 per child</span>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="band foot">
+  <p class="big">Ashby Ceramics Museum</p>
+  <div class="col c1">
+    <h3>Find us</h3>
+    <p>41 Kiln Street<br>Millbrook, Ohio</p>
+    <p><a class="nowrap" href="tel:+17405550142">(740) 555-0142</a><br><a href="mailto:visit@ashbyceramics.example">visit@ashbyceramics.example</a></p>
+  </div>
+  <div class="col c2">
+    <h3>Open</h3>
+    <p>Wednesday to Sunday, <span class="nowrap">10 a.m.</span> to <span class="nowrap">5 p.m.</span><br>Thursdays until <span class="nowrap">8 p.m.</span><br>First Saturdays until <span class="nowrap">9 p.m.</span><br>Closed Monday and Tuesday</p>
+  </div>
+  <nav class="col c3" aria-label="Footer">
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#visit">Hours and prices</a></li>
+      <li><a href="#exhibition">The spout problem</a></li>
+      <li><a href="#collection">Six pots to find</a></li>
+      <li><a href="#firing">Firing days</a></li>
+      <li><a href="#calendar">January calendar</a></li>
+    </ul>
+  </nav>
+  <p class="legal">In the Ashby &amp; Sons pottery works, built 1887. A museum since 1974.</p>
+</footer>
+
+<script>
+  // The open sign knows the hour (museum time, Eastern). Without scripts the plain hours stay.
+  (function () {
+    var hours = { 0: [10, 17], 3: [10, 17], 4: [10, 20], 5: [10, 17], 6: [10, 17] };
+    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    } catch (e) { return; }
+    var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+    if (day < 0) return;
+    var now = (Number(parts.hour) % 24) + Number(parts.minute) / 60;
+    var span = hours[day] ? hours[day].slice() : null;
+    if (span && day === 6 && Number(parts.day) <= 7) span[1] = 21; // first Saturday: firing day
+    function clock(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? ' p.m.' : ' a.m.'); }
+    function next() {
+      for (var i = 1; i <= 7; i++) {
+        var d = (day + i) % 7;
+        if (hours[d]) return (i === 1 ? 'tomorrow' : names[d]) + ' at ' + clock(hours[d][0]);
+      }
+    }
+    var text;
+    if (span && now < span[0]) text = 'Opens today at ' + clock(span[0]) + '.';
+    else if (span && now < span[1]) text = 'Open today until ' + clock(span[1]) + '.';
+    else if (span) text = 'Closed for today. Opens ' + next() + '.';
+    else text = 'Closed today. Opens ' + next() + '.';
+    var sign = document.getElementById('now');
+    if (sign) sign.textContent = text;
+    var row = document.querySelector('#hours tr[data-day="' + day + '"]');
+    if (row) {
+      row.classList.add('today');
+      row.querySelector('th').append(', today');
+      if (span && span[1] === 21) row.querySelector('td').textContent = '10 a.m. to 9 p.m.';
+    }
+  })();
+</script>
+</body>
+</html>

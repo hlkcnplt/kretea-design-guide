@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duebill: invoicing for freelancers</title>
+<meta name="description" content="Write an invoice, get paid by card or bank transfer, and let Duebill send the reminders. Free for three invoices a month.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b5345'/><path d='M6 10h20M6 19h20M6 24h20' stroke='%23cfe6df' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,75..100,300..800&family=Public+Sans:wght@400..800&display=swap">
+<style>
+  :root {
+    --ground: #ffffff; --ink: #13233b;
+    --main: #0b5345; --on-main: #ffffff; --on-main-quiet: #cfe6df;
+    --second: #cfe6df; --on-second: #13233b;
+    --signal: #c25a0a; --signal-text: #9a4304;
+    --quiet: #4a5d68; --line: #a9bdb8;
+    --display: 'Roboto Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --text: 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+    --edge: clamp(20px, 4.5vw, 72px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  svg { display: block; max-width: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.5; }
+  h1, h2, .big { font-family: var(--display); font-weight: 600; font-stretch: 80%; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+  h1 { font-size: clamp(3.25rem, 7vw, 7rem); }
+  h2 { font-size: clamp(2.125rem, 4.2vw, 3.75rem); }
+  h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+  p { text-wrap: pretty; max-width: 60ch; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 400; }
+  .num { text-align: right; white-space: nowrap; }
+  .keep { white-space: nowrap; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .on-main :focus-visible { outline-color: #ffffff; }
+  .on-main .invoice :focus-visible { outline-color: var(--ink); }
+  ::selection { background: var(--ink); color: #ffffff; }
+
+  .band {
+    display: grid;
+    grid-template-columns: [full-start] var(--edge) [page-start] repeat(12, minmax(0, 1fr)) [page-end] var(--edge) [full-end];
+    padding-block: clamp(64px, 9vw, 136px);
+    align-items: start;
+  }
+  .band > * { grid-column: page; min-width: 0; }
+  .on-main { background: var(--main); color: var(--on-main); }
+
+  .action { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.7em 1.4em; background: var(--main); color: var(--on-main); font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color 150ms, color 150ms; }
+  .action:hover { background: var(--ink); color: #ffffff; }
+  .action:active { translate: 0 1px; }
+  .on-main .action { background: var(--second); color: var(--on-second); }
+  .on-main .action:hover { background: #ffffff; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; padding-inline: var(--edge); }
+  .name { font-family: var(--display); font-weight: 700; font-stretch: 80%; font-size: 1.5rem; letter-spacing: -0.02em; text-decoration: none; }
+  .top nav { display: flex; align-items: center; gap: 28px; font-size: 1rem; }
+  .top nav a:not(.action) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .top nav a:not(.action):hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .top .action { min-height: 44px; padding-block: 0; }
+
+  /* First screen: the claim, then the statement that proves it */
+  .claim { padding-block: clamp(32px, 4vw, 56px) clamp(36px, 3.5vw, 52px); row-gap: 28px; }
+  .claim h1 span { display: block; }
+  .claim .pitch { grid-column: page-start / span 7; font-size: clamp(1.125rem, 1.5vw, 1.3125rem); }
+  .claim .start { grid-column: 9 / page-end; display: grid; gap: 10px; justify-items: end; text-align: right; }
+  .claim .start p { font-size: 1rem; color: var(--on-main-quiet); }
+
+  .statement th, .statement td { padding: 13px 16px 13px 0; vertical-align: baseline; }
+  .statement tr > :first-child { padding-left: var(--edge); }
+  .statement tr > :last-child { padding-right: var(--edge); }
+  .statement thead th { font-size: 0.9375rem; color: var(--quiet); }
+  .statement tbody tr + tr { border-top: 1px solid var(--line); }
+  .statement tbody th { font-weight: 700; }
+  .statement .late { background: var(--second); }
+  .statement .late > * { padding-block: 20px; }
+  .statement .late .big { font-size: clamp(1.5rem, 4.45vw, 4rem); font-weight: 600; }
+  .statement .late .days { color: var(--signal-text); font-weight: 700; }
+  .statement tfoot > tr > * { border-top: 4px double var(--ink); padding-block: 20px 36px; font-size: 1.375rem; font-weight: 700; }
+
+  /* Write: two fields that touch */
+  .write { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .write .words { background: var(--second); color: var(--on-second); padding: clamp(56px, 7vw, 112px) clamp(24px, 4vw, 64px) clamp(56px, 7vw, 112px) var(--edge); display: grid; gap: 24px; align-content: start; }
+  .write .desk { padding: clamp(40px, 6vw, 96px) clamp(20px, 5vw, 80px); }
+  .invoice { background: #ffffff; color: var(--ink); padding: clamp(20px, 3.4vw, 48px); font-size: 1rem; }
+  .invoice .head { display: flex; justify-content: space-between; gap: 20px; align-items: start; margin-bottom: 28px; }
+  .invoice .big { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
+  .invoice .parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+  .invoice .parties dt { font-size: 0.875rem; color: var(--quiet); }
+  .invoice thead th { font-size: 0.875rem; color: var(--quiet); padding-block: 8px; }
+  .invoice th, .invoice td { padding: 8px 12px 8px 0; }
+  .invoice tr > :last-child { padding-right: 0; }
+  .invoice tbody tr { border-top: 1px solid var(--line); }
+  .invoice input, .invoice select { font: inherit; color: inherit; background: #ffffff; border: 1px solid #5f7a74; border-radius: 0; min-height: 44px; }
+  .invoice input { width: 4.75rem; padding: 0 8px; text-align: right; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+  .invoice input::-webkit-inner-spin-button { display: none; }
+  .invoice select { padding: 0 8px; }
+  .invoice tfoot > tr > * { border-top: 4px double var(--ink); padding-top: 18px; }
+  .invoice tfoot .big { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .invoice .foot { margin-top: 24px; font-size: 0.9375rem; color: var(--quiet); }
+
+  /* Waiting: the chart runs edge to edge */
+  .waiting { row-gap: 40px; padding-bottom: clamp(48px, 6vw, 88px); }
+  .waiting h2 { grid-column: page-start / span 8; }
+  .waiting .note { grid-column: 10 / page-end; font-size: 1rem; }
+  .waiting .strip { grid-column: full; overflow-x: auto; }
+  .waiting svg { width: 100%; min-width: 920px; height: auto; }
+
+  /* Reminders */
+  .reminders { row-gap: clamp(36px, 5vw, 64px); }
+  .reminders h2 { grid-column: page-start / span 9; }
+  .letters li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); gap: 8px 32px; align-items: baseline; padding-block: 26px; border-top: 1px solid #5d9486; }
+  .letters .when { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+  .letters p + p, .letters h3 + p { margin-top: 6px; }
+  .letters .state { text-align: right; color: var(--on-main-quiet); font-size: 1rem; }
+  .reminders .stop { grid-column: page-start / span 7; }
+
+  /* Taxes: one number */
+  .tax { background: var(--second); color: var(--on-second); row-gap: 32px; }
+  .tax .sum { font-size: clamp(4rem, 23vw, 22rem); line-height: 0.86; letter-spacing: -0.04em; margin-left: -0.03em; white-space: nowrap; }
+  .tax .why { grid-column: page-start / span 5; display: grid; gap: 16px; }
+  .tax table { grid-column: 8 / page-end; }
+  .tax th, .tax td { padding-block: 12px; }
+  .tax tr + tr { border-top: 1px solid #7fa69b; }
+  .tax tr:last-child > * { border-top: 4px double var(--ink); font-weight: 700; }
+
+  /* Price */
+  .price { row-gap: 40px; }
+  .price .words { grid-column: page-start / span 4; display: grid; gap: 20px; justify-items: start; }
+  .price table { grid-column: 7 / page-end; }
+  .price th, .price td { padding: 14px 16px 14px 0; vertical-align: baseline; }
+  .price td { width: 31%; }
+  .price tbody tr { border-top: 1px solid var(--line); }
+  .price thead .big { display: block; font-size: clamp(2.25rem, 5vw, 4.5rem); color: var(--main); }
+  .price thead th { font-weight: 700; padding-bottom: 20px; }
+
+  /* Questions */
+  .questions { padding-top: 0; row-gap: 40px; }
+  .questions dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 7vw, 112px); }
+  .questions dt { font-weight: 700; font-size: 1.25rem; line-height: 1.3; margin-bottom: 8px; }
+  .questions dd { max-width: 56ch; }
+
+  /* Footer: the total line */
+  .end { padding-block: clamp(56px, 7vw, 104px) 32px; row-gap: 32px; }
+  .end .due { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 40px; border-top: 8px double #ffffff; padding-top: 28px; }
+  .end .due .big { font-size: clamp(2.5rem, 7vw, 7rem); }
+  .end .go { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .end .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: clamp(24px, 5vw, 72px); font-size: 1rem; }
+  .end .links .name { margin-right: auto; }
+  .end .links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 1000px) {
+    .write { grid-template-columns: minmax(0, 1fr); }
+    .write .words { padding-right: var(--edge); }
+  }
+  @media (max-width: 760px) {
+    .band > * { grid-column: page !important; }
+    .band > .strip { grid-column: full !important; }
+    .top nav a:not(.action) { display: none; }
+    .claim .start { justify-items: stretch; text-align: left; }
+    .statement .wide-only { display: none; }
+    .statement th, .statement td { padding-right: 12px; }
+    .statement tbody { font-size: 1rem; }
+    .statement tfoot > tr > * { font-size: 1.1875rem; }
+    .letters li { grid-template-columns: minmax(0, 1fr) auto; }
+    .letters .mail { grid-column: 1 / -1; grid-row: 2; }
+    .questions dl { grid-template-columns: minmax(0, 1fr); }
+    .price th, .price td { padding-right: 10px; font-size: 1rem; }
+    .invoice input { width: 3.4rem; }
+    .invoice th, .invoice td { padding-right: 8px; }
+    .price .action, .end .action { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top on-main">
+  <a class="name" href="#top">Duebill</a>
+  <nav aria-label="Main">
+    <a href="#write">Invoices</a>
+    <a href="#reminders">Reminders</a>
+    <a href="#taxes">Taxes</a>
+    <a href="#price">Price</a>
+    <a class="action" href="/signup">Start free</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section aria-labelledby="claim">
+    <div class="band claim on-main">
+      <h1 id="claim"><span>$6,640 is out there.</span> <span>$2,640 of it is late.</span></h1>
+      <p class="pitch">Duebill is invoicing for freelancers. It writes the invoice, takes the payment and sends the reminders, and it always knows who still owes you.</p>
+      <div class="start">
+        <a class="action" href="/signup">Send your first invoice</a>
+        <p>Three invoices a month are free.</p>
+      </div>
+    </div>
+    <table class="statement" aria-label="Example statement of unpaid invoices on December 28, 2026">
+      <thead>
+        <tr><th scope="col">Unpaid on December 28</th><th scope="col" class="wide-only">For</th><th scope="col" class="wide-only">Sent</th><th scope="col">Due</th><th scope="col" class="num">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr class="late"><th scope="row" class="big">Harbor &amp; Pine</th><td class="wide-only">Menu design</td><td class="wide-only keep">Nov 10</td><td><span class="keep">Dec 10</span><br><span class="days">18 days late</span></td><td class="num big">$2,640</td></tr>
+        <tr><th scope="row">Northgate Press</th><td class="wide-only">Book cover</td><td class="wide-only keep">Dec 7</td><td class="keep">Jan 6</td><td class="num">$1,850</td></tr>
+        <tr><th scope="row">Alder Dental</th><td class="wide-only">Logo refresh</td><td class="wide-only keep">Dec 14</td><td class="keep">Jan 13</td><td class="num">$1,200</td></tr>
+        <tr><th scope="row">Civic Theater</th><td class="wide-only">Season poster</td><td class="wide-only keep">Dec 18</td><td class="keep">Jan 17</td><td class="num">$950</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Owed to you</th><td class="wide-only"></td><td class="wide-only"></td><td></td><td class="num">$6,640</td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section class="write" id="write" aria-labelledby="write-h">
+    <div class="words">
+      <h2 id="write-h">Type the hours. The rest is filled in.</h2>
+      <p>Duebill remembers each client's address, your rate and the next invoice number. Change the hours, the rate or the terms on this one and watch the total and the due date follow.</p>
+      <p>Your client gets a PDF and a link to pay by card or bank transfer. They don't need an account.</p>
+    </div>
+    <div class="desk on-main">
+      <div class="invoice" role="group" aria-label="Example invoice you can edit">
+        <div class="head">
+          <p class="big">Invoice 1050</p>
+          <p class="num">June Okafor<br>Illustration</p>
+        </div>
+        <dl class="parties">
+          <div><dt>Bill to</dt><dd>Northgate Press<br>Accounts payable</dd></div>
+          <div><dt>Sent</dt><dd class="keep">Dec 28, 2026</dd></div>
+          <div><dt><label for="terms">Terms</label></dt><dd>
+            <select id="terms" autocomplete="off"><option value="15">Net 15</option><option value="30" selected>Net 30</option><option value="45">Net 45</option></select></dd></div>
+          <div><dt>Due</dt><dd class="keep" id="due" aria-live="polite">Jan 27, 2027</dd></div>
+        </dl>
+        <table>
+          <thead><tr><th scope="col">Work</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Rate, $</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody id="lines">
+            <tr><th scope="row">Cover art, hours</th><td class="num"><input type="number" min="0" max="999" step="0.5" value="14" inputmode="decimal" autocomplete="off" aria-label="Cover art hours"></td><td class="num"><input type="number" min="0" max="999" value="85" inputmode="decimal" autocomplete="off" aria-label="Cover art rate in dollars"></td><td class="num">$1,190.00</td></tr>
+            <tr><th scope="row">Revisions, hours</th><td class="num"><input type="number" min="0" max="999" step="0.5" value="3" inputmode="decimal" autocomplete="off" aria-label="Revision hours"></td><td class="num"><input type="number" min="0" max="999" value="85" inputmode="decimal" autocomplete="off" aria-label="Revision rate in dollars"></td><td class="num">$255.00</td></tr>
+            <tr><th scope="row">Photo license</th><td class="num"><input type="number" min="0" max="999" value="1" inputmode="decimal" autocomplete="off" aria-label="Number of photo licenses"></td><td class="num"><input type="number" min="0" max="999" value="49" inputmode="decimal" autocomplete="off" aria-label="Photo license price in dollars"></td><td class="num">$49.00</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row"><strong>Total</strong></th><td colspan="3" class="num big" id="total" aria-live="polite">$1,494.00</td></tr></tfoot>
+        </table>
+        <p class="foot">Pay by card or bank transfer from the link in the email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band waiting" aria-labelledby="waiting-h">
+    <h2 id="waiting-h">Harbor &amp; Pine takes 50 days to pay. Everyone else pays by day 30.</h2>
+    <p class="note">Each bar is one paid invoice from 2026. It hangs from the day it was sent and ends the day the money arrived. Next time, ask Harbor for half up front.</p>
+    <div class="strip" tabindex="0" role="region" aria-label="Chart of days to payment, scrolls sideways on small screens">
+      <svg viewBox="0 0 1440 560" role="img" aria-label="Average days from sent to paid: Alder Dental 12, Civic Theater 22, Northgate Press 28, Harbor and Pine 50. Only Harbor and Pine goes past the 30-day due date.">
+        <path fill="none" stroke="var(--main)" stroke-width="28" d="M90 30V126M130 30V102M170 30V142M210 30V118M250 30V134M290 30V110M330 30V126M370 30V150M450 30V198M490 30V222M530 30V182M570 30V206M610 30V230M690 30V254M730 30V270M770 30V246M810 30V262M850 30V270M890 30V238M930 30V262M1010 30V270M1050 30V270M1090 30V270M1130 30V270M1170 30V270M1210 30V270"/>
+        <path fill="none" stroke="var(--signal)" stroke-width="28" d="M1010 270V406M1050 270V446M1090 270V382M1130 270V422M1170 270V470M1210 270V438"/>
+        <path fill="none" stroke="var(--ink)" stroke-width="2" d="M0 30H1440M0 271H1440"/>
+        <g fill="var(--ink)" font-family="var(--text)" font-size="22">
+          <text x="1250" y="62">Day 0, sent</text>
+          <text x="1250" y="258">Day 30, due</text>
+          <g font-weight="700"><text x="76" y="190">Alder Dental</text><text x="436" y="312">Civic Theater</text><text x="676" y="312">Northgate Press</text><text x="996" y="510">Harbor &amp; Pine</text></g>
+          <text x="76" y="220">12 days on average</text><text x="436" y="342">22 days</text><text x="676" y="342">28 days</text><text x="996" y="540">50 days</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band reminders on-main" id="reminders" aria-labelledby="reminders-h">
+    <h2 id="reminders-h">The awkward email is already written.</h2>
+    <ol class="letters">
+      <li><p class="big when">Dec 7</p><div class="mail"><h3>Invoice 1044 is due Thursday</h3><p>Hi Dana, a quick heads-up that the menu design invoice, $2,640, is due on December 10. The payment link is below.</p></div><p class="state">Sent</p></li>
+      <li><p class="big when">Dec 10</p><div class="mail"><h3>Invoice 1044 is due today</h3><p>Hi Dana, today is the due date for invoice 1044. If it's already on its way, please ignore this.</p></div><p class="state">Sent</p></li>
+      <li><p class="big when">Dec 17</p><div class="mail"><h3>Invoice 1044 is a week late</h3><p>Hi Dana, I haven't seen payment for the menu design yet. Is anything holding it up on your side?</p></div><p class="state">Sent</p></li>
+      <li><p class="big when">Dec 31</p><div class="mail"><h3>Invoice 1044 is three weeks late</h3><p>Hi Dana, $2,640 is now 21 days overdue. Please pay it this week or call me so we can agree on a date.</p></div><p class="state">Goes out Thursday</p></li>
+    </ol>
+    <p class="stop">They go out under your name, and you can rewrite any of them. The moment the invoice is paid, the rest are canceled.</p>
+  </section>
+
+  <section class="band tax" id="taxes" aria-labelledby="tax-h">
+    <h2 id="tax-h">Set this aside for January 15</h2>
+    <p class="big sum">$2,310</p>
+    <div class="why">
+      <p>Nobody withholds tax from a freelancer's pay. Pick a percentage, and Duebill keeps a running figure for each quarterly estimated payment as clients pay you.</p>
+      <p>It keeps the number. You or your accountant make the payment.</p>
+    </div>
+    <table aria-label="How the example figure is worked out">
+      <tbody>
+        <tr><th scope="row">Paid to you since September 1</th><td class="num">$8,250</td></tr>
+        <tr><th scope="row">The percentage you chose</th><td class="num">28%</td></tr>
+        <tr><th scope="row">Set aside</th><td class="num">$2,310</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="band price" id="price" aria-labelledby="price-h">
+    <div class="words">
+      <h2 id="price-h">Free until you're busy</h2>
+      <p>Send three invoices a month for as long as you like. Move to Solo in the month you need a fourth.</p>
+      <a class="action" href="/signup">Start with the free plan</a>
+    </div>
+    <table>
+      <thead><tr><td></td><th scope="col"><span class="big">$0</span>Free</th><th scope="col"><span class="big">$12</span>Solo, a month</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Invoices</th><td>3 a month</td><td>No limit</td></tr>
+        <tr><th scope="row">Reminders</th><td>Included</td><td>Included</td></tr>
+        <tr><th scope="row">Days-to-pay chart</th><td>Not included</td><td>Included</td></tr>
+        <tr><th scope="row">Tax figure</th><td>Not included</td><td>Included</td></tr>
+        <tr><th scope="row">Bank transfer fee</th><td>0.8%, $5 at most</td><td>0.8%, $5 at most</td></tr>
+        <tr><th scope="row">Card fee</th><td>2.9% + 30¢</td><td>2.9% + 30¢</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="band questions" aria-labelledby="questions-h">
+    <h2 id="questions-h">Before you sign up</h2>
+    <dl>
+      <div><dt>Can a client still mail me a check?</dt><dd>Yes. Mark the invoice paid when the check arrives. The reminders stop and there is no fee.</dd></div>
+      <div><dt>What if a client needs a purchase order number?</dt><dd>Add it once to the client. It prints on every invoice you send them until you change it.</dd></div>
+      <div><dt>What happens to my invoices if I leave?</dt><dd>Download all of them as PDFs, with a spreadsheet of every payment, before you close the account.</dd></div>
+      <div><dt>What doesn't it do?</dt><dd>Payroll, inventory and tax filing. Duebill is for one person who sends invoices and wants them paid.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="band end on-main">
+  <div class="due"><p class="big">Due today</p><p class="big">$0.00</p></div>
+  <div class="go"><p>Your first three invoices this month cost nothing to send.</p><a class="action" href="/signup">Send your first invoice</a></div>
+  <div class="links"><a class="name" href="#top">Duebill</a><a href="#write">Invoices</a><a href="#reminders">Reminders</a><a href="#taxes">Taxes</a><a href="#price">Price</a></div>
+</footer>
+
+<script>
+  // The example invoice: totals and due date follow the fields.
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const lines = document.getElementById('lines'), terms = document.getElementById('terms');
+  function update() {
+    let cents = 0;
+    for (const row of lines.rows) {
+      const [qty, rate] = [...row.querySelectorAll('input')].map(i => Math.min(999, Math.max(0, Number(i.value) || 0)));
+      const amount = Math.round(qty * rate * 100);
+      row.lastElementChild.textContent = money.format(amount / 100);
+      cents += amount;
+    }
+    document.getElementById('total').textContent = money.format(cents / 100);
+    const due = new Date(2026, 11, 28 + Number(terms.value));
+    document.getElementById('due').textContent = due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  lines.addEventListener('input', update);
+  lines.addEventListener('change', e => { e.target.value = Math.min(999, Math.max(0, Number(e.target.value) || 0)); update(); });
+  terms.addEventListener('change', update);
+</script>
+</body>
+</html>

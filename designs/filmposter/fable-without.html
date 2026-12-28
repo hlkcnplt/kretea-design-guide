@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open Sky Film Festival Poster</title>
+<meta name="viewport" content="width=1080">
+<style>
+  html, body { margin: 0; padding: 0; background: #0c0c12; }
+  body { display: flex; justify-content: center; }
+  svg { display: block; width: 1080px; height: 1350px; flex: none; }
+  .serif { font-family: "Playfair Display", Didot, "Bodoni 72", "Bodoni MT", Georgia, "Times New Roman", serif; }
+  .sans  { font-family: "Avenir Next", Futura, "Century Gothic", "Helvetica Neue", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1080 1350" width="1080" height="1350" role="img"
+     aria-label="Open Sky Film Festival poster. July 15 to 18, 2027, Riverbend Meadow. Films begin at dusk.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#070b2a"/>
+      <stop offset="0.35" stop-color="#1d1750"/>
+      <stop offset="0.55" stop-color="#5a2468"/>
+      <stop offset="0.66" stop-color="#b83a64"/>
+      <stop offset="0.72" stop-color="#f0704a"/>
+      <stop offset="0.76" stop-color="#fbb25a"/>
+      <stop offset="1"    stop-color="#fbb25a"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#ffe9a8" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffc56b" stop-opacity="0.45"/>
+      <stop offset="1"   stop-color="#ffb25a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/>
+      <stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120e2a"/>
+      <stop offset="1" stop-color="#06051a"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff1d0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff1d0" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+
+    <g id="pine">
+      <rect x="46" y="250" width="8" height="50"/>
+      <polygon points="50,0 22,92 78,92"/>
+      <polygon points="50,52 11,172 89,172"/>
+      <polygon points="50,122 0,262 100,262"/>
+    </g>
+    <g id="person">
+      <circle cx="0" cy="-31" r="10"/>
+      <path d="M-17,2 Q-17,-21 0,-21 Q17,-21 17,2 Z"/>
+    </g>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1080" height="1350" fill="url(#sky)"/>
+
+  <!-- Stars -->
+  <path stroke="#fff6dc" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9"
+        d="M62 148h0 M131 232h0 M48 318h0 M90 421h0 M203 164h0 M287 228h0 M350 134h0 M432 196h0
+           M611 142h0 M688 214h0 M770 128h0 M842 190h0 M934 236h0 M1012 158h0 M1040 302h0
+           M990 404h0 M70 520h0 M1022 508h0 M540 118h0 M168 610h0 M902 620h0 M36 668h0"/>
+  <path stroke="#fff6dc" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"
+        d="M100 190h0 M160 290h0 M30 240h0 M240 120h0 M310 180h0 M390 232h0 M470 150h0 M500 215h0
+           M580 190h0 M650 120h0 M720 170h0 M800 232h0 M880 140h0 M960 200h0 M1050 220h0
+           M1000 340h0 M1056 420h0 M24 460h0 M76 372h0 M1030 590h0 M54 590h0 M984 470h0
+           M140 500h0 M946 548h0 M200 690h0 M880 700h0 M250 640h0 M830 650h0"/>
+  <!-- A few brighter stars -->
+  <g fill="#fffbe9">
+    <path d="M178 366 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+    <path d="M948 318 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5 -7.5 -7.5 -2.5 7.5 -2.5z"/>
+    <path d="M1004 640 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+  </g>
+
+  <!-- String lights -->
+  <path d="M-20,30 Q270,130 540,50 Q810,130 1100,30" fill="none" stroke="#0a0820" stroke-width="2.5"/>
+  <g fill="#ffcf7a" filter="url(#glow)" opacity="0.9">
+    <circle cx="95" cy="72" r="10"/><circle cx="209" cy="90" r="10"/><circle cx="321" cy="94" r="10"/>
+    <circle cx="431" cy="84" r="10"/><circle cx="540" cy="59" r="10"/><circle cx="649" cy="84" r="10"/>
+    <circle cx="759" cy="94" r="10"/><circle cx="871" cy="90" r="10"/><circle cx="985" cy="72" r="10"/>
+  </g>
+  <g fill="#fff3cf">
+    <circle cx="95" cy="72" r="6"/><circle cx="209" cy="90" r="6"/><circle cx="321" cy="94" r="6"/>
+    <circle cx="431" cy="84" r="6"/><circle cx="540" cy="59" r="6"/><circle cx="649" cy="84" r="6"/>
+    <circle cx="759" cy="94" r="6"/><circle cx="871" cy="90" r="6"/><circle cx="985" cy="72" r="6"/>
+  </g>
+
+  <!-- Title block -->
+  <text x="540" y="182" text-anchor="middle" class="sans" font-size="24" font-weight="600"
+        fill="#ffd98a" textLength="520" lengthAdjust="spacing">SUMMER 2027 · FOUR NIGHTS</text>
+  <text x="540" y="385" text-anchor="middle" class="serif" font-size="240" font-weight="700"
+        fill="#fff1d0" textLength="820" lengthAdjust="spacingAndGlyphs">OPEN</text>
+  <text x="540" y="590" text-anchor="middle" class="serif" font-size="240" font-weight="700"
+        font-style="italic" fill="url(#warm)" textLength="600" lengthAdjust="spacingAndGlyphs">SKY</text>
+  <line x1="130" y1="644" x2="290" y2="644" stroke="#fff1d0" stroke-width="2" opacity="0.7"/>
+  <line x1="790" y1="644" x2="950" y2="644" stroke="#fff1d0" stroke-width="2" opacity="0.7"/>
+  <text x="540" y="657" text-anchor="middle" class="sans" font-size="36" font-weight="600"
+        fill="#fff1d0" textLength="440" lengthAdjust="spacing">FILM FESTIVAL</text>
+
+  <!-- Horizon glow -->
+  <ellipse cx="540" cy="1000" rx="560" ry="250" fill="url(#sunGlow)"/>
+
+  <!-- Distant hills -->
+  <path d="M0,960 Q140,900 300,945 T600,930 T860,950 T1080,915 V1060 H0 Z" fill="#4a1f55" opacity="0.75"/>
+  <path d="M0,990 Q200,950 420,985 T820,975 T1080,960 V1060 H0 Z" fill="#2a1540"/>
+
+  <!-- Trees -->
+  <g fill="#110d28">
+    <use href="#pine" xlink:href="#pine" transform="translate(-50,470) scale(1.9)"/>
+    <use href="#pine" xlink:href="#pine" transform="translate(95,640) scale(1.3)"/>
+    <use href="#pine" xlink:href="#pine" transform="translate(930,440) scale(2)"/>
+    <use href="#pine" xlink:href="#pine" transform="translate(852,660) scale(1.25)"/>
+  </g>
+
+  <!-- Screen -->
+  <rect x="270" y="730" width="540" height="290" rx="6" fill="#fff1d0" filter="url(#softGlow)" opacity="0.55"/>
+  <g fill="#110d28">
+    <rect x="318" y="990" width="10" height="60"/>
+    <rect x="752" y="990" width="10" height="60"/>
+    <rect x="282" y="742" width="516" height="266" rx="4"/>
+  </g>
+  <rect x="292" y="752" width="496" height="246" fill="#fff4d9"/>
+  <text x="540" y="806" text-anchor="middle" class="sans" font-size="19" font-weight="700"
+        fill="#b83a64" textLength="250" lengthAdjust="spacing">NOW SHOWING OUTDOORS</text>
+  <text x="540" y="888" text-anchor="middle" class="serif" font-size="88" font-weight="700"
+        fill="#1d1750" textLength="410" lengthAdjust="spacingAndGlyphs">JULY 15–18</text>
+  <text x="540" y="934" text-anchor="middle" class="sans" font-size="21" font-weight="600"
+        fill="#1d1750" textLength="400" lengthAdjust="spacing">THURSDAY – SUNDAY · AT DUSK</text>
+
+  <!-- Meadow -->
+  <path d="M0,1022 Q270,992 540,1012 T1080,1006 V1350 H0 Z" fill="url(#ground)"/>
+
+  <!-- Projector beam -->
+  <polygon points="540,1098 300,1004 780,1004" fill="url(#beam)" opacity="0.5"/>
+
+  <!-- Audience -->
+  <g fill="#0f0c26">
+    <use href="#person" xlink:href="#person" transform="translate(262,1018) scale(1.05)"/>
+    <use href="#person" xlink:href="#person" transform="translate(300,1017)"/>
+    <use href="#person" xlink:href="#person" transform="translate(372,1014) scale(1.1)"/>
+    <use href="#person" xlink:href="#person" transform="translate(432,1013) scale(0.8)"/>
+    <use href="#person" xlink:href="#person" transform="translate(462,1013)"/>
+    <use href="#person" xlink:href="#person" transform="translate(548,1014) scale(1.1)"/>
+    <use href="#person" xlink:href="#person" transform="translate(586,1014) scale(1.02)"/>
+    <use href="#person" xlink:href="#person" transform="translate(664,1013)"/>
+    <use href="#person" xlink:href="#person" transform="translate(694,1013) scale(0.75)"/>
+    <use href="#person" xlink:href="#person" transform="translate(724,1013) scale(1.08)"/>
+    <use href="#person" xlink:href="#person" transform="translate(806,1012)"/>
+    <use href="#person" xlink:href="#person" transform="translate(842,1012) scale(1.06)"/>
+  </g>
+
+  <!-- Projector -->
+  <g fill="#3d3170">
+    <circle cx="527" cy="1082" r="10"/>
+    <circle cx="553" cy="1082" r="10"/>
+    <rect x="516" y="1090" width="48" height="22" rx="4"/>
+  </g>
+  <g stroke="#3d3170" stroke-width="4" stroke-linecap="round">
+    <line x1="540" y1="1112" x2="540" y2="1150"/>
+    <line x1="540" y1="1114" x2="520" y2="1152"/>
+    <line x1="540" y1="1114" x2="560" y2="1152"/>
+  </g>
+  <circle cx="540" cy="1098" r="5" fill="#fff1d0"/>
+
+  <!-- Details -->
+  <text x="540" y="1218" text-anchor="middle" class="sans" font-size="25" font-weight="600"
+        fill="#fff1d0" textLength="800" lengthAdjust="spacing">RIVERBEND MEADOW · GATES 7 PM · FREE ADMISSION</text>
+  <text x="540" y="1270" text-anchor="middle" class="serif" font-size="38" font-style="italic"
+        fill="#ffd98a">Bring a blanket. We’ll bring the stars.</text>
+  <text x="540" y="1314" text-anchor="middle" class="sans" font-size="19" font-weight="600"
+        fill="#fff1d0" opacity="0.7" textLength="290" lengthAdjust="spacing">OPENSKYFILMFEST.ORG</text>
+</svg>
+</body>
+</html>

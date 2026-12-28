@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy by school · Pinnacle Creek School District</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&family=Radio+Canada:wght@400..700&display=swap">
+<style>
+:root {
+  --ground: #ffc83d;      /* school-bus yellow */
+  --ink: #141414;
+  --main: #141414;        /* sign panels */
+  --on-main: #ffc83d;
+  --second: #ffffff;      /* selection */
+  --signal: #004f9e;      /* a person is needed */
+  --quiet: #4d4220;       /* quiet text on the yellow ground */
+  --quiet-main: #d1ab52;  /* quiet text on the black panel */
+  --bar: color-mix(in oklab, var(--ink) 32%, var(--ground));
+  --line: color-mix(in oklab, var(--ink) 24%, var(--ground));
+  --display: 'Radio Canada Big', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Radio Canada', 'Helvetica Neue', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 14px/1.4 var(--text); font-variant-numeric: tabular-nums; }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.nw { white-space: nowrap; }
+
+.app { height: 100dvh; min-height: 640px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto auto auto minmax(0, 1fr); }
+
+/* top bar */
+.top { grid-column: 1 / -1; grid-row: 1; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 24px; background: var(--main); color: var(--on-main); }
+.top h1 { font: 700 18px/1.1 var(--display); letter-spacing: -0.02em; }
+.top .what { font-size: 14px; color: #fff; }
+.top .age { margin-left: auto; font-size: 12.5px; letter-spacing: 0.01em; color: var(--quiet-main); }
+
+/* the sentence */
+.now { grid-column: 1; grid-row: 2; padding: 24px 24px 12px; min-width: 0; }
+.now .say { font: 700 28px/1.22 var(--display); letter-spacing: -0.025em; max-width: 34em; text-wrap: balance; }
+.now .say a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.now .say a:hover { color: var(--signal); }
+.now .sum { margin-top: 12px; max-width: 75ch; color: var(--quiet); text-wrap: pretty; }
+
+/* filters */
+.tools { grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding: 12px 24px 14px; min-width: 0; }
+.seg { border: 0; padding: 0; margin: 0; min-width: 0; }
+.seg legend, .find label { display: block; padding: 0; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; }
+.seg .opts { display: flex; flex-wrap: wrap; row-gap: 4px; }
+.seg label { position: relative; margin-right: -2px; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: block; padding-inline: 12px; line-height: 32px; border: 2px solid var(--ink); white-space: nowrap; }
+.seg label:hover span { background: color-mix(in oklab, var(--second) 45%, var(--ground)); }
+.seg input:checked + span { background: var(--ink); color: var(--ground); }
+.seg input:focus-visible + span { position: relative; z-index: 1; outline: 3px solid var(--signal); outline-offset: 2px; }
+.find input { display: block; width: 190px; height: 36px; padding-inline: 10px; border: 2px solid var(--ink); border-radius: 0; background: var(--second); }
+.find input::placeholder { color: #5c5c5c; }
+@media (pointer: coarse) { .seg span { line-height: 40px; } .find input { height: 44px; } }
+
+/* main view */
+.view { grid-column: 1; grid-row: 4; min-width: 0; overflow: auto; padding: 0 24px 24px; }
+.count { padding-bottom: 10px; color: var(--quiet); }
+table { width: 100%; min-width: 790px; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 0 12px; height: 44px; text-align: left; vertical-align: middle; font-weight: 400; }
+thead th { position: sticky; top: 0; z-index: 2; height: 40px; background: var(--ground); box-shadow: inset 0 -2px 0 var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2; vertical-align: bottom; padding-bottom: 8px; }
+thead button { padding: 0; border: 0; background: none; font-weight: 700; letter-spacing: inherit; line-height: inherit; cursor: pointer; text-align: inherit; }
+thead button:hover { text-decoration: underline; }
+thead .arr { display: inline-block; width: 1em; text-align: center; }
+tbody td, tbody th { border-bottom: 1px solid var(--line); }
+tbody tr { cursor: pointer; }
+tbody tr:hover > * { background: color-mix(in oklab, var(--second) 45%, var(--ground)); }
+tbody tr[aria-selected="true"] > * { background: var(--second); }
+.c-site { width: 56px; padding-right: 0; }
+.num { display: inline-block; min-width: 28px; padding-inline: 4px; line-height: 28px; text-align: center; background: var(--main); color: var(--on-main); font: 700 13px/28px var(--display); }
+tbody th { padding-block: 8px; font-size: 14px; }
+tbody th a { color: inherit; font-weight: 700; text-decoration: none; }
+tbody th a:hover { text-decoration: underline; }
+.c-bar { width: 30%; min-width: 150px; padding-inline: 0; }
+tbody .c-bar { position: relative; }
+tbody .c-bar i { display: block; height: 18px; min-width: 2px; background: var(--bar); }
+tbody .c-bar::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--med); width: 2px; margin-left: -1px; background: var(--ink); }
+table.nomed tbody .c-bar::after { display: none; }
+tr.flag .c-bar i { background: var(--signal); }
+.n { text-align: right; white-space: nowrap; }
+td.c-val { font-weight: 700; }
+.c-state { width: 150px; line-height: 1.25; }
+tr.flag .c-state, td.hot { color: var(--signal); font-weight: 700; }
+.gap { color: var(--quiet); }
+tfoot td { height: 44px; border-top: 2px solid var(--ink); font-weight: 700; }
+.empty td { height: 88px; cursor: default; }
+.empty button { margin-left: 8px; height: 36px; padding-inline: 12px; border: 2px solid var(--ink); background: none; cursor: pointer; }
+.empty button:hover { background: var(--second); }
+
+/* detail: one black sign panel */
+.detail { grid-column: 2; grid-row: 2 / 5; min-width: 0; overflow: auto; padding: 24px; background: var(--main); color: var(--on-main); }
+.detail :focus-visible { outline-color: #fff; }
+.dhead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+.sign { min-width: 64px; padding-inline: 8px; background: var(--on-main); color: var(--main); font: 700 40px/64px var(--display); letter-spacing: -0.03em; text-align: center; }
+.detail h2 { font: 700 22px/1.1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.kind { margin-top: 6px; font-size: 12.5px; letter-spacing: 0.01em; color: var(--quiet-main); }
+.why { margin-top: 18px; font-size: 16px; line-height: 1.35; color: #fff; text-wrap: pretty; }
+.act { display: block; width: 100%; min-height: 44px; margin-top: 16px; padding: 8px 14px; border: 2px solid var(--on-main); border-radius: 0; background: var(--on-main); color: var(--main); font-weight: 700; cursor: pointer; transition: background-color 140ms; }
+.act:hover { background: #fff; border-color: #fff; }
+.act:active { transform: translateY(1px); }
+.act.done { background: none; color: var(--on-main); }
+.act.done:hover { background: #2a2a2a; border-color: var(--on-main); }
+.detail figure { margin-top: 28px; }
+figcaption b { display: block; font: 700 16px/1.25 var(--display); letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
+figcaption span { display: block; margin: 4px 0 12px; font-size: 12.5px; letter-spacing: 0.01em; color: var(--quiet-main); }
+.week { display: grid; grid-template-columns: 34px repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.week .h, .week .d { font-size: 12.5px; line-height: 1.3; color: var(--quiet-main); white-space: nowrap; }
+.week i { aspect-ratio: 1; }
+.l0 { background: #33290f; } .l1 { background: #5e4a17; } .l2 { background: #8f7122; } .l3 { background: #c79b2e; } .l4 { background: #ffc83d; }
+.week .open { grid-area: 2 / 8 / 7 / 20; align-self: stretch; outline: 2px solid #fff; outline-offset: 1px; pointer-events: none; }
+.scale { display: flex; align-items: center; gap: 3px; margin-top: 12px; font-size: 12.5px; color: var(--quiet-main); }
+.scale i { width: 14px; height: 14px; }
+.scale span:first-child { margin-right: 5px; } .scale span:last-child { margin-left: 5px; }
+.nodata { padding: 16px; border: 2px solid var(--quiet-main); color: #fff; }
+.months text { font-family: var(--text); font-size: 12px; }
+.facts { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.facts dt, .facts dd { padding: 9px 0; border-top: 1px solid #3d3626; }
+.facts dd { text-align: right; color: #fff; font-weight: 700; }
+.facts small { font-size: 12.5px; font-weight: 400; color: var(--quiet-main); }
+.sample { margin-top: 20px; font-size: 12.5px; color: var(--quiet-main); }
+
+@media (max-width: 900px) {
+  .app { display: block; height: auto; min-height: 0; }
+  .top, .now, .tools { padding-inline: 20px; }
+  .top .age { margin-left: 0; flex-basis: 100%; }
+  .now .say { font-size: 22px; }
+  .view { overflow: visible; padding: 0 20px 28px; }
+  table { min-width: 0; }
+  thead th { position: static; }
+  .opt { display: none; }
+  th, td { padding-inline: 8px; }
+  .c-site { width: 44px; padding-left: 0; }
+  .c-state { width: 104px; padding-right: 0; }
+  .detail { overflow: visible; padding: 28px 20px 40px; }
+  .find, .find input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 24V11.5L14 4l10 7.5V24Z"/><path d="M11 24v-7h6v7"/><circle cx="14" cy="11.5" r="1.6"/></svg>
+    <h1>Pinnacle Creek School District</h1>
+    <span class="what">Energy by school</span>
+    <span class="age">Utility bills through November 30, 2026. Updated December 28 at <span class="nw">9:46 a.m.</span></span>
+  </header>
+
+  <section class="now" aria-live="polite">
+    <p class="say" id="say">Energy use at 16 schools, December 2025 to November 2026.</p>
+    <p class="sum" id="sum"></p>
+    <noscript><p class="sum">This dashboard needs JavaScript to draw the table and the charts.</p></noscript>
+  </section>
+
+  <form class="tools" id="tools" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>Compare by</legend>
+      <div class="opts">
+        <label><input type="radio" name="measure" value="eui" checked><span>Per square foot</span></label>
+        <label><input type="radio" name="measure" value="student"><span>Per student</span></label>
+        <label><input type="radio" name="measure" value="total"><span>Total</span></label>
+        <label><input type="radio" name="measure" value="cost"><span>Cost</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="seg">
+      <legend>Schools</legend>
+      <div class="opts">
+        <label><input type="radio" name="type" value="All" checked><span>All</span></label>
+        <label><input type="radio" name="type" value="Elementary"><span>Elementary</span></label>
+        <label><input type="radio" name="type" value="Middle"><span>Middle</span></label>
+        <label><input type="radio" name="type" value="High"><span>High</span></label>
+      </div>
+    </fieldset>
+    <div class="find">
+      <label for="q">Find a school</label>
+      <input id="q" type="search" placeholder="Name or site number" autocomplete="off">
+    </div>
+  </form>
+
+  <main class="view" id="view">
+    <p class="count" id="count"></p>
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th class="c-site" scope="col"><button type="button" data-key="site">Site<span class="arr"></span></button></th>
+          <th scope="col"><button type="button" data-key="name">School<span class="arr"></span></button></th>
+          <th class="c-bar opt" scope="col" id="mhead">Energy per square foot</th>
+          <th class="n" scope="col"><button type="button" data-key="measure"><span id="munit">kBtu per sq ft</span><span class="arr"></span></button></th>
+          <th class="n opt" scope="col"><button type="button" data-key="chg">On last year<span class="arr"></span></button></th>
+          <th class="n opt" scope="col"><button type="button" data-key="share" title="Share of electricity used outside school hours">Used off hours<span class="arr"></span></button></th>
+          <th class="c-state" scope="col">Needs a look</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+      <tfoot id="foot"></tfoot>
+    </table>
+  </main>
+
+  <aside class="detail" id="detail" aria-label="Selected school"></aside>
+</div>
+
+<script>
+/* Sample data. 12 months of bills, December 2025 to November 2026.
+   b and w are the night and weekend load as a share of the school-day load,
+   from which the hourly week is drawn. null means the interval meter is not reporting. */
+const S = [
+  { site: '03', name: 'Alder Street Elementary', type: 'Elementary', sqft: 58400, students: 412, kwh: 402300, therms: 17850, cost: 79140, chg: -2.1, b: 0.30, w: 0.27 },
+  { site: '05', name: 'Birchwood Elementary', type: 'Elementary', sqft: 61250, students: 455, kwh: 436900, therms: 19420, cost: 85070, chg: 1.4, b: 0.33, w: 0.30 },
+  { site: '07', name: 'Cannery Row Elementary', type: 'Elementary', sqft: 47900, students: 318, kwh: 318700, therms: 16940, cost: 67210, chg: 3.8, b: 0.28, w: 0.26 },
+  { site: '08', name: 'Dolores Huerta–Benjamin Banneker Academy of Arts and Sciences', type: 'Elementary', sqft: 72600, students: 540, kwh: 548200, therms: 20310, cost: 100590, chg: -4.6, b: 0.31, w: 0.28 },
+  { site: '11', name: 'Eastgate Elementary', type: 'Elementary', sqft: 52300, students: 366, kwh: 371500, therms: 31870, cost: 91430, chg: 6.2, b: 0.36, w: 0.34 },
+  { site: '12', name: 'Fairmount Elementary', type: 'Elementary', sqft: 55800, students: 401, kwh: 389600, therms: 15230, cost: 74310, chg: -0.8, b: 0.26, w: 0.24 },
+  { site: '14', name: 'Garfield Elementary', type: 'Elementary', sqft: 49700, students: 289, kwh: 301400, therms: 18660, cost: 66870, chg: 2.9, b: null, w: null },
+  { site: '17', name: 'Hollis Park Elementary', type: 'Elementary', sqft: 66000, students: 498, kwh: 512800, therms: 0, cost: 70780, chg: null, b: 0.24, w: 0.22 },
+  { site: '19', name: 'Juniper Flats Elementary', type: 'Elementary', sqft: 44150, students: 247, kwh: 287900, therms: 14980, cost: 60860, chg: -1.7, b: 0.34, w: 0.31 },
+  { site: '21', name: 'Kestrel Middle', type: 'Middle', sqft: 98400, students: 712, kwh: 742600, therms: 33150, cost: 140880, chg: 0.6, b: 0.32, w: 0.29 },
+  { site: '22', name: 'Lowell Middle', type: 'Middle', sqft: 104700, students: 786, kwh: 1018300, therms: 30240, cost: 169120, chg: 4.3, b: 0.70, w: 0.66 },
+  { site: '24', name: 'Marisol Vega Middle', type: 'Middle', sqft: 91300, students: 655, kwh: 668400, therms: 28790, cost: 126470, chg: -3.2, b: 0.29, w: 0.27 },
+  { site: '26', name: 'North Fork Middle', type: 'Middle', sqft: 87950, students: 598, kwh: 631200, therms: 30480, cost: 124030, chg: 1.9, b: 0.35, w: 0.33 },
+  { site: '31', name: 'Orchard Hill High', type: 'High', sqft: 214600, students: 1486, kwh: 2146800, therms: 71350, cost: 356810, chg: 14.2, b: 0.33, w: 0.31 },
+  { site: '33', name: 'Pinnacle Creek High', type: 'High', sqft: 238900, students: 1712, kwh: 2281400, therms: 68900, cost: 368950, chg: -1.1, b: 0.30, w: 0.29 },
+  { site: '36', name: 'Quarry Lake High', type: 'High', sqft: 196300, students: 1240, kwh: 1903700, therms: 64200, cost: 320090, chg: 2.3, b: 0.37, w: 0.36 }
+];
+
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f0 = (v) => Math.round(v).toLocaleString('en-US');
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const noise = (site, a, b) => { const x = Math.sin(+site * 127.1 + a * 311.7 + b * 74.7) * 43758.5453; return x - Math.floor(x); };
+const pct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const hour = (h) => (h % 12 || 12) + (h < 12 ? ' a.m.' : ' p.m.');
+
+/* ---------- derived figures ---------- */
+function week(s) {
+  if (s.b == null) return null;
+  const hs = s.type === 'High', r = [];
+  let open = 0, all = 0;
+  for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) {
+    const school = d < 5 && h >= 6 && h < 18;
+    let v;
+    if (school) v = h === 6 ? 0.7 : h < 15 ? 1 : 0.75;
+    else if (d < 5) v = s.b + (h >= 18 && h < 21 ? (hs ? 0.3 : 0.12) : 0);
+    else v = s.w + (hs && d === 5 && h >= 8 && h < 14 ? 0.2 : 0);
+    v *= 1 + (noise(s.site, d, h) - 0.5) * 0.1;
+    r.push(v); all += v; if (school) open += v;
+  }
+  const k = (s.kwh / 8760) / (all / 168), kw = r.map((v) => v * k);
+  return { kw, max: Math.max(...kw), share: 1 - open / all };
+}
+const E_SHAPE = [85, 88, 82, 84, 80, 86, 70, 52, 90, 100, 94, 89];   // December to November
+const G_SHAPE = [190, 210, 170, 120, 60, 25, 12, 8, 12, 25, 60, 110];
+function months(s) {
+  const spread = (shape, total, k) => { const a = shape.map((v, i) => v * (1 + (noise(s.site, i, k) - 0.5) * 0.12)), t = sum(a, (x) => x); return a.map((v) => (v / t) * total); };
+  const e = spread(E_SHAPE, s.kwh, 30), g = spread(G_SHAPE, s.therms, 31);
+  const cur = e.map((v, i) => (v * 3.412 + g[i] * 100) / 1000);
+  let prev = null;
+  if (s.chg != null) {
+    const target = sum(cur, (x) => x) / (1 + s.chg / 100);
+    const a = cur.map((v, i) => v * (1 + (noise(s.site, i, 40) - 0.5) * 0.1)), t = sum(a, (x) => x);
+    prev = a.map((v) => (v / t) * target);
+  }
+  return { cur, prev };
+}
+S.forEach((s) => {
+  s.kbtu = s.kwh * 3.412 + s.therms * 100;
+  s.eui = s.kbtu / s.sqft;
+  s.week = week(s);
+  s.share = s.week ? s.week.share : null;
+  s.months = months(s);
+});
+const MED_EUI = median(S.map((s) => s.eui));
+const MED_SHARE = median(S.filter((s) => s.share != null).map((s) => s.share));
+S.forEach((s) => {
+  const link = `<a href="#site-${s.site}" data-site="${s.site}">${esc(s.name)}</a>`;
+  if (s.eui >= MED_EUI * 1.3) {
+    const over = Math.round((s.eui / MED_EUI - 1) * 100);
+    s.flag = { label: 'High for its size', clause: `${link} uses ${over}% more energy per square foot than the district median`,
+      why: `Uses ${s.eui.toFixed(1)} kBtu per square foot, ${over}% above the district median of ${MED_EUI.toFixed(1)}.`, col: 'val' };
+  } else if (s.share != null && s.share >= 0.5) {
+    const p = Math.round(s.share * 100);
+    s.flag = { label: 'Runs nights and weekends', clause: `${link} draws ${p}% of its electricity outside school hours`,
+      why: `${p}% of its electricity is used outside school hours. The district median is ${Math.round(MED_SHARE * 100)}%.`, col: 'share' };
+  } else if (s.chg != null && s.chg >= 10) {
+    s.flag = { label: `Up ${s.chg.toFixed(1)}% in a year`, clause: `${link} is up ${s.chg.toFixed(1)}% on last year`,
+      why: `Energy use is up ${s.chg.toFixed(1)}% on the year before, more than any other school.`, col: 'chg' };
+  } else s.flag = null;
+});
+
+const M = {
+  eui:     { head: 'Energy per square foot', unit: 'kBtu per sq ft', get: (s) => s.eui, fmt: (v) => v.toFixed(1), med: true, total: (r) => sum(r, (s) => s.kbtu) / sum(r, (s) => s.sqft) },
+  student: { head: 'Energy per student', unit: 'kBtu per student', get: (s) => s.kbtu / s.students, fmt: f0, med: true, total: (r) => sum(r, (s) => s.kbtu) / sum(r, (s) => s.students) },
+  total:   { head: 'Total energy, electricity and gas', unit: 'MMBtu', get: (s) => s.kbtu / 1000, fmt: f0, med: false, total: (r) => sum(r, (s) => s.kbtu) / 1000 },
+  cost:    { head: 'Electricity and gas bills', unit: 'Cost', get: (s) => s.cost, fmt: (v) => '$' + f0(v), med: false, total: (r) => sum(r, (s) => s.cost) }
+};
+
+const state = { measure: 'eui', type: 'All', q: '', sort: { key: 'measure', dir: -1 }, sel: null, requested: new Set() };
+const needs = (s) => s.flag && !state.requested.has(s.site);
+
+/* ---------- the sentence ---------- */
+function renderNow() {
+  const open = S.filter(needs), words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+  let t;
+  if (!open.length) t = `No school is waiting for a look. Every flagged school has a walkthrough requested.`;
+  else {
+    const c = open.map((s) => s.flag.clause);
+    const list = c.length === 1 ? c[0] : c.length === 2 ? c.join(' and ') : c.slice(0, -1).join(', ') + ', and ' + c[c.length - 1];
+    t = `${words[open.length] || open.length} of ${S.length} schools need${open.length === 1 ? 's' : ''} a look: ${list}.`;
+  }
+  $('#say').innerHTML = t;
+  $('#sum').innerHTML = `Together the ${S.length} schools used ${f0(sum(S, (s) => s.kbtu) / 1000)} MMBtu of electricity and gas in the 12 months to November 30, 2026, and paid $${(sum(S, (s) => s.cost) / 1e6).toFixed(2)} million for it. A kBtu is a thousand British thermal units and an MMBtu is a million. The unit lets electricity and gas be added together.`;
+}
+
+/* ---------- the table ---------- */
+function shown() {
+  const q = state.q.trim().toLowerCase(), m = M[state.measure];
+  const val = { site: (s) => +s.site, name: (s) => s.name, measure: m.get, chg: (s) => s.chg, share: (s) => s.share }[state.sort.key];
+  return S.filter((s) => (state.type === 'All' || s.type === state.type) && (!q || s.name.toLowerCase().includes(q) || s.site.includes(q)))
+    .sort((a, b) => {
+      const x = val(a), y = val(b);
+      if (x == null || y == null) return (x == null) - (y == null);
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * state.sort.dir;
+    });
+}
+function renderTable() {
+  const m = M[state.measure], rows = shown();
+  const max = Math.max(...S.map(m.get)), med = m.med ? median(S.map(m.get)) : null;
+  const tbl = $('#tbl');
+  tbl.classList.toggle('nomed', med == null);
+  if (med != null) tbl.style.setProperty('--med', (med / max * 100).toFixed(2) + '%');
+  $('#mhead').textContent = m.head;
+  $('#munit').textContent = m.unit;
+  tbl.querySelectorAll('thead button').forEach((b) => {
+    const on = b.dataset.key === state.sort.key;
+    b.querySelector('.arr').textContent = on ? (state.sort.dir < 0 ? '↓' : '↑') : '';
+    b.closest('th').setAttribute('aria-sort', on ? (state.sort.dir < 0 ? 'descending' : 'ascending') : 'none');
+  });
+
+  $('#rows').innerHTML = rows.length ? rows.map((s) => {
+    const v = m.get(s), flag = needs(s), col = flag ? s.flag.col : '';
+    const status = state.requested.has(s.site) ? 'Walkthrough requested' : s.flag ? s.flag.label : '';
+    return `<tr id="site-${s.site}" data-site="${s.site}" class="${flag ? 'flag' : ''}" aria-selected="${s.site === state.sel}">
+      <td class="c-site"><span class="num">${s.site}</span></td>
+      <th scope="row"><a href="#site-${s.site}">${esc(s.name)}</a></th>
+      <td class="c-bar opt"><i style="width:${(v / max * 100).toFixed(2)}%"></i></td>
+      <td class="n c-val ${col === 'val' && state.measure === 'eui' ? 'hot' : ''}">${m.fmt(v)}</td>
+      <td class="n opt ${col === 'chg' ? 'hot' : ''}">${s.chg == null ? '<span class="gap" title="Opened August 2025, so there is no earlier year">New</span>' : pct(s.chg)}</td>
+      <td class="n opt ${col === 'share' ? 'hot' : ''}">${s.share == null ? '<span class="gap" title="The interval meter is not reporting">No data</span>' : Math.round(s.share * 100) + '%'}</td>
+      <td class="c-state">${status}</td>
+    </tr>`;
+  }).join('') : `<tr class="empty"><td colspan="7">No school matches “${esc(state.q.trim())}”${state.type === 'All' ? '' : ' among ' + state.type.toLowerCase() + ' schools'}. <button type="button" id="clear">Show all 16 schools</button></td></tr>`;
+
+  if (rows.length) {
+    const withChg = rows.filter((s) => s.chg != null), withShare = rows.filter((s) => s.share != null);
+    const chg = withChg.length ? (sum(withChg, (s) => s.kbtu) / sum(withChg, (s) => s.kbtu / (1 + s.chg / 100)) - 1) * 100 : null;
+    const share = withShare.length ? sum(withShare, (s) => s.share * s.kwh) / sum(withShare, (s) => s.kwh) : null;
+    const whole = rows.length === S.length;
+    $('#foot').innerHTML = `<tr><td class="c-site"></td><td>${whole ? 'District' : 'Shown'}, ${rows.length} school${rows.length === 1 ? '' : 's'}</td><td class="c-bar opt"></td>
+      <td class="n">${m.fmt(m.total(rows))}</td><td class="n opt">${chg == null ? '' : pct(chg)}</td><td class="n opt">${share == null ? '' : Math.round(share * 100) + '%'}</td><td class="c-state"></td></tr>`;
+  } else $('#foot').innerHTML = '';
+
+  $('#count').textContent = `Showing ${rows.length} of ${S.length} schools.` + (med != null ? ` The vertical line marks the district median, ${m.fmt(med)} ${m.unit}.` : '');
+}
+
+/* ---------- the detail panel ---------- */
+function weekHTML(s) {
+  if (!s.week) return `<figure><figcaption><b>No hourly readings since November 9</b><span>Average electricity by hour of the week</span></figcaption>
+    <p class="nodata">The interval meter at this site stopped reporting on November 9. Monthly bills still arrive, so the totals are complete, but the week can't be drawn until the meter is back.</p></figure>`;
+  const w = s.week, p = Math.round(w.share * 100);
+  let cells = '<span class="h" style="grid-area:1/2/2/8">12 a.m.</span><span class="h" style="grid-area:1/8/2/14">6 a.m.</span><span class="h" style="grid-area:1/14/2/20">Noon</span><span class="h" style="grid-area:1/20/2/26">6 p.m.</span>';
+  for (let d = 0; d < 7; d++) {
+    cells += `<span class="d" style="grid-area:${d + 2}/1">${DAYS[d]}</span>`;
+    for (let h = 0; h < 24; h++) {
+      const v = w.kw[d * 24 + h];
+      cells += `<i class="l${Math.min(4, Math.floor(v / w.max * 5))}" style="grid-area:${d + 2}/${h + 2}" title="${DAYS[d]} ${hour(h)}: ${Math.round(v)} kW"></i>`;
+    }
+  }
+  return `<figure><figcaption><b>${p >= 50 ? `More power goes to the empty building than to the school day: ${p}% is used off hours` : `${p}% of electricity is used outside school hours`}</b>
+    <span>Average kW by hour, four weeks to November 29, 2026. The white frame is school hours, weekdays 6 a.m. to 6 p.m.</span></figcaption>
+    <div class="week" role="img" aria-label="Electricity by hour for an average week. ${p}% is used outside school hours.">${cells}<span class="open"></span></div>
+    <p class="scale"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More, up to ${f0(w.max)} kW</span></p></figure>`;
+}
+function monthsHTML(s) {
+  const { cur, prev } = s.months, L = 46, R = 268, T = 10, B = 150, W = 352;
+  const top = Math.max(...cur, ...(prev || [0]));
+  const pow = Math.pow(10, Math.floor(Math.log10(top))), max = [1, 2, 2.5, 5, 10].find((k) => k * pow >= top) * pow;
+  const x = (i) => L + i * (R - L) / 11, y = (v) => B - v / max * (B - T);
+  const path = (a) => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  let yc = y(cur[11]) + 4, yp = prev ? y(prev[11]) + 4 : 0;
+  if (prev && Math.abs(yc - yp) < 15) { const mid = (yc + yp) / 2, up = yc <= yp ? -1 : 1; yc = mid + up * 7.5; yp = mid - up * 7.5; }
+  const title = s.chg == null ? 'First full year, so there is no earlier year to compare' : s.chg === 0 ? 'Level with the year before' : `${s.chg > 0 ? 'Up' : 'Down'} ${Math.abs(s.chg).toFixed(1)}% on the year before`;
+  const ticks = [0, max / 2, max];
+  return `<figure><figcaption><b>${title}</b><span>Electricity and gas by month, MMBtu, December 2025 to November 2026</span></figcaption>
+    <svg class="months" viewBox="0 0 ${W} 176" role="img" aria-label="${title}. Monthly energy in MMBtu.">
+      <g stroke="#ffc83d" stroke-opacity=".22">${ticks.map((v) => `<path d="M${L} ${y(v)}H${R}"/>`).join('')}</g>
+      <g fill="#d1ab52" text-anchor="end">${ticks.map((v) => `<text x="${L - 8}" y="${y(v) + 4}">${f0(v)}</text>`).join('')}</g>
+      <g fill="#d1ab52" text-anchor="middle">${[[0, 'Dec'], [3, 'Mar'], [6, 'Jun'], [9, 'Sep']].map(([i, t]) => `<text x="${x(i)}" y="170">${t}</text>`).join('')}<text x="${x(11)}" y="170">Nov</text></g>
+      ${prev ? `<path d="${path(prev)}" fill="none" stroke="#d1ab52" stroke-opacity=".6" stroke-width="2"/><text x="${R + 10}" y="${yp}" fill="#d1ab52">Last year</text>` : ''}
+      <path d="${path(cur)}" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="${R + 10}" y="${yc}" fill="#fff" font-weight="700">This year</text>
+    </svg></figure>`;
+}
+function renderDetail() {
+  const s = S.find((x) => x.site === state.sel), req = state.requested.has(s.site);
+  const why = req ? `A walkthrough is requested for this school. ${s.flag ? s.flag.why : ''}` : s.flag ? s.flag.why : 'Nothing unusual in the last 12 months.';
+  $('#detail').innerHTML = `
+    <div class="dhead"><div class="sign">${s.site}</div><div><h2>${esc(s.name)}</h2><p class="kind">${s.type} school, site ${s.site}</p></div></div>
+    <p class="why">${why}</p>
+    <button type="button" class="act ${req ? 'done' : ''}" id="act">${req ? 'Cancel the walkthrough request' : 'Request an energy walkthrough'}</button>
+    ${weekHTML(s)}
+    ${monthsHTML(s)}
+    <dl class="facts">
+      <dt>Energy per square foot</dt><dd>${s.eui.toFixed(1)} <small>kBtu</small></dd>
+      <dt>Electricity</dt><dd>${f0(s.kwh)} <small>kWh</small></dd>
+      <dt>Gas</dt><dd>${s.therms ? f0(s.therms) + ' <small>therms</small>' : 'None <small>all-electric</small>'}</dd>
+      <dt>Bills</dt><dd>$${f0(s.cost)}</dd>
+      <dt>Floor area</dt><dd>${f0(s.sqft)} <small>sq ft</small></dd>
+      <dt>Students</dt><dd>${f0(s.students)}</dd>
+    </dl>
+    <p class="sample">Sample data for a fictional district.</p>`;
+}
+
+/* ---------- selection and events ---------- */
+function select(site, fromUser) {
+  if (!S.some((s) => s.site === site)) return;
+  state.sel = site;
+  document.querySelectorAll('#rows tr[data-site]').forEach((tr) => tr.setAttribute('aria-selected', tr.dataset.site === site));
+  renderDetail();
+  history.replaceState(null, '', '#site-' + site);
+  if (fromUser && matchMedia('(max-width: 900px)').matches)
+    $('#detail').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+$('#rows').addEventListener('click', (e) => {
+  if (e.target.id === 'clear') { state.q = ''; state.type = 'All'; $('#q').value = ''; document.querySelector('input[name=type][value=All]').checked = true; renderTable(); return; }
+  const tr = e.target.closest('tr[data-site]');
+  if (!tr) return;
+  e.preventDefault();
+  select(tr.dataset.site, true);
+});
+$('#rows').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const trs = [...document.querySelectorAll('#rows tr[data-site]')], cur = e.target.closest('tr[data-site]');
+  const next = trs[trs.indexOf(cur) + (e.key === 'ArrowDown' ? 1 : -1)];
+  if (!next) return;
+  e.preventDefault();
+  select(next.dataset.site, false);
+  next.querySelector('a').focus();
+});
+$('#say').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-site]');
+  if (!a) return;
+  e.preventDefault();
+  select(a.dataset.site, true);
+  const row = document.getElementById('site-' + a.dataset.site);
+  if (row && !matchMedia('(max-width: 900px)').matches) row.scrollIntoView({ block: 'nearest' });
+});
+$('#detail').addEventListener('click', (e) => {
+  if (!e.target.closest('#act')) return;
+  state.requested.has(state.sel) ? state.requested.delete(state.sel) : state.requested.add(state.sel);
+  renderNow(); renderTable(); renderDetail();
+  $('#act').focus();
+});
+$('#tools').addEventListener('change', (e) => {
+  if (e.target.name === 'measure') { state.measure = e.target.value; state.sort = { key: 'measure', dir: -1 }; }
+  if (e.target.name === 'type') state.type = e.target.value;
+  renderTable();
+});
+$('#q').addEventListener('input', (e) => { state.q = e.target.value; renderTable(); });
+$('#tbl thead').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-key]');
+  if (!b) return;
+  const key = b.dataset.key;
+  state.sort = state.sort.key === key ? { key, dir: -state.sort.dir } : { key, dir: key === 'name' || key === 'site' ? 1 : -1 };
+  renderTable();
+});
+addEventListener('hashchange', () => { const m = location.hash.match(/^#site-(\d+)$/); if (m && m[1] !== state.sel) select(m[1], false); });
+
+renderNow();
+renderTable();
+const fromHash = (location.hash.match(/^#site-(\d+)$/) || [])[1];
+select(S.some((s) => s.site === fromHash) ? fromHash : shown()[0].site, false);
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+{
+  "models": [
+    "Haiku 5.5",
+    "Sonnet 5.6",
+    "Opus 5.6",
+    "Fable 5.2"
+  ],
+  "tasks": 10,
+  "designs": 80,
+  "pairs": 40,
+  "judgements": 160,
+  "overall": {
+    "name": "All",
+    "with": 36,
+    "same": 1,
+    "without": 3
+  },
+  "judgementsOverall": {
+    "name": "All",
+    "with": 144,
+    "same": 0,
+    "without": 16
+  },
+  "byModel": [
+    {
+      "name": "Haiku 5.5",
+      "with": 7,
+      "same": 1,
+      "without": 2
+    },
+    {
+      "name": "Sonnet 5.6",
+      "with": 10,
+      "same": 0,
+      "without": 0
+    },
+    {
+      "name": "Opus 5.6",
+      "with": 9,
+      "same": 0,
+      "without": 1
+    },
+    {
+      "name": "Fable 5.2",
+      "with": 10,
+      "same": 0,
+      "without": 0
+    }
+  ],
+  "byFormat": [
+    {
+      "name": "Web pages",
+      "with": 15,
+      "same": 0,
+      "without": 1
+    },
+    {
+      "name": "Dashboard",
+      "with": 3,
+      "same": 0,
+      "without": 1
+    },
+    {
+      "name": "App screens",
+      "with": 4,
+      "same": 0,
+      "without": 0
+    },
+    {
+      "name": "Email",
+      "with": 4,
+      "same": 0,
+      "without": 0
+    },
+    {
+      "name": "PDF report",
+      "with": 3,
+      "same": 1,
+      "without": 0
+    },
+    {
+      "name": "Slides",
+      "with": 4,
+      "same": 0,
+      "without": 0
+    },
+    {
+      "name": "Poster",
+      "with": 3,
+      "same": 0,
+      "without": 1
+    }
+  ],
+  "byJudge": [
+    {
+      "name": "Opus 5.6",
+      "with": 75,
+      "same": 0,
+      "without": 5
+    },
+    {
+      "name": "Fable 5.2",
+      "with": 69,
+      "same": 0,
+      "without": 11
+    }
+  ],
+  "byQuestion": [
+    {
+      "name": "fit",
+      "with": 117,
+      "same": 6,
+      "without": 37
+    },
+    {
+      "name": "visual",
+      "with": 155,
+      "same": 0,
+      "without": 5
+    },
+    {
+      "name": "clarity",
+      "with": 97,
+      "same": 1,
+      "without": 62
+    },
+    {
+      "name": "craft",
+      "with": 83,
+      "same": 13,
+      "without": 64
+    }
+  ],
+  "broken": {
+    "with": 51,
+    "without": 67
+  },
+  "problems": {
+    "without": {
+      "Text cut off or overlapping": {
+        "perDesign": 1.02,
+        "designs": 6
+      },
+      "Low contrast": {
+        "perDesign": 3.98,
+        "designs": 14
+      },
+      "Text too small": {
+        "perDesign": 9.95,
+        "designs": 11
+      },
+      "Buttons and links too small to tap": {
+        "perDesign": 3.6,
+        "designs": 23
+      },
+      "Sideways scroll": {
+        "perDesign": 0.05,
+        "designs": 2
+      },
+      "WCAG rules broken (axe-core)": {
+        "perDesign": 0.42,
+        "designs": 15
+      },
+      "total": 40
+    },
+    "with": {
+      "Text cut off or overlapping": {
+        "perDesign": 0.2,
+        "designs": 2
+      },
+      "Low contrast": {
+        "perDesign": 0.4,
+        "designs": 4
+      },
+      "Text too small": {
+        "perDesign": 3.15,
+        "designs": 4
+      },
+      "Buttons and links too small to tap": {
+        "perDesign": 3.58,
+        "designs": 15
+      },
+      "Sideways scroll": {
+        "perDesign": 0.07,
+        "designs": 3
+      },
+      "WCAG rules broken (axe-core)": {
+        "perDesign": 0.17,
+        "designs": 6
+      },
+      "total": 40
+    }
+  },
+  "cost": {
+    "Haiku 5.5": {
+      "without": {
+        "seconds": 51,
+        "dollars": 0.009,
+        "tokens": 13075
+      },
+      "with": {
+        "seconds": 81,
+        "dollars": 0.016,
+        "tokens": 18557
+      }
+    },
+    "Sonnet 5.6": {
+      "without": {
+        "seconds": 35,
+        "dollars": 0.081,
+        "tokens": 5807
+      },
+      "with": {
+        "seconds": 81,
+        "dollars": 0.255,
+        "tokens": 12839
+      }
+    },
+    "Opus 5.6": {
+      "without": {
+        "seconds": 105,
+        "dollars": 0.376,
+        "tokens": 13424
+      },
+      "with": {
+        "seconds": 172,
+        "dollars": 0.809,
+        "tokens": 20874
+      }
+    },
+    "Fable 5.2": {
+      "without": {
+        "seconds": 149,
+        "dollars": 0.954,
+        "tokens": 16764
+      },
+      "with": {
+        "seconds": 335,
+        "dollars": 2.145,
+        "tokens": 32567
+      }
+    }
+  },
+  "opened": {
+    "runs": 40,
+    "opened": 40
+  },
+  "lost": [
+    {
+      "task": "foodbank",
+      "model": "Haiku 5.5",
+      "result": "same",
+      "votes": "2:0:2",
+      "why": [
+        "A has the bolder cover and headlines that state the finding, but B is the more complete and cleanly executed donor-facing report (leadership letter, programs, finances, partners, call to action), while A has the \"498,000 lb\" stat wrapping awkwardly into its neighbour, a visible red \"sample figures\" note, very small body text and half-empty pages 3 and 4.",
+        "B has the bolder, more memorable look and finding-led headlines, but A is the more complete food-bank report (letter, programs, financials, donors, call to give) and is executed more cleanly, while B shows a \"498,000 lb\" stat wrapping into its neighbour, a red \"sample figures\" note in print and a half-empty last page."
+      ]
+    },
+    {
+      "task": "schoolenergy",
+      "model": "Haiku 5.5",
+      "result": "without",
+      "votes": "1:0:3",
+      "why": [
+        "A answers the brief on the first screen with a ranked bar chart of every school, switchable per-student and per-sq-ft measures, cost and a trend, which outweighs its generic look, the empty space under the trend chart and tiny phone chart labels; B has stronger typography, color and a useful \"needs a look\" lead, but it pushes the all-school comparison far down a long table and uses odd floating dashes for monthly use.",
+        "B answers the brief on the first screen with a ranked bar chart of every school, cost, per-student and per-area toggles and a school detail view, which outweighs its generic card look, the blank space under its trend chart and its tiny phone chart labels; A has a stronger typographic identity and a smart \"needs a look\" list, but it puts the full school comparison far down a long table, uses odd floating dashes for monthly totals, and cuts off its key columns on a phone.",
+        "A answers the brief directly with a ranked per-school bar chart, filters and a sortable table that hold together on both screens, while B, though more distinctive in type and colour with a strong \"6 of 36 schools need a look\" lead, cuts its monthly chart off at May on the phone and squeezes its table into a narrow, wrapped column."
+      ]
+    },
+    {
+      "task": "kitapci",
+      "model": "Haiku 5.5",
+      "result": "without",
+      "votes": "0:0:4",
+      "why": [
+        "B has the stronger typography and a more distinctive palette on desktop, but its phone layout visibly breaks (page overflows sideways, the visit section is squeezed into two columns and the e-mail runs outside its yellow panel), while A is more generic with its emoji and cards yet warm, complete and clean on both screens.",
+        "B has the bolder, more distinctive editorial type on desktop, but its phone layout is broken: the content overflows horizontally, the visit section is squeezed into narrow columns with the email cut off, and the table collapses awkwardly. A is more conventional but clean and complete on both desktop and phone.",
+        "A has the bolder typography and palette, but its phone layout overflows horizontally, with the visit section squeezed into two columns and the email spilling off the yellow panel, and its hero has an invisible book spine and a paragraph jammed under the headline, while B is more generic with its emoji and cards but stays clean, warm and complete on both screens.",
+        "A has the bolder, more distinctive editorial type and palette on desktop, but its phone layout is broken: the yellow visit section stays in two columns, squeezing the address and hours into slivers and cutting off the email at the right edge. B is more conventional but holds up cleanly on both screens."
+      ]
+    },
+    {
+      "task": "filmposter",
+      "model": "Opus 5.6",
+      "result": "without",
+      "votes": "1:0:3",
+      "why": [
+        "A's picnic-blanket lettering, with people lying on it in the light of a screen that carries the actual film line-up, is a more ownable and memorable idea than B's cleaner, faster-reading but more familiar flat illustration of chairs before a screen.",
+        "A's top-down blanket-pattern lettering with people lying on it under a screen is a distinctive, well-executed idea that also carries the film lineup, dates and venue cleanly, while B is pleasant and clear but more generic, with chairs awkwardly overlapping the screen edge and no programme.",
+        "B's top-down lawn with picnic-blanket letterforms and people lying on them is a more original and memorable idea that also carries the film lineup, while A is clean and clearer to read but more conventional; B's patterned letters cost some legibility but nothing is broken."
+      ]
+    }
+  ]
+}

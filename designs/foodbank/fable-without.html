@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbend Community Food Bank · 2026 Impact Report</title>
+<style>
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --forest: #1f3d2b;
+    --pine: #2c553c;
+    --leaf: #5d8a4a;
+    --cream: #f6f1e4;
+    --paper: #fbf8f0;
+    --sand: #e9e1cc;
+    --tomato: #d9532b;
+    --mustard: #e5a930;
+    --ink: #1d1f1b;
+    --muted: #5c6157;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #77796f;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 9.5pt;
+    line-height: 1.55;
+  }
+
+  /* ---------- Sheet ---------- */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    padding: 15mm 16mm 11mm;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2mm 8mm rgba(0, 0, 0, .35);
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+  .page:last-of-type { break-after: auto; page-break-after: auto; }
+
+  .hint {
+    max-width: 210mm;
+    margin: 6mm auto 0;
+    padding: 3mm 5mm;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 2mm;
+    font-size: 9pt;
+  }
+
+  @media print {
+    body { background: none; }
+    .page { margin: 0; box-shadow: none; }
+    .hint { display: none; }
+  }
+
+  /* ---------- Shared type ---------- */
+  h1, h2, h3, .num { font-family: var(--serif); font-variant-numeric: lining-nums; }
+  .eyebrow {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--tomato);
+  }
+  .page-head { margin-bottom: 8mm; }
+  .page-head h2 {
+    font-size: 27pt;
+    line-height: 1.1;
+    font-weight: 600;
+    color: var(--forest);
+    margin-top: 1.5mm;
+    letter-spacing: -.01em;
+  }
+  h3 {
+    font-size: 13pt;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--forest);
+  }
+  .section-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    padding-bottom: 1.5mm;
+    border-bottom: .5mm solid var(--forest);
+    margin-bottom: 4mm;
+  }
+  .small { font-size: 8pt; color: var(--muted); line-height: 1.45; }
+
+  .folio {
+    margin-top: auto;
+    padding-top: 3mm;
+    border-top: .25mm solid var(--sand);
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Page 1: cover ---------- */
+  .cover {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 16mm;
+    justify-content: space-between;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 8pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 13pt;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 600;
+  }
+  .quilt { display: block; width: 100%; height: auto; }
+  .cover h1 {
+    font-size: 50pt;
+    line-height: 1.02;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+  .cover h1 em { font-style: italic; color: var(--mustard); }
+  .cover .lede {
+    margin-top: 6mm;
+    max-width: 125mm;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #dfe5d6;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8mm;
+  }
+  .cover-stats div {
+    border-top: .5mm solid var(--mustard);
+    padding-top: 3mm;
+  }
+  .cover-stats .num { font-size: 26pt; line-height: 1; font-weight: 600; }
+  .cover-stats p { margin-top: 1.5mm; font-size: 8.5pt; color: #dfe5d6; }
+
+  /* ---------- Page 2: year at a glance ---------- */
+  .split {
+    display: grid;
+    grid-template-columns: 98mm 1fr;
+    gap: 10mm;
+  }
+  .letter p + p { margin-top: 2.6mm; }
+  .letter p:first-of-type {
+    font-family: var(--serif);
+    font-size: 12.5pt;
+    line-height: 1.4;
+    color: var(--forest);
+  }
+  .signature { margin-top: 5mm; }
+  .signature strong { display: block; font-family: var(--serif); font-size: 12pt; font-style: italic; color: var(--forest); }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    align-content: start;
+  }
+  .stat {
+    background: var(--cream);
+    border-radius: 1.5mm;
+    padding: 4.5mm 4mm 4mm;
+  }
+  .stat .num { font-size: 21pt; line-height: 1; font-weight: 600; color: var(--forest); }
+  .stat p { margin-top: 1.5mm; font-size: 8pt; line-height: 1.35; color: var(--muted); }
+  .stat.hot { background: var(--tomato); }
+  .stat.hot .num, .stat.hot p { color: #fff; }
+  .stat.dark { background: var(--forest); }
+  .stat.dark .num { color: var(--mustard); }
+  .stat.dark p { color: #dfe5d6; }
+
+  .charts {
+    margin-top: 9mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+  }
+  .bars {
+    height: 46mm;
+    display: flex;
+    align-items: flex-end;
+    gap: 4mm;
+    border-bottom: .4mm solid var(--forest);
+  }
+  .bars div {
+    flex: 1;
+    background: var(--leaf);
+    border-radius: 1mm 1mm 0 0;
+    position: relative;
+  }
+  .bars div:last-child { background: var(--tomato); }
+  .bars span {
+    position: absolute;
+    top: 1.5mm; left: 0; right: 0;
+    text-align: center;
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    font-weight: 600;
+  }
+  .bar-years { display: flex; gap: 4mm; margin-top: 1.5mm; }
+  .bar-years span { flex: 1; text-align: center; font-size: 8pt; color: var(--muted); }
+
+  .stack {
+    display: flex;
+    height: 9mm;
+    border-radius: 1mm;
+    overflow: hidden;
+  }
+  .legend { list-style: none; margin-top: 4mm; }
+  .legend li {
+    display: grid;
+    grid-template-columns: 4mm 1fr auto;
+    align-items: center;
+    gap: 2mm;
+    padding: 1.35mm 0;
+    border-bottom: .25mm solid var(--sand);
+    font-size: 8.5pt;
+  }
+  .legend i { width: 3mm; height: 3mm; border-radius: 50%; display: block; }
+  .legend b { font-family: var(--serif); font-size: 10pt; font-variant-numeric: lining-nums; }
+
+  /* ---------- Page 3: programs ---------- */
+  .programs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+  .program {
+    background: var(--cream);
+    border-left: 1.2mm solid var(--leaf);
+    border-radius: 0 1.5mm 1.5mm 0;
+    padding: 4.5mm 5mm;
+  }
+  .program:nth-child(2) { border-color: var(--tomato); }
+  .program:nth-child(3) { border-color: var(--mustard); }
+  .program:nth-child(4) { border-color: var(--forest); }
+  .program p { margin-top: 1.5mm; font-size: 8.5pt; line-height: 1.45; color: var(--muted); }
+  .program dl { display: flex; gap: 7mm; margin-top: 3mm; }
+  .program dt { font-family: var(--serif); font-size: 14pt; line-height: 1; font-weight: 600; color: var(--forest); font-variant-numeric: lining-nums; }
+  .program dd { font-size: 7.5pt; color: var(--muted); margin-top: .8mm; }
+
+  .story {
+    margin-top: 7mm;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 1.5mm;
+    padding: 8mm 9mm;
+    display: grid;
+    grid-template-columns: 1fr 52mm;
+    gap: 9mm;
+    align-items: center;
+  }
+  .story blockquote {
+    font-family: var(--serif);
+    font-size: 15pt;
+    line-height: 1.32;
+    font-style: italic;
+  }
+  .story cite {
+    display: block;
+    margin-top: 3.5mm;
+    font-style: normal;
+    font-size: 8pt;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mustard);
+  }
+  .story aside {
+    border-left: .4mm solid var(--pine);
+    padding-left: 6mm;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    color: #dfe5d6;
+  }
+  .story aside strong { display: block; color: #fff; margin-bottom: 1mm; }
+
+  .people {
+    margin-top: 7mm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+  }
+  .donut-row { display: flex; align-items: center; gap: 6mm; }
+  .donut-row svg { width: 38mm; height: 38mm; flex: none; }
+  .donut-row .legend { margin-top: 0; flex: 1; }
+  .vol { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
+  .vol .num { font-size: 22pt; line-height: 1; font-weight: 600; color: var(--tomato); }
+  .vol p { font-size: 8.5pt; color: var(--muted); margin-top: 1mm; }
+  .vol .wide { grid-column: 1 / -1; padding-top: 3mm; border-top: .25mm solid var(--sand); font-size: 8.5pt; }
+
+  /* ---------- Page 4: financials ---------- */
+  .money {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10mm;
+  }
+  .rows { list-style: none; }
+  .rows li {
+    display: grid;
+    grid-template-columns: 31mm 1fr 15mm;
+    align-items: center;
+    gap: 2.5mm;
+    padding: 1.6mm 0;
+    font-size: 8.5pt;
+  }
+  .rows .track { height: 4.5mm; }
+  .rows .track div { height: 100%; background: var(--leaf); border-radius: .8mm; }
+  .rows b { text-align: right; font-family: var(--serif); font-size: 10pt; font-variant-numeric: lining-nums; }
+  .total {
+    margin-top: 2mm;
+    padding-top: 2mm;
+    border-top: .25mm solid var(--sand);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+  .cents { display: flex; align-items: center; gap: 5mm; margin-bottom: 4mm; }
+  .cents .num { font-size: 40pt; line-height: .9; font-weight: 600; color: var(--tomato); }
+  .cents p { font-size: 9.5pt; line-height: 1.4; }
+
+  .goals {
+    margin-top: 8mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4mm;
+  }
+  .goal { background: var(--cream); border-radius: 1.5mm; padding: 4.5mm 5mm; }
+  .goal .n {
+    font-family: var(--serif);
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--tomato);
+    letter-spacing: .08em;
+  }
+  .goal h3 { font-size: 12pt; margin-top: 1mm; }
+  .goal p { margin-top: 1.5mm; font-size: 8.5pt; line-height: 1.45; color: var(--muted); }
+
+  .thanks { margin-top: 8mm; }
+  .thanks ul {
+    list-style: none;
+    columns: 3;
+    column-gap: 8mm;
+    font-size: 8.5pt;
+    line-height: 1.7;
+  }
+
+  .act {
+    margin-top: 8mm;
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 1.5mm;
+    padding: 7mm 8mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 46mm;
+    gap: 6mm;
+  }
+  .act h3 { color: var(--mustard); font-size: 12.5pt; }
+  .act p { margin-top: 1.2mm; font-size: 8.5pt; line-height: 1.45; color: #dfe5d6; }
+  .act .contact { border-left: .4mm solid var(--pine); padding-left: 6mm; font-size: 8.5pt; line-height: 1.55; }
+  .act .contact strong { display: block; font-family: var(--serif); font-size: 11pt; color: #fff; margin-bottom: 1mm; }
+
+  .fineprint { margin-top: 5mm; }
+</style>
+</head>
+<body>
+
+<p class="hint">To make the PDF: Print → Save as PDF · Paper size A4 · Margins None · Scale 100%.</p>
+
+<!-- ============ PAGE 1 · COVER ============ -->
+<section class="page cover">
+  <div class="cover-top">
+    <span class="wordmark">Riverbend Community Food Bank</span>
+    <span>Impact Report · Fiscal Year 2026</span>
+  </div>
+
+  <svg class="quilt" viewBox="0 0 600 300" role="img" aria-label="Patchwork pattern of produce-inspired shapes">
+    <defs>
+      <path id="q" d="M0 0H100A100 100 0 0 1 0 100Z"/>
+      <path id="l" d="M0 100A100 100 0 0 1 100 0A100 100 0 0 1 0 100Z"/>
+      <circle id="c" cx="50" cy="50" r="36"/>
+      <path id="s" d="M0 100A50 50 0 0 1 100 100Z"/>
+    </defs>
+    <!-- row 1 -->
+    <rect x="0" y="0" width="100" height="100" fill="#e5a930"/>
+    <use href="#q" transform="translate(0 0)" fill="#d9532b"/>
+    <rect x="100" y="0" width="100" height="100" fill="#2c553c"/>
+    <use href="#c" transform="translate(100 0)" fill="#f6f1e4"/>
+    <rect x="200" y="0" width="100" height="100" fill="#5d8a4a"/>
+    <use href="#l" transform="translate(200 0)" fill="#f6f1e4"/>
+    <rect x="300" y="0" width="100" height="100" fill="#d9532b"/>
+    <use href="#s" transform="translate(300 0)" fill="#e5a930"/>
+    <rect x="400" y="0" width="100" height="100" fill="#f6f1e4"/>
+    <use href="#l" transform="translate(400 0) rotate(90 50 50)" fill="#5d8a4a"/>
+    <rect x="500" y="0" width="100" height="100" fill="#2c553c"/>
+    <use href="#q" transform="translate(500 0) rotate(180 50 50)" fill="#e5a930"/>
+    <!-- row 2 -->
+    <rect x="0" y="100" width="100" height="100" fill="#2c553c"/>
+    <use href="#l" transform="translate(0 100)" fill="#5d8a4a"/>
+    <rect x="100" y="100" width="100" height="100" fill="#d9532b"/>
+    <use href="#q" transform="translate(100 100) rotate(90 50 50)" fill="#f6f1e4"/>
+    <rect x="200" y="100" width="100" height="100" fill="#f6f1e4"/>
+    <use href="#c" transform="translate(200 100)" fill="#d9532b"/>
+    <rect x="300" y="100" width="100" height="100" fill="#e5a930"/>
+    <use href="#l" transform="translate(300 100) rotate(90 50 50)" fill="#2c553c"/>
+    <rect x="400" y="100" width="100" height="100" fill="#5d8a4a"/>
+    <use href="#q" transform="translate(400 100)" fill="#f6f1e4"/>
+    <rect x="500" y="100" width="100" height="100" fill="#d9532b"/>
+    <use href="#c" transform="translate(500 100)" fill="#e5a930"/>
+    <!-- row 3 -->
+    <rect x="0" y="200" width="100" height="100" fill="#f6f1e4"/>
+    <use href="#s" transform="translate(0 200)" fill="#5d8a4a"/>
+    <rect x="100" y="200" width="100" height="100" fill="#5d8a4a"/>
+    <use href="#q" transform="translate(100 200) rotate(270 50 50)" fill="#2c553c"/>
+    <rect x="200" y="200" width="100" height="100" fill="#2c553c"/>
+    <use href="#l" transform="translate(200 200)" fill="#e5a930"/>
+    <rect x="300" y="200" width="100" height="100" fill="#f6f1e4"/>
+    <use href="#q" transform="translate(300 200) rotate(180 50 50)" fill="#d9532b"/>
+    <rect x="400" y="200" width="100" height="100" fill="#e5a930"/>
+    <use href="#c" transform="translate(400 200)" fill="#f6f1e4"/>
+    <rect x="500" y="200" width="100" height="100" fill="#2c553c"/>
+    <use href="#l" transform="translate(500 200) rotate(90 50 50)" fill="#d9532b"/>
+  </svg>
+
+  <div>
+    <h1>4.2 million pounds of food. <em>One community behind it.</em></h1>
+    <p class="lede">In 2026, neighbors, farmers, grocers, and volunteers across the Riverbend region moved more food to more tables than in any year since we opened our doors.</p>
+  </div>
+
+  <div class="cover-stats">
+    <div><div class="num">52,300</div><p>neighbors served</p></div>
+    <div><div class="num">3.5 million</div><p>meals provided</p></div>
+    <div><div class="num">2,940</div><p>volunteers who made it happen</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 · YEAR AT A GLANCE ============ -->
+<section class="page">
+  <header class="page-head">
+    <div class="eyebrow">The year at a glance</div>
+    <h2>More food, and better food</h2>
+  </header>
+
+  <div class="split">
+    <div class="letter">
+      <p>Dear friends, this was the year the line got longer, and the year you made sure no one at the end of it went home empty-handed.</p>
+      <p>Grocery prices stayed high across our region, and one in three households we met in 2026 had never visited a pantry before. We answered by distributing 4.2 million pounds of food, 11% more than last year, through 84 partner pantries, six Mobile Market routes, 31 schools, and monthly deliveries to homebound seniors.</p>
+      <p>We also changed what is in the box. Fresh fruits and vegetables now make up 38% of everything we distribute, thanks to 27 area farms and a second refrigerated truck that went on the road in April.</p>
+      <p>None of this is ours alone. It belongs to the volunteers who sorted produce at 6 a.m., the drivers who made the rural routes in January, and every donor who gave what they could. Thank you for feeding your neighbors.</p>
+      <div class="signature">
+        <strong>Marisol Ortega</strong>
+        <span class="small">Executive Director</span>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat hot"><div class="num">4.2M</div><p>pounds of food distributed</p></div>
+      <div class="stat"><div class="num">18,640</div><p>households served</p></div>
+      <div class="stat"><div class="num">1.6M</div><p>pounds of fresh produce, 38% of all food</p></div>
+      <div class="stat"><div class="num">84</div><p>partner pantries and meal sites</p></div>
+      <div class="stat"><div class="num">61,400</div><p>volunteer hours given</p></div>
+      <div class="stat dark"><div class="num">1 in 3</div><p>households were visiting a pantry for the first time</p></div>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div>
+      <div class="section-label">Pounds distributed, millions</div>
+      <div class="bars" role="img" aria-label="Pounds distributed by year: 2.6 million in 2022, 3.0 in 2023, 3.4 in 2024, 3.8 in 2025, 4.2 in 2026">
+        <div style="height:62%"><span>2.6</span></div>
+        <div style="height:71%"><span>3.0</span></div>
+        <div style="height:81%"><span>3.4</span></div>
+        <div style="height:90%"><span>3.8</span></div>
+        <div style="height:100%"><span>4.2</span></div>
+      </div>
+      <div class="bar-years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+    </div>
+
+    <div>
+      <div class="section-label">Where our food comes from</div>
+      <div class="stack" role="img" aria-label="Food sources by share of pounds">
+        <div style="width:41%;background:#1f3d2b"></div>
+        <div style="width:22%;background:#5d8a4a"></div>
+        <div style="width:19%;background:#e5a930"></div>
+        <div style="width:12%;background:#d9532b"></div>
+        <div style="width:6%;background:#b9ae8f"></div>
+      </div>
+      <ul class="legend">
+        <li><i style="background:#1f3d2b"></i>Grocery rescue<b>41%</b></li>
+        <li><i style="background:#5d8a4a"></i>Farms and growers<b>22%</b></li>
+        <li><i style="background:#e5a930"></i>Purchased food<b>19%</b></li>
+        <li><i style="background:#d9532b"></i>Federal commodities (TEFAP)<b>12%</b></li>
+        <li><i style="background:#b9ae8f"></i>Community food drives<b>6%</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="folio"><span>Riverbend Community Food Bank</span><span>2026 Impact Report · 2</span></footer>
+</section>
+
+<!-- ============ PAGE 3 · PROGRAMS ============ -->
+<section class="page">
+  <header class="page-head">
+    <div class="eyebrow">Our programs</div>
+    <h2>Four ways food reached the table</h2>
+  </header>
+
+  <div class="programs">
+    <article class="program">
+      <h3>Neighborhood Pantry Network</h3>
+      <p>We supply churches, community centers, and clinics with free food, cold storage, and training so families can shop close to home.</p>
+      <dl>
+        <div><dt>2.9M lb</dt><dd>distributed</dd></div>
+        <div><dt>84</dt><dd>partner sites</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <h3>Mobile Market</h3>
+      <p>Refrigerated trucks bring a free farmers-market-style pantry to rural towns and apartment complexes with no grocery store nearby.</p>
+      <dl>
+        <div><dt>610,000 lb</dt><dd>distributed</dd></div>
+        <div><dt>14</dt><dd>stops on 6 routes</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <h3>School Backpack Program</h3>
+      <p>Every Friday of the school year, students who rely on school meals take home a discreet pack of weekend food.</p>
+      <dl>
+        <div><dt>2,150</dt><dd>students each week</dd></div>
+        <div><dt>77,400</dt><dd>packs at 31 schools</dd></div>
+      </dl>
+    </article>
+    <article class="program">
+      <h3>Senior Boxes</h3>
+      <p>Volunteers deliver a monthly box of shelf-stable staples and fresh produce to older adults living on fixed incomes.</p>
+      <dl>
+        <div><dt>1,480</dt><dd>seniors each month</dd></div>
+        <div><dt>17,760</dt><dd>boxes delivered</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="story">
+    <div>
+      <blockquote>“The truck comes on Thursdays, and now Thursday is the night my kids ask what’s for dinner because they’re excited, not because they’re worried.”</blockquote>
+      <cite>Denise · Mobile Market shopper, Alder Creek</cite>
+    </div>
+    <aside>
+      <strong>New in 2026</strong>
+      A second refrigerated truck added five Mobile Market stops in April, bringing fresh food to 3,200 people who previously lived more than ten miles from a pantry.
+    </aside>
+  </div>
+
+  <div class="people">
+    <div>
+      <div class="section-label">Who we served</div>
+      <div class="donut-row">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Donut chart: adults 52%, children 31%, seniors 17%">
+          <g transform="rotate(-90 50 50)" fill="none" stroke-width="16">
+            <circle cx="50" cy="50" r="40" pathLength="100" stroke="#1f3d2b" stroke-dasharray="52 48"/>
+            <circle cx="50" cy="50" r="40" pathLength="100" stroke="#d9532b" stroke-dasharray="31 69" stroke-dashoffset="-52"/>
+            <circle cx="50" cy="50" r="40" pathLength="100" stroke="#e5a930" stroke-dasharray="17 83" stroke-dashoffset="-83"/>
+          </g>
+          <text x="50" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="600" fill="#1f3d2b">52,300</text>
+          <text x="50" y="59" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="5.5" fill="#5c6157">people</text>
+        </svg>
+        <ul class="legend">
+          <li><i style="background:#1f3d2b"></i>Adults 18–59<b>52%</b></li>
+          <li><i style="background:#d9532b"></i>Children under 18<b>31%</b></li>
+          <li><i style="background:#e5a930"></i>Seniors 60+<b>17%</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Powered by volunteers</div>
+      <div class="vol">
+        <div><div class="num">2,940</div><p>volunteers</p></div>
+        <div><div class="num">61,400</div><p>hours of service</p></div>
+        <p class="wide">That is the work of about <strong>30 full-time employees</strong>, given freely by students, retirees, congregations, and workplace teams.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="folio"><span>Riverbend Community Food Bank</span><span>2026 Impact Report · 3</span></footer>
+</section>
+
+<!-- ============ PAGE 4 · FINANCIALS & THANKS ============ -->
+<section class="page">
+  <header class="page-head">
+    <div class="eyebrow">Stewardship</div>
+    <h2>Where every dollar went</h2>
+  </header>
+
+  <div class="money">
+    <div>
+      <div class="section-label">Operating revenue · $3.60 million</div>
+      <ul class="rows">
+        <li>Individuals<div class="track"><div style="width:100%"></div></div><b>46%</b></li>
+        <li>Foundations<div class="track"><div style="width:52%"></div></div><b>24%</b></li>
+        <li>Businesses<div class="track"><div style="width:30%"></div></div><b>14%</b></li>
+        <li>Government<div class="track"><div style="width:24%"></div></div><b>11%</b></li>
+        <li>Events and other<div class="track"><div style="width:11%"></div></div><b>5%</b></li>
+      </ul>
+      <p class="small" style="margin-top:2mm">Does not include the value of donated food.</p>
+    </div>
+
+    <div>
+      <div class="section-label">Operating expenses · $3.45 million</div>
+      <div class="cents">
+        <div class="num">88¢</div>
+        <p>of every dollar spent went directly to food programs.</p>
+      </div>
+      <div class="stack" style="height:6mm" role="img" aria-label="Expenses: programs 88%, fundraising 7%, administration 5%">
+        <div style="width:88%;background:#1f3d2b"></div>
+        <div style="width:7%;background:#e5a930"></div>
+        <div style="width:5%;background:#d9532b"></div>
+      </div>
+      <ul class="legend" style="margin-top:2.5mm">
+        <li><i style="background:#1f3d2b"></i>Programs · $3.04M<b>88%</b></li>
+        <li><i style="background:#e5a930"></i>Fundraising · $0.24M<b>7%</b></li>
+        <li><i style="background:#d9532b"></i>Administration · $0.17M<b>5%</b></li>
+      </ul>
+      <p class="small" style="margin-top:2mm">The $150,000 surplus was added to our operating reserve.</p>
+    </div>
+  </div>
+
+  <div class="goals">
+    <div class="goal">
+      <div class="n">2027 GOAL 01</div>
+      <h3>4.6 million pounds</h3>
+      <p>Grow distribution by 10% to keep pace with rising need across the region.</p>
+    </div>
+    <div class="goal">
+      <div class="n">2027 GOAL 02</div>
+      <h3>Fresh at 42%</h3>
+      <p>Expand cold storage at 12 partner pantries so more produce reaches families.</p>
+    </div>
+    <div class="goal">
+      <div class="n">2027 GOAL 03</div>
+      <h3>Two new counties</h3>
+      <p>Launch Mobile Market routes in Harlan and Pike counties by fall.</p>
+    </div>
+  </div>
+
+  <div class="thanks">
+    <div class="section-label">With thanks to our leading partners</div>
+    <ul>
+      <li>Alder Creek Family Farms</li>
+      <li>Riverbend Grocers Cooperative</li>
+      <li>Three Forks Community Foundation</li>
+      <li>Millrace Credit Union</li>
+      <li>Pike County School District</li>
+      <li>Harlan Valley Growers Association</li>
+      <li>St. Brigid’s Parish Pantry</li>
+      <li>Riverbend Rotary Club</li>
+      <li>and 6,412 individual donors</li>
+    </ul>
+  </div>
+
+  <div class="act">
+    <div>
+      <h3>Give</h3>
+      <p>Every dollar puts about one meal on a neighbor’s table. Monthly gifts help us plan ahead.</p>
+    </div>
+    <div>
+      <h3>Volunteer</h3>
+      <p>Sort produce, pack boxes, or ride along on a Mobile Market route. Shifts run six days a week.</p>
+    </div>
+    <div>
+      <h3>Host a drive</h3>
+      <p>Rally your school, workplace, or congregation. We supply the bins and pick up the food.</p>
+    </div>
+    <div class="contact">
+      <strong>Riverbend Community Food Bank</strong>
+      1200 Mill Street<br>
+      Riverbend, OH 45000<br>
+      (555) 010-0142<br>
+      riverbendfoodbank.example.org
+    </div>
+  </div>
+
+  <p class="small fineprint">Riverbend Community Food Bank is a 501(c)(3) nonprofit organization, EIN 00-0000000. Figures cover fiscal year 2026 (January 1 – December 31, 2026). Meals are estimated at 1.2 pounds of food per meal. This institution is an equal opportunity provider.</p>
+
+  <footer class="folio"><span>Riverbend Community Food Bank</span><span>2026 Impact Report · 4</span></footer>
+</section>
+
+</body>
+</html>

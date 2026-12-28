@@ -1,0 +1,19 @@
+{
+  "name": "kretea-design-guide-runner",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "design": "node design.mjs",
+    "shoot": "node shoot.mjs",
+    "measure": "node measure.mjs",
+    "judge": "node judge.mjs",
+    "report": "node report.mjs"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "mupdf": "^1.27.0",
+    "puppeteer": "^24.0.0",
+    "sharp": "^0.34.0"
+  }
+}

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netday: invoicing for freelancers</title>
+<meta name="description" content="Send invoices, see who owes you and since when, and let the reminders go out on schedule.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%232c3a4e'/><rect x='7' y='19' width='18' height='6' fill='%23e4500a'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<style>
+:root{--ground:#e2e6eb;--ink:#1b1f27;--main:#2c3a4e;--on-main:#e2e6eb;--second:#fff;--signal:#e4500a;--on-signal:#000;--late:#9f3500;--quiet:#4a5362;--quiet-on-main:#b9c3d2;--signal-on-main:#ff9d66;--rule:#c3cad4}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 1.0625rem/1.5 'Mona Sans','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(3rem,5.6vw,5.5rem)}
+h2{font-size:clamp(2.25rem,4.2vw,3.75rem)}
+h3{font-size:1.375rem;line-height:1.2}
+p{text-wrap:pretty;max-width:58ch}
+a{color:inherit;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.edge{--edge:clamp(20px,4.5vw,72px);padding-inline:var(--edge)}
+.sec{padding-block:clamp(56px,9vw,128px)}
+.dark{background:var(--main);color:var(--on-main)}
+.nw{white-space:nowrap}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px}
+.logo{font-weight:850;font-stretch:125%;font-size:1.375rem;letter-spacing:-.03em;text-decoration:none}
+nav{display:flex;gap:28px;align-items:center}
+nav a{padding-block:10px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--signal);color:var(--on-signal);border:0;border-radius:4px;font:700 1.0625rem/1 'Mona Sans',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.action:hover{background:var(--ink);color:#fff}
+.action:active{translate:0 1px}
+header .action{min-height:44px;padding-inline:18px}
+
+/* first screen: words, then the product at real size */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:32px 72px}
+.hero p{font-size:1.25rem;margin-block:24px 32px}
+.hero .fact{font-size:1rem;margin:16px 0 0;color:var(--quiet)}
+.app{background:var(--second);border-radius:12px;overflow:hidden;min-width:0;box-shadow:0 24px 48px -24px #1b1f2766}
+.app-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 24px;background:var(--main);color:var(--on-main);font-size:.875rem}
+.sum{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px}
+.sum strong{display:block;font-size:clamp(3rem,5vw,4.5rem);line-height:1;letter-spacing:-.04em;font-stretch:112%}
+.sum span{font-size:.875rem;color:var(--quiet)}
+.sum b{color:var(--late)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem 6rem;gap:16px;align-items:center;padding:12px 24px;border-top:1px solid var(--rule);font-size:.875rem;line-height:1.35}
+.row strong{display:block;font-size:1rem}
+.row span{color:var(--quiet)}
+.row .amt{text-align:right;font-weight:700;font-size:1rem}
+.row .state.late{color:var(--late);font-weight:700}
+.row.open{background:#fde8dc}
+.row.open span{color:var(--ink)}
+.row.open .state.late{color:var(--late)}
+.nudge{background:#fde8dc;padding:4px 24px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;font-size:.875rem}
+.toggle{position:absolute;opacity:0;width:1px;height:1px}
+.after{display:none}
+.toggle:checked~.before{display:none}
+.toggle:checked~.after{display:block}
+.toggle:focus-visible~* label.action{outline:3px solid var(--ink);outline-offset:2px}
+label.undo{display:inline-block;padding-block:10px;text-decoration:underline;cursor:pointer;font-weight:700}
+
+/* the invoice */
+.inv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,112px);align-items:start}
+.inv h2{margin-bottom:24px}
+.inv dl{margin-top:40px}
+.inv dt{font-weight:750;font-size:1.25rem;border-top:2px solid var(--quiet-on-main);padding-top:16px}
+.inv dd{color:var(--quiet-on-main);margin-block:4px 24px}
+.sheet{background:#fff;color:var(--ink);padding:clamp(20px,4.5vw,64px);border-radius:4px}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:48px}
+.sheet-head strong{font-size:clamp(2rem,4vw,3.25rem);font-stretch:112%;letter-spacing:-.03em;line-height:1}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{padding:14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.sheet td+td{text-align:right;white-space:nowrap;padding-left:16px}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-block:32px}
+.total strong{font-size:clamp(2.75rem,6vw,5rem);letter-spacing:-.04em;line-height:1}
+.pay{display:block;text-align:center;padding:16px;background:var(--signal);color:#000;font-weight:750;border-radius:4px}
+
+/* reminders, spaced by the number of days between them */
+.lead{margin-top:20px;font-size:1.25rem}
+.line{display:grid;grid-template-columns:3fr 3fr 7fr 7fr 5fr;margin-top:64px}
+.line li{border-top:6px solid var(--main);padding:20px 16px 0 0;position:relative;font-size:.9375rem}
+.line li::before{content:"";position:absolute;left:0;top:-15px;width:8px;height:24px;background:var(--main)}
+.line li:last-child{border-top-style:dashed}
+.line time{display:block;font-size:clamp(1.25rem,2.2vw,2rem);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.line b{display:block;margin-bottom:8px}
+
+/* tax */
+.tax{background:var(--signal);color:#000;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,7vw,112px);align-items:end}
+.big{display:block;font-size:clamp(4.5rem,13vw,12rem);font-weight:850;line-height:.9;letter-spacing:-.05em;margin-block:24px}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:340px}
+.bars li{background:#000;color:#fff;padding:12px 8px;font-size:.875rem;line-height:1.3;border-radius:4px 4px 0 0}
+.bars b{display:block;font-size:clamp(1rem,1.8vw,1.5rem)}
+
+/* price */
+table.price{width:100%;border-collapse:collapse;margin-top:48px}
+.price th,.price td{text-align:left;padding:18px 12px 18px 0;border-bottom:2px solid var(--rule);vertical-align:top}
+.price thead th{font-size:clamp(1.5rem,3.4vw,3rem);letter-spacing:-.03em;line-height:1.1;border-color:var(--ink)}
+.price thead small{display:block;font-size:.9375rem;font-weight:400;letter-spacing:0}
+.price tbody th{font-weight:500;width:44%}
+.not{margin-top:48px;font-size:1.25rem;max-width:62ch}
+
+.faq{background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 80px}
+.faq h2{grid-column:1/-1}
+.faq h3{margin-bottom:8px}
+
+footer form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:32px}
+footer label{display:grid;gap:6px;flex:1 1 260px;max-width:420px;font-weight:700}
+footer input{height:52px;padding:0 14px;border:0;border-radius:4px;font:inherit;width:100%}
+footer .action{min-height:52px}
+footer .action:hover{background:#fff;color:#000}
+#msg{margin-top:12px;min-height:1.5em;color:var(--signal-on-main)}
+.wordmark{font-size:clamp(4rem,19vw,18rem);font-weight:900;font-stretch:125%;letter-spacing:-.06em;line-height:.9;margin-block:80px 24px;white-space:nowrap}
+.legal{font-size:.875rem;color:var(--quiet-on-main);max-width:80ch}
+
+@media(max-width:1000px){.hero,.inv,.tax{grid-template-columns:minmax(0,1fr)}}
+.app{position:relative}
+.toggle:focus-visible~.after label{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:1000px){
+  .line{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .line li{border-top:0;border-left:6px solid var(--main);padding:0 0 32px 20px}
+  .line li:last-child{border-left-style:dashed}
+  .line li::before{left:-6px;top:10px;width:20px;height:8px}
+}
+@media(max-width:760px){
+  nav a:not(.action){display:none}
+  .hero{padding-block:24px 56px}
+  .hero>div>.action{width:100%}
+  .app-top,.sum,.row,.nudge{padding-inline:16px}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .row>div:first-child{grid-column:1}
+  .row .amt{grid-column:2;grid-row:1}
+  .row .state{grid-column:1/-1}
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .bars{height:300px}
+  .price tbody th{width:40%}
+  .price th,.price td{font-size:.9375rem;padding-right:8px}
+  .price thead th{font-size:1.375rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="edge">
+  <a class="logo" href="#">Netday</a>
+  <nav aria-label="Main">
+    <a href="#invoice">Invoices</a>
+    <a href="#reminders">Reminders</a>
+    <a href="#price">Price</a>
+    <a class="action" href="#start">Start free</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero edge">
+  <div>
+    <h1>Know who owes you, and since when.</h1>
+    <p>Netday sends your invoices, keeps count of the days and follows up on schedule, so you can get back to the work you bill for.</p>
+    <a class="action" href="#start">Start free</a>
+    <p class="fact">Free for up to 3 clients. $9 a month adds automatic reminders and unlimited clients.</p>
+  </div>
+
+  <div class="app" role="group" aria-label="Example of the Netday invoice list">
+    <div class="app-top"><span>Maya Ortiz Design (sample account)</span><span>Monday, December 28</span></div>
+    <div class="sum">
+      <div><span>Owed to you</span><strong>$5,690</strong></div>
+      <span><b>$3,250 is late.</b><br>$4,450 paid in December.</span>
+    </div>
+
+    <input class="toggle" type="checkbox" id="send">
+    <div class="row open">
+      <div><strong>Harbor &amp; Pine Coffee</strong><span>#1047, packaging art</span></div>
+      <span class="state late">14 days late</span>
+      <span class="amt">$2,400</span>
+    </div>
+    <div class="nudge before">
+      <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
+        <span>Last reminder went out Thursday, Dec 24.</span>
+        <label class="action" for="send">Send reminder now</label>
+      </div>
+    </div>
+    <div class="nudge after" role="status">
+      <strong>✓ Reminder sent today. The next one goes Thursday, Dec 31.</strong>
+      <label class="undo" for="send">Reset example</label>
+    </div>
+
+    <div class="row"><div><strong>Northside Dental</strong><span>#1048, office signs</span></div><span class="state late">7 days late</span><span class="amt">$850</span></div>
+    <div class="row"><div><strong>Fieldstone Builders</strong><span>#1050, brand guide</span></div><span class="state">Opened, due Jan 11</span><span class="amt">$1,800</span></div>
+    <div class="row"><div><strong>Lumen Yoga</strong><span>#1049, class schedule</span></div><span class="state">Due Jan 4</span><span class="amt">$640</span></div>
+    <div class="row"><div><strong>Oak Street Books</strong><span>#1046, holiday posters</span></div><span class="state">✓ Paid Dec 18</span><span class="amt">$1,150</span></div>
+  </div>
+</section>
+
+<section class="inv dark edge sec" id="invoice">
+  <div>
+    <h2>An invoice that answers the client's questions.</h2>
+    <p>What it's for, what's already paid, the day it's due and how to pay, all on one page.</p>
+    <dl>
+      <dt>Deposits come off by themselves</dt>
+      <dd>Bill 50% up front. The final invoice shows it as paid and asks only for the rest.</dd>
+      <dt>A date, not "net 30"</dt>
+      <dd>Pick your terms once. Your client sees the actual day.</dd>
+      <dt>You see when it's opened</dt>
+      <dd>The list changes to "Opened" after your client views the invoice.</dd>
+    </dl>
+  </div>
+  <div class="sheet" role="group" aria-label="Sample invoice 1050">
+    <div class="sheet-head">
+      <div><strong>Invoice 1050</strong><br>Sent December 12, 2026</div>
+      <div><b>Maya Ortiz Design</b><br>to Fieldstone Builders</div>
+    </div>
+    <table>
+      <tbody>
+        <tr><td>Logo and color system</td><td>$2,200.00</td></tr>
+        <tr><td>Brand guide, 18 pages</td><td>$950.00</td></tr>
+        <tr><td>Truck and yard sign layouts</td><td>$450.00</td></tr>
+        <tr><td><b>Project total</b></td><td><b>$3,600.00</b></td></tr>
+        <tr><td>Deposit, paid November 30</td><td>−$1,800.00</td></tr>
+      </tbody>
+    </table>
+    <div class="total"><span>Due <b class="nw">Monday, January 11</b></span><strong>$1,800.00</strong></div>
+    <span class="pay">Pay by bank transfer or card</span>
+  </div>
+</section>
+
+<section class="edge sec" id="reminders">
+  <h2>You write the follow-up once.</h2>
+  <p class="lead">Here is the schedule for Harbor &amp; Pine's $2,400 invoice. Reminders stop as soon as it's paid. Change the days or the wording, or switch them off for any client.</p>
+  <ol class="line">
+    <li><time datetime="2026-12-11">Dec 11</time><b>3 days before</b>"A heads-up: #1047 is due Monday."</li>
+    <li><time datetime="2026-12-14">Dec 14</time><b>Due date</b>"#1047 is due today. Here's the link."</li>
+    <li><time datetime="2026-12-17">Dec 17</time><b>3 days late</b>"Did this one slip by? $2,400 is open."</li>
+    <li><time datetime="2026-12-24">Dec 24</time><b>10 days late</b>"#1047 is now 10 days past due. Can you send a payment date?"</li>
+    <li><time datetime="2026-12-31">Dec 31</time><b>17 days late, scheduled</b>"Please pay #1047 this week, or reply so we can sort it out."</li>
+  </ol>
+</section>
+
+<section class="tax edge sec">
+  <div>
+    <h2>Not all of it is yours to spend.</h2>
+    <strong class="big">$4,550</strong>
+    <p>Maya's tax set-aside: 25% of the $18,200 paid from September through December 28. You choose the percentage. The IRS estimated payment for this period is due <b class="nw">January 15, 2027</b>.</p>
+  </div>
+  <figure>
+    <ul class="bars" aria-label="Payments received by month, 2026">
+      <li style="height:74%">Sep<b>$4,200</b></li>
+      <li style="height:100%">Oct<b>$5,650</b></li>
+      <li style="height:69%">Nov<b>$3,900</b></li>
+      <li style="height:79%">Dec<b>$4,450</b></li>
+    </ul>
+    <figcaption style="margin-top:12px;font-size:.875rem">Payments received in 2026. Netday's set-aside is a running estimate, not tax advice.</figcaption>
+  </figure>
+</section>
+
+<section class="edge sec" id="price">
+  <h2>Two plans. The first one costs nothing.</h2>
+  <table class="price">
+    <thead><tr><td></td><th scope="col">Free<small>$0</small></th><th scope="col">Solo<small>$9 a month</small></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Clients</th><td>Up to 3</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Invoices</th><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><th scope="row">Automatic reminders</th><td>Not included</td><td>Included</td></tr>
+      <tr><th scope="row">Deposits</th><td>Included</td><td>Included</td></tr>
+      <tr><th scope="row">Tax set-aside</th><td>Not included</td><td>Included</td></tr>
+      <tr><th scope="row">Bank transfer fee</th><td>$0</td><td>$0</td></tr>
+      <tr><th scope="row">Card fee per payment</th><td>2.9% + 30¢</td><td>2.9% + 30¢</td></tr>
+    </tbody>
+  </table>
+  <p class="not"><b>What Netday doesn't do:</b> payroll, full bookkeeping, tax filing or debt collection. You can export every invoice and payment as a CSV file for whoever handles your books.</p>
+</section>
+
+<section class="faq edge sec">
+  <h2>Before you switch</h2>
+  <div><h3>Does my client need an account?</h3><p>No. They open a link, read the invoice and pay.</p></div>
+  <div><h3>Can I keep my invoice numbers?</h3><p>Yes. Enter your next number and Netday counts up from there.</p></div>
+  <div><h3>What if a client pays by check?</h3><p>Mark the invoice as paid and add the date. Its reminders stop.</p></div>
+  <div><h3>What if I cancel?</h3><p>Export your records first or afterward. Your account moves to the Free plan, and past invoices stay readable.</p></div>
+</section>
+</main>
+
+<footer class="dark edge sec" id="start">
+  <h2>Send your next invoice from Netday.</h2>
+  <form>
+    <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+    <button class="action" type="submit" disabled>Start free</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <noscript><p>Sign-up needs JavaScript.</p></noscript>
+  <div class="wordmark" aria-hidden="true">Netday</div>
+  <p class="legal">Netday is a design concept. The business, clients, amounts and prices shown here are sample content.</p>
+</footer>
+
+<script>
+// Placeholder: replace with a call to your sign-up service. Nothing is sent or stored.
+const form = document.querySelector('form');
+form.querySelector('button').disabled = false;
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('msg').textContent = 'This is a preview, so no account was created and your email was not sent.';
+});
+</script>
+</body>
+</html>

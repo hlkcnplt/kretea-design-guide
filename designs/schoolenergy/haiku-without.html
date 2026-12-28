@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>District Energy Dashboard</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--muted:#66727f;--line:#e1e6eb;--accent:#1f6feb;--prior:#a8b3be;--good:#1a7f4b;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#14213d;color:#fff;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:20px;margin:0}
+header p{margin:2px 0 0;color:#c4cfdc;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.controls label{display:flex;flex-direction:column;font-size:11px;color:#c4cfdc;gap:3px;text-transform:uppercase;letter-spacing:.04em}
+select,input{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4a66;background:#fff;color:var(--ink);min-width:0}
+input[type=number]{width:90px}
+button{font:inherit;padding:7px 12px;border-radius:6px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+main{padding:20px 24px;max-width:1400px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .value{font-size:24px;font-weight:600;margin-top:4px}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h2{font-size:15px;margin:0 0 2px}
+.card .hint{color:var(--muted);font-size:12px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.seg button{background:#fff;color:var(--ink);border-radius:0;padding:5px 10px}
+.seg button.on{background:var(--ink);color:#fff}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+.tablewrap{overflow:auto;max-height:460px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+th{cursor:pointer;color:var(--muted);font-weight:600;user-select:none;position:sticky;top:0;background:#fff}
+th.sorted::after{content:" \25B2"}
+th.sorted.desc::after{content:" \25BC"}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f0f5fc}
+tbody tr.sel{background:#e3edfd}
+.badge{font-size:11px;padding:2px 7px;border-radius:10px;background:#eef2f6;color:var(--muted)}
+.up{color:var(--bad)}
+.down{color:var(--good)}
+.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.dstats div{background:#f7f9fb;border-radius:8px;padding:10px 12px;font-size:12px;color:var(--muted)}
+.dstats b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.detail-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.detail-head .meta{color:var(--muted);font-size:13px}
+.note{font-size:12px;color:var(--muted);margin:16px 0 0}
+.gap{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Energy Use by School</h1>
+    <p>Sample Unified School District · Calendar 2026 vs. 2025</p>
+  </div>
+  <div class="controls">
+    <label>School level
+      <select id="lvl">
+        <option value="All">All levels</option>
+        <option value="Elementary">Elementary</option>
+        <option value="Middle">Middle</option>
+        <option value="High">High</option>
+      </select>
+    </label>
+    <label>Period
+      <select id="period">
+        <option value="full">Full year 2026</option>
+        <option value="q">Last 3 months (Oct–Dec)</option>
+        <option value="m">Last month (Dec)</option>
+      </select>
+    </label>
+    <label>Rate ($/kWh)
+      <input id="rate" type="number" step="0.01" min="0" value="0.14">
+    </label>
+    <button id="exportBtn" type="button">Export CSV</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>School ranking</h2>
+      <div class="hint">Click a bar or row to see that school's detail.</div>
+      <div class="seg" id="metricSeg">
+        <button type="button" data-metric="kwh" class="on">Total kWh</button>
+        <button type="button" data-metric="perStudent">kWh per student</button>
+        <button type="button" data-metric="perSqft">kWh per sq ft</button>
+      </div>
+      <svg id="bars" role="img" aria-label="Bar chart ranking schools by energy use"></svg>
+      <div class="legend">
+        <span><i style="background:#1f6feb"></i>Elementary</span>
+        <span><i style="background:#f79009"></i>Middle</span>
+        <span><i style="background:#12b76a"></i>High</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>District monthly trend</h2>
+      <div class="hint">Total kWh per month for the selected level. Shaded band = selected period.</div>
+      <svg id="trend" role="img" aria-label="Monthly district energy use, 2026 vs 2025"></svg>
+      <div class="legend">
+        <span><i style="background:#1f6feb"></i>2026</span>
+        <span><i style="background:#a8b3be"></i>2025</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card gap">
+    <h2>All schools</h2>
+    <div class="hint">Click a column header to sort. Click a row to view its detail below.</div>
+    <div class="tablewrap">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="detail-head">
+      <h2 id="dTitle"></h2>
+      <div class="meta" id="dMeta"></div>
+    </div>
+    <div class="dstats" id="dStats"></div>
+    <svg id="detail" role="img" aria-label="Selected school monthly energy use, 2026 vs 2025"></svg>
+    <div class="legend">
+      <span><i style="background:#1f6feb"></i>2026</span>
+      <span><i style="background:#a8b3be"></i>2025</span>
+    </div>
+  </section>
+
+  <p class="note">
+    Figures use sample data generated in this file. To use real data, replace the SCHOOLS array in the script
+    with your meter export: each school needs <code>id</code>, <code>name</code>, <code>level</code>,
+    <code>students</code>, <code>sqft</code>, and <code>kwh</code> arrays of 12 monthly totals for 2025 and 2026.
+    Cost is an estimate at the rate entered above.
+  </p>
+</main>
+
+<script>
+/* ---------- Sample data (replace with real meter data) ---------- */
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function buildSampleData(){
+  const rnd = mulberry32(42);
+  // Heating in winter, cooling peaks in July/August
+  const seasonal = [1.15,1.08,0.98,0.9,0.92,1.02,1.2,1.28,1.1,0.93,0.92,1.05];
+  const list = [
+    ['Maple Grove Elementary','Elementary',[380,640],[55000,75000]],
+    ['Cedar Hill Elementary','Elementary',[380,640],[55000,75000]],
+    ['Riverside Elementary','Elementary',[380,640],[55000,75000]],
+    ['Oak Park Elementary','Elementary',[380,640],[55000,75000]],
+    ['Pine Ridge Elementary','Elementary',[380,640],[55000,75000]],
+    ['Lakeview Elementary','Elementary',[380,640],[55000,75000]],
+    ['Summit Middle','Middle',[650,900],[110000,135000]],
+    ['Harbor Middle','Middle',[650,900],[110000,135000]],
+    ['Willow Creek Middle','Middle',[650,900],[110000,135000]],
+    ['Westfield High','High',[1100,1700],[190000,230000]],
+    ['Northgate High','High',[1100,1700],[190000,230000]],
+    ['Eastbrook High','High',[1100,1700],[190000,230000]]
+  ];
+  const rand = (lo, hi) => Math.round(lo + rnd() * (hi - lo));
+  return list.map(([name, level, st, sq], i) => {
+    const students = rand(st[0], st[1]);
+    const sqft = rand(sq[0], sq[1]);
+    const eff = 0.8 + rnd() * 0.45;               // building efficiency spread
+    const k26 = [], k25 = [];
+    for (let m = 0; m < 12; m++){
+      const v = sqft * 1.7 * eff * seasonal[m] * (0.95 + rnd() * 0.1);
+      k26.push(Math.round(v));
+      k25.push(Math.round(v / (0.95 + rnd() * 0.1)));
+    }
+    return { id: 's' + (i + 1), name, level, students, sqft, kwh: { 2025: k25, 2026: k26 } };
+  });
+}
+
+const SCHOOLS = buildSampleData();
+
+/* ---------- Config & state ---------- */
+const PERIODS = {
+  full: { label: 'Full year 2026', months: [0,1,2,3,4,5,6,7,8,9,10,11] },
+  q:    { label: 'Oct–Dec 2026',   months: [9,10,11] },
+  m:    { label: 'Dec 2026',       months: [11] }
+};
+const COLORS = { Elementary: '#1f6feb', Middle: '#f79009', High: '#12b76a' };
+const COLS = [
+  { k: 'name', l: 'School' }, { k: 'level', l: 'Level' }, { k: 'students', l: 'Students' },
+  { k: 'kwh', l: 'kWh' }, { k: 'perStudent', l: 'kWh / student' }, { k: 'perSqft', l: 'kWh / sq ft' },
+  { k: 'cost', l: 'Est. cost' }, { k: 'yoy', l: 'vs. 2025' }
+];
+const state = {
+  level: 'All', period: 'full', rate: 0.14, metric: 'kwh',
+  sortKey: 'kwh', sortDir: -1, selected: null
+};
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const pct = n => (n >= 0 ? '+' : '') + (n * 100).toFixed(1) + '%';
+const short = v => v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : String(Math.round(v));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sumIdx = (arr, idx) => idx.reduce((t, i) => t + arr[i], 0);
+const niceCeil = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; };
+const fmtMetric = (v) => state.metric === 'perSqft' ? v.toFixed(1) : fmt(v);
+const metricUnit = { kwh: 'Total kWh', perStudent: 'kWh per student', perSqft: 'kWh per sq ft' };
+
+function filteredSchools(){
+  return SCHOOLS.filter(s => state.level === 'All' || s.level === state.level);
+}
+
+function computeRows(){
+  const months = PERIODS[state.period].months;
+  return filteredSchools().map(s => {
+    const kwh = sumIdx(s.kwh[2026], months);
+    const prior = sumIdx(s.kwh[2025], months);
+    return {
+      s, kwh, prior,
+      yoy: prior ? kwh / prior - 1 : 0,
+      perStudent: kwh / s.students,
+      perSqft: kwh / s.sqft,
+      cost: kwh * state.rate
+    };
+  });
+}
+
+/* ---------- Charts (inline SVG) ---------- */
+function lineChart(svg, series, labels, band){
+  const W = 640, H = 260, L = 56, R = 12, T = 12, B = 26;
+  const pw = W - L - R, ph = H - T - B, n = labels.length;
+  const max = niceCeil(Math.max(...series.flatMap(s => s.vals)) * 1.08) || 1;
+  const x = i => L + i * pw / (n - 1);
+  const y = v => T + ph - (v / max) * ph;
+  let out = '';
+  if (band){
+    const half = pw / (n - 1) / 2;
+    const x0 = x(band[0]) - half, x1 = x(band[1]) + half;
+    out += `<rect x="${x0}" y="${T}" width="${x1 - x0}" height="${ph}" fill="#eef4ff"/>`;
+  }
+  for (let k = 0; k <= 4; k++){
+    const v = max * k / 4, yy = y(v);
+    out += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#e1e6eb"/>`;
+    out += `<text x="${L - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#66727f">${short(v)}</text>`;
+  }
+  labels.forEach((l, i) => {
+    out += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#66727f">${esc(l)}</text>`;
+  });
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5"/>`;
+    s.vals.forEach((v, i) => {
+      out += `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${s.color}"><title>${esc(s.label)} ${esc(labels[i])}: ${fmt(v)} kWh</title></circle>`;
+    });
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+}
+
+function renderBars(rows){
+  const metric = state.metric;
+  const sorted = [...rows].sort((a, b) => b[metric] - a[metric]);
+  const max = sorted[0][metric] || 1;
+  const W = 640, rowH = 28, L = 180, R = 110, T = 4;
+  const H = T + sorted.length * rowH + 4;
+  let out = '';
+  sorted.forEach((r, i) => {
+    const y = T + i * rowH, w = (W - L - R) * r[metric] / max;
+    const isSel = r.s.id === state.selected;
+    out += `<g data-id="${r.s.id}" style="cursor:pointer">
+      <text x="${L - 10}" y="${y + 18}" text-anchor="end" font-size="12" fill="${isSel ? '#1d2733' : '#44505c'}" font-weight="${isSel ? 600 : 400}">${esc(r.s.name)}</text>
+      <rect x="${L}" y="${y + 5}" width="${Math.max(w, 2)}" height="16" rx="3" fill="${COLORS[r.s.level]}" opacity="${isSel ? 1 : 0.6}"/>
+      <text x="${L + w + 6}" y="${y + 18}" font-size="12" fill="#44505c">${fmtMetric(r[metric])}</text>
+    </g>`;
+  });
+  const svg = $('bars');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+}
+
+function renderTrend(){
+  const sel = filteredSchools();
+  const cur = MONTHS.map((_, m) => sel.reduce((t, s) => t + s.kwh[2026][m], 0));
+  const pri = MONTHS.map((_, m) => sel.reduce((t, s) => t + s.kwh[2025][m], 0));
+  const months = PERIODS[state.period].months;
+  lineChart($('trend'),
+    [{ vals: pri, color: '#a8b3be', label: '2025' }, { vals: cur, color: '#1f6feb', label: '2026' }],
+    MONTHS, [Math.min(...months), Math.max(...months)]);
+}
+
+/* ---------- Tables & detail ---------- */
+function renderKPIs(rows){
+  const total = rows.reduce((t, r) => t + r.kwh, 0);
+  const prior = rows.reduce((t, r) => t + r.prior, 0);
+  const students = rows.reduce((t, r) => t + r.s.students, 0);
+  const top = [...rows].sort((a, b) => b.kwh - a.kwh)[0];
+  const yoy = prior ? total / prior - 1 : 0;
+  const card = (label, value, sub, cls = '') =>
+    `<div class="kpi"><div class="label">${label}</div><div class="value ${cls}">${value}</div><div class="sub">${sub}</div></div>`;
+  $('kpis').innerHTML =
+    card('Total energy', fmt(total) + ' kWh', `${rows.length} schools · ${PERIODS[state.period].label}`) +
+    card('Estimated cost', money(total * state.rate), `At $${state.rate.toFixed(2)} per kWh`) +
+    card('Avg per student', fmt(total / students) + ' kWh', 'Across current filter') +
+    card('Highest use', esc(top.s.name), fmt(top.kwh) + ' kWh') +
+    card('Change vs. 2025', pct(yoy), 'Same months, prior year', yoy > 0 ? 'up' : 'down');
+}
+
+function renderTable(rows){
+  const get = (r, k) => k === 'name' ? r.s.name : k === 'level' ? r.s.level : k === 'students' ? r.s.students : r[k];
+  const data = [...rows].sort((a, b) => {
+    const x = get(a, state.sortKey), y = get(b, state.sortKey);
+    return (x > y ? 1 : x < y ? -1 : 0) * state.sortDir;
+  });
+  $('thead').innerHTML = '<tr>' + COLS.map(c => {
+    const cls = state.sortKey === c.k ? 'sorted' + (state.sortDir < 0 ? ' desc' : '') : '';
+    return `<th data-k="${c.k}" class="${cls}">${c.l}</th>`;
+  }).join('') + '</tr>';
+  $('tbody').innerHTML = data.map(r => `
+    <tr data-id="${r.s.id}" class="${r.s.id === state.selected ? 'sel' : ''}">
+      <td>${esc(r.s.name)}</td>
+      <td><span class="badge">${r.s.level}</span></td>
+      <td>${fmt(r.s.students)}</td>
+      <td>${fmt(r.kwh)}</td>
+      <td>${fmt(r.perStudent)}</td>
+      <td>${r.perSqft.toFixed(1)}</td>
+      <td>${money(r.cost)}</td>
+      <td class="${r.yoy > 0 ? 'up' : 'down'}">${pct(r.yoy)}</td>
+    </tr>`).join('');
+}
+
+function renderDetail(rows){
+  const r = rows.find(x => x.s.id === state.selected);
+  const s = r.s;
+  const months = PERIODS[state.period].months;
+  const distPer = rows.reduce((t, x) => t + x.kwh, 0) / rows.reduce((t, x) => t + x.s.students, 0);
+  const ratio = r.perStudent / distPer;
+  $('dTitle').textContent = s.name;
+  $('dMeta').textContent = `${s.level} · ${fmt(s.students)} students · ${fmt(s.sqft)} sq ft`;
+  $('dStats').innerHTML =
+    `<div><b>${fmt(r.kwh)} kWh</b>in ${PERIODS[state.period].label}</div>` +
+    `<div><b>${money(r.cost)}</b>estimated cost</div>` +
+    `<div><b>${ratio.toFixed(2)}×</b>average kWh per student (current filter)</div>` +
+    `<div><b class="${r.yoy > 0 ? 'up' : 'down'}">${pct(r.yoy)}</b>vs. same months in 2025</div>`;
+  lineChart($('detail'),
+    [{ vals: s.kwh[2025], color: '#a8b3be', label: '2025' }, { vals: s.kwh[2026], color: '#1f6feb', label: '2026' }],
+    MONTHS, [Math.min(...months), Math.max(...months)]);
+}
+
+/* ---------- Render cycle ---------- */
+function render(){
+  const rows = computeRows();
+  if (!rows.some(r => r.s.id === state.selected)){
+    state.selected = rows.length ? rows[0].s.id : null;
+  }
+  document.querySelectorAll('#metricSeg button').forEach(b =>
+    b.classList.toggle('on', b.dataset.metric === state.metric));
+  renderKPIs(rows);
+  renderBars(rows);
+  renderTrend();
+  renderTable(rows);
+  renderDetail(rows);
+}
+
+function select(id){
+  state.selected = id;
+  render();
+}
+
+function exportCsv(){
+  const rows = computeRows();
+  const head = ['School','Level','Students','Sq ft','kWh','kWh per student','kWh per sq ft','Est. cost USD','Prior-year kWh','Change vs prior year'];
+  const lines = [head.join(',')].concat(rows.map(r => [
+    r.s.name, r.s.level, r.s.students, r.s.sqft, Math.round(r.kwh),
+    r.perStudent.toFixed(1), r.perSqft.toFixed(2), r.cost.toFixed(2),
+    Math.round(r.prior), (r.yoy * 100).toFixed(1) + '%'
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')));
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'energy_by_school.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- Events ---------- */
+$('lvl').addEventListener('change', e => { state.level = e.target.value; render(); });
+$('period').addEventListener('change', e => { state.period = e.target.value; render(); });
+$('rate').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  state.rate = v > 0 ? v : 0;
+  render();
+});
+$('exportBtn').addEventListener('click', exportCsv);
+document.querySelectorAll('#metricSeg button').forEach(b =>
+  b.addEventListener('click', () => { state.metric = b.dataset.metric; render(); }));
+$('bars').addEventListener('click', e => {
+  const g = e.target.closest('g[data-id]');
+  if (g) select(g.dataset.id);
+});
+$('thead').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]');
+  if (!th) return;
+  const k = th.dataset.k;
+  if (state.sortKey === k) state.sortDir *= -1;
+  else { state.sortKey = k; state.sortDir = (k === 'name' || k === 'level') ? 1 : -1; }
+  render();
+});
+$('tbody').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-id]');
+  if (tr) select(tr.dataset.id);
+});
+
+render();
+</script>
+</body>
+</html>

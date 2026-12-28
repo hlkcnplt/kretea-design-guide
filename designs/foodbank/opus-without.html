@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri-River Food Bank: Annual Impact Report 2026</title>
+<!--
+  SAMPLE CONTENT: the organization name, every figure, and the letter are invented.
+  Replace them before publishing. Text in [square brackets] must be filled in.
+  Figures that depend on each other:
+    - Meals = pounds distributed / 1.2
+    - 12 monthly values, 5 sources, and 4 programs each add up to 6.48 million lb
+    - 88 pantries + 38 schools = 126 partner sites
+    - Income $7.65M - spending $7.40M = $0.25M
+  Bar lengths come from the - -v value beside each number; change both together.
+  To print: Save as PDF, paper A4, margins Default or None, background graphics on.
+-->
+<style>
+:root{
+  --ink:#3B1636; --yellow:#FFC83D; --tomato:#EE4F2E; --leaf:#2F8A4C;
+  --pink:#F8C3CB; --mist:#F4EEF3; --rule:#D8CAD6;
+}
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10pt/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#CFC6CE}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff;
+  padding:16mm 16mm 0;break-after:page;break-inside:avoid}
+.page:last-child{break-after:auto}
+@media screen{.page{margin:8mm auto;box-shadow:0 1mm 5mm rgba(59,22,54,.25)}}
+@media screen and (max-width:830px){.page{zoom:.7}}
+@media screen and (max-width:580px){.page{zoom:.44}}
+
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h2{font-size:27pt;letter-spacing:-.025em;max-width:165mm}
+h3{font-size:14pt;letter-spacing:-.01em;line-height:1.2}
+p+p{margin-top:2.6mm}
+.num{font-variant-numeric:tabular-nums}
+.note{font-size:8.5pt;line-height:1.4}
+ul,ol,dl{list-style:none}
+svg{display:block}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8.5pt}
+
+/* Cover */
+.cover{background:var(--ink);color:#fff;padding:0}
+.cover header{height:102mm;padding:15mm 14mm 0}
+.org{font-size:14pt;font-weight:700;color:var(--yellow)}
+h1{font-size:55pt;letter-spacing:-.04em;line-height:.95;margin-top:13mm}
+.cover .sub{font-size:13pt;line-height:1.4;margin-top:6mm}
+.cover svg{width:210mm;height:195mm}
+
+/* Page 2 */
+.open{display:grid;grid-template-columns:1fr 62mm;gap:12mm;margin-top:9mm}
+.sign{margin-top:4mm;font-weight:700}
+.sign span{display:block;font-weight:400}
+.tags{display:grid;gap:4mm;align-content:start}
+.tags div{display:flex;flex-direction:column-reverse;background:var(--mist);border-top:2mm solid var(--c);padding:2.6mm 4mm 3mm}
+.tags dd{font-size:23pt;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.tags dt{font-size:9pt;line-height:1.35}
+.months{position:absolute;left:16mm;right:16mm;bottom:21mm}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:3mm;align-items:end;height:56mm;border-bottom:.4mm solid var(--ink);margin-top:3mm}
+.bars li{text-align:center;font-size:9pt;line-height:1.2}
+.bars i{display:block;height:calc(var(--v)*.07mm);background:var(--leaf);margin-top:1mm}
+.bars .peak i{background:var(--tomato)}
+.bars .peak{font-weight:700}
+.names{display:grid;grid-template-columns:repeat(12,1fr);gap:3mm;text-align:center;font-size:9pt;margin-top:1.5mm}
+.months .note{margin-top:3mm;max-width:150mm}
+
+/* Page 3 */
+.sources{background:var(--yellow);margin:-16mm -16mm 0;padding:16mm 16mm 11mm}
+.sources>p{margin-top:4mm;max-width:135mm}
+.src{margin-top:7mm;display:grid;gap:3mm}
+.src li{display:grid;grid-template-columns:47mm 1fr 25mm;gap:4mm;align-items:center}
+.src b{line-height:1.25}
+.src i{display:block;height:8mm;width:calc(var(--v)*2.5%);background:var(--ink)}
+.src .num{text-align:right}
+.programs{margin-top:10mm}
+.programs li{display:grid;grid-template-columns:18mm 1fr 34mm;gap:6mm;align-items:center;padding:3.4mm 0;border-bottom:.25mm solid var(--rule)}
+.programs ul{margin-top:2mm}
+.programs svg{height:17mm;width:18mm}
+.programs h4{font-size:11pt;line-height:1.3}
+.programs .amt{text-align:right;font-size:17pt;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.programs .amt span{display:block;font-size:9pt;font-weight:400;letter-spacing:0}
+.short{margin-top:7mm}
+.short p{margin-top:1.5mm}
+
+/* Page 4 */
+.lead{margin-top:4mm;max-width:140mm}
+.split{display:flex;margin-top:7mm;gap:.8mm}
+.split div{height:14mm}
+.key{display:flex;gap:9mm;margin-top:2.5mm}
+.key li::before{content:"";display:inline-block;width:3mm;height:3mm;margin-right:1.8mm;background:var(--c)}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:8mm}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-size:14pt;font-weight:700;padding-bottom:1.5mm}
+th,td{padding:1.5mm 0;border-bottom:.25mm solid var(--rule);font-weight:400;text-align:left;line-height:1.35}
+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot th,tfoot td{font-weight:700;border-bottom:0;border-top:.5mm solid var(--ink)}
+.money+.note{margin-top:3mm}
+.next{margin-top:8mm}
+.next ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:3mm}
+.next b{display:block;font-size:11pt;line-height:1.3;margin-bottom:1mm}
+.close{position:absolute;left:0;right:0;bottom:0;height:72mm;background:var(--ink);color:#fff;padding:11mm 16mm}
+.close h3{font-size:22pt;letter-spacing:-.025em;color:var(--yellow)}
+.close p{max-width:98mm;margin-top:3mm}
+.close svg{position:absolute;right:16mm;bottom:18mm;width:64mm;height:43mm}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <header>
+    <p class="org">Tri-River Food Bank</p>
+    <h1>What filled<br>the shelves</h1>
+    <p class="sub">Annual Impact Report 2026<br>July 1, 2025 to June 30, 2026</p>
+  </header>
+  <svg viewBox="0 0 210 195" role="img" aria-label="Three pantry shelves stocked with groceries. Shelf labels read: 6.48 million pounds of food distributed, 48,200 people served, 126 partner sites.">
+    <defs>
+      <g id="can">
+        <rect y="-30" width="20" height="30" rx="1.5" style="fill:var(--c)"/>
+        <rect y="-30" width="20" height="2.6" rx="1" fill="#D9CFD8"/><rect y="-2.6" width="20" height="2.6" rx="1" fill="#D9CFD8"/>
+        <rect y="-23" width="20" height="15" fill="#fff"/><circle cx="10" cy="-15.5" r="4.8" style="fill:var(--c)"/>
+      </g>
+      <g id="box">
+        <rect y="-41" width="24" height="41" style="fill:var(--c)"/>
+        <rect x="4" y="-37" width="16" height="4" fill="#fff"/><rect x="4" y="-31.5" width="10" height="2" fill="#fff"/>
+        <path d="M3 -16a9 9 0 0 0 18 0z" fill="#fff"/><circle cx="8" cy="-18" r="2" fill="#FFC83D"/><circle cx="12.4" cy="-18.6" r="2" fill="#FFC83D"/><circle cx="16.6" cy="-18" r="2" fill="#FFC83D"/>
+      </g>
+      <g id="jar">
+        <rect x="2" y="-34" width="14" height="5" rx="1" fill="#fff"/><rect y="-28.4" width="18" height="28.4" rx="3" style="fill:var(--c)"/>
+        <rect y="-19" width="18" height="11" fill="#fff"/><rect x="4" y="-15.5" width="10" height="1.6" fill="#3B1636"/><rect x="4" y="-12.5" width="6" height="1.6" fill="#3B1636"/>
+      </g>
+      <g id="carton">
+        <path d="M0 0V-28L4 -36H16L20 -28V0Z" fill="#fff"/><rect x="4" y="-40" width="12" height="4.2" style="fill:var(--c)"/>
+        <path d="M0 -28H20" stroke="#D9CFD8" stroke-width=".7"/><path d="M0 -14C5 -20 9 -9 20 -17V0H0Z" style="fill:var(--c)"/>
+      </g>
+      <g id="apple">
+        <path d="M11 -16C7 -19 0 -17 0 -9C0 -3 4 0 7.5 0C9 0 10 -.7 11 -.7C12 -.7 13 0 14.5 0C18 0 22 -3 22 -9C22 -17 15 -19 11 -16Z" style="fill:var(--c)"/>
+        <path d="M11 -15.5C11 -19 11.4 -20.5 12.4 -22" fill="none" stroke="#B98A5A" stroke-width="1.2"/><path d="M12.5 -18.5C14 -23 18 -23.5 20.5 -22.5C19.5 -19 16 -17.4 12.5 -18.5Z" fill="#6DBB6E"/>
+      </g>
+      <g id="bread">
+        <path d="M1 0V-11C-3 -18 3 -22 9 -22H25C31 -22 37 -18 33 -11V0Z" fill="#E09A45"/>
+        <path d="M9 -17l4 6M16 -17l4 6M23 -17l4 6" stroke="#FFE3AE" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g id="pumpkin">
+        <path d="M14 -20C14 -23 13 -25 15 -27L18 -26C17 -24 17 -22 17 -20Z" fill="#6DBB6E"/>
+        <ellipse cx="8" cy="-10" rx="8" ry="10" fill="#E5732B"/><ellipse cx="22" cy="-10" rx="8" ry="10" fill="#E5732B"/><ellipse cx="15" cy="-10.6" rx="7.6" ry="10.6" fill="#F58F3C"/>
+      </g>
+      <g id="eggs">
+        <g fill="#FFF3E2"><ellipse cx="5.5" cy="-9" rx="4" ry="5.6"/><ellipse cx="13.8" cy="-9" rx="4" ry="5.6"/><ellipse cx="22.2" cy="-9" rx="4" ry="5.6"/><ellipse cx="30.5" cy="-9" rx="4" ry="5.6"/></g>
+        <path d="M0 -8H36L34 0H2Z" style="fill:var(--c)"/>
+      </g>
+      <g id="bag">
+        <path d="M1 0C-1 -8 0 -20 2 -27L0 -32H22L20 -27C22 -20 23 -8 21 0Z" style="fill:var(--c)"/>
+        <path d="M2 -27H20" stroke="#3B1636" stroke-width=".7"/><ellipse cx="11" cy="-13" rx="6.4" ry="7.4" fill="#fff"/><path d="M11 -8V-18M11 -11l3 -3M11 -11l-3 -3M11 -14.5l3 -3M11 -14.5l-3 -3" stroke="#2F8A4C" stroke-width="1" fill="none"/>
+      </g>
+      <g id="bottle">
+        <rect x="4.6" y="-41" width="6.8" height="4" rx=".8" fill="#fff"/>
+        <path d="M5 -37H11V-31C11 -27 16 -26 16 -20V-2A2 2 0 0 1 14 0H2A2 2 0 0 1 0 -2V-20C0 -26 5 -27 5 -31Z" style="fill:var(--c)"/><rect y="-17" width="16" height="10" fill="#fff"/>
+      </g>
+    </defs>
+
+    <g transform="translate(0 46)">
+      <use href="#box" x="14" style="--c:#EE4F2E"/><use href="#box" x="39" style="--c:#2F8A4C"/>
+      <use href="#can" x="67" style="--c:#FFC83D"/><use href="#can" x="88" style="--c:#FFC83D"/>
+      <use href="#apple" x="112" style="--c:#EE4F2E"/><use href="#apple" x="135" style="--c:#EE4F2E"/>
+      <use href="#jar" x="161" style="--c:#F8C3CB"/><use href="#bottle" x="181" style="--c:#2F8A4C"/>
+    </g>
+    <g transform="translate(0 109)">
+      <use href="#carton" x="14" style="--c:#F8C3CB"/><use href="#carton" x="35" style="--c:#F8C3CB"/>
+      <use href="#pumpkin" x="60"/><use href="#eggs" x="94" style="--c:#2F8A4C"/>
+      <use href="#bread" x="134"/><use href="#bag" x="174" style="--c:#FFC83D"/>
+    </g>
+    <g transform="translate(0 172)">
+      <use href="#bag" x="14" style="--c:#F8C3CB"/><use href="#jar" x="40" style="--c:#EE4F2E"/><use href="#jar" x="59" style="--c:#EE4F2E"/>
+      <use href="#can" x="81" style="--c:#2F8A4C"/><use href="#can" x="102" style="--c:#2F8A4C"/>
+      <use href="#box" x="126" style="--c:#FFC83D"/><use href="#apple" x="153" style="--c:#6DBB6E"/><use href="#carton" x="177" style="--c:#EE4F2E"/>
+    </g>
+
+    <g fill="#754A6F"><rect y="46" width="210" height="15"/><rect y="109" width="210" height="15"/><rect y="172" width="210" height="15"/></g>
+    <g fill="#fff"><rect x="14" y="47" width="62" height="13"/><rect x="74" y="110" width="62" height="13"/><rect x="134" y="173" width="62" height="13"/></g>
+    <g fill="#3B1636" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+      <g font-size="6.6" font-weight="700"><text x="17" y="53.4">6.48 million</text><text x="77" y="116.4">48,200</text><text x="137" y="179.4">126</text></g>
+      <g font-size="3.4"><text x="17" y="58">pounds of food distributed</text><text x="77" y="121">people served</text><text x="137" y="184">partner pantries and schools</text></g>
+    </g>
+  </svg>
+</section>
+
+<section class="page">
+  <h2>We moved enough food for 5.4 million meals</h2>
+  <div class="open">
+    <div>
+      <p>Friends and neighbors,</p>
+      <p>This year 48,200 people turned to our network for groceries. Some came once, after a car repair or a cut in hours. Others came every month because rent and medicine had already taken the paycheck.</p>
+      <p>The hardest stretch was November. SNAP payments were delayed during the federal shutdown, and families who had never visited a pantry joined the line. We distributed 680,000 pounds that month, the most of any month this year.</p>
+      <p>That was possible because the pieces were already in place: grocery stores that call us before they throw food out, growers who pick an extra row, drivers who know every loading dock in the county, and 3,150 volunteers who gave 41,600 hours.</p>
+      <p>The pages that follow show where the food came from, how it reached people, what it cost, and where we still fall short. Thank you for keeping the shelves full.</p>
+      <p class="sign">[Executive Director name]<span>Executive Director</span></p>
+    </div>
+    <dl class="tags">
+      <div style="--c:var(--tomato)"><dt>people served, in 17,900 households</dt><dd>48,200</dd></div>
+      <div style="--c:var(--yellow)"><dt>pounds of food distributed</dt><dd>6.48 million</dd></div>
+      <div style="--c:var(--leaf)"><dt>partner sites: 88 pantries and 38 schools</dt><dd>126</dd></div>
+      <div style="--c:var(--pink)"><dt>volunteer hours, equal to 20 full-time staff</dt><dd>41,600</dd></div>
+    </dl>
+  </div>
+
+  <div class="months">
+    <h3>November and December were our busiest months</h3>
+    <p>Thousands of pounds distributed each month</p>
+    <ol class="bars num">
+      <li style="--v:520">520<i></i></li><li style="--v:535">535<i></i></li><li style="--v:510">510<i></i></li><li style="--v:540">540<i></i></li>
+      <li class="peak" style="--v:680">680<i></i></li><li class="peak" style="--v:640">640<i></i></li><li style="--v:530">530<i></i></li><li style="--v:490">490<i></i></li>
+      <li style="--v:505">505<i></i></li><li style="--v:500">500<i></i></li><li style="--v:505">505<i></i></li><li style="--v:525">525<i></i></li>
+    </ol>
+    <div class="names"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+    <p class="note">Meals are estimated at 1.2 pounds of food per meal. Each person is counted once, however many times they visited.</p>
+  </div>
+  <div class="foot"><span>Tri-River Food Bank</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <div class="sources">
+    <h2>Grocery stores gave us the most food</h2>
+    <p>Two of every five pounds were good food that stores could no longer sell. We bought 14% ourselves, mostly staples that are rarely donated.</p>
+    <ul class="src">
+      <li style="--v:40"><b>Grocery stores</b><i></i><span class="num"><b>40%</b><br>2.59M lb</span></li>
+      <li style="--v:22"><b>Federal food programs</b><i></i><span class="num"><b>22%</b><br>1.43M lb</span></li>
+      <li style="--v:17"><b>Farms and growers</b><i></i><span class="num"><b>17%</b><br>1.10M lb</span></li>
+      <li style="--v:14"><b>Bought by us</b><i></i><span class="num"><b>14%</b><br>0.91M lb</span></li>
+      <li style="--v:7"><b>Food drives</b><i></i><span class="num"><b>7%</b><br>0.45M lb</span></li>
+    </ul>
+  </div>
+
+  <div class="programs">
+    <h3>Four ways it reached people</h3>
+    <ul>
+      <li><svg viewBox="0 -42 24 42" aria-hidden="true"><use href="#box" style="--c:#EE4F2E"/></svg>
+        <div><h4>Neighborhood pantries</h4><p>88 pantries, run by congregations, community centers, and tenant groups, order from our warehouse.</p></div>
+        <p class="amt">4.02M lb<span>62% of food</span></p></li>
+      <li><svg viewBox="-1 -24 24 24" aria-hidden="true"><use href="#apple" style="--c:#2F8A4C"/></svg>
+        <div><h4>Mobile market</h4><p>Our trucks visit 22 stops twice a month, bringing produce, dairy, and eggs to places without a full grocery store.</p></div>
+        <p class="amt">1.17M lb<span>18% of food</span></p></li>
+      <li><svg viewBox="-1 -35 24 35" aria-hidden="true"><use href="#bag" style="--c:#FFC83D"/></svg>
+        <div><h4>Senior boxes</h4><p>About 1,970 older adults receive a 30-pound box each month, delivered to the door when they need it.</p></div>
+        <p class="amt">0.71M lb<span>11% of food</span></p></li>
+      <li><svg viewBox="0 -41 20 41" aria-hidden="true"><rect y="-30" width="20" height="30" fill="#F4EEF3"/><use href="#carton" style="--c:#EE4F2E"/></svg>
+        <div><h4>School pantries</h4><p>38 schools keep a pantry on site and send weekend food home with students.</p></div>
+        <p class="amt">0.58M lb<span>9% of food</span></p></li>
+    </ul>
+  </div>
+
+  <div class="short">
+    <h3>Where we fell short</h3>
+    <p>Three ZIP codes in our service area still have no pantry or mobile stop. Most pantries close by 5 p.m., which shuts out people who work days. Both problems shape our plans for next year.</p>
+  </div>
+  <div class="foot"><span>Tri-River Food Bank</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>88 cents of every dollar went to food and programs</h2>
+  <p class="lead">We spent $7.40 million and raised $7.65 million. The remaining $250,000 is set aside for a second cold room.</p>
+
+  <div class="split">
+    <div style="flex:88 1 0;background:var(--leaf)"></div>
+    <div style="flex:7 1 0;background:var(--yellow)"></div>
+    <div style="flex:5 1 0;background:var(--pink)"></div>
+  </div>
+  <ul class="key">
+    <li style="--c:var(--leaf)"><b>88%</b> Food and programs</li>
+    <li style="--c:var(--yellow)"><b>7%</b> Fundraising</li>
+    <li style="--c:var(--pink)"><b>5%</b> Administration</li>
+  </ul>
+
+  <div class="money">
+    <table>
+      <caption>Money in</caption>
+      <tbody>
+        <tr><th scope="row">Individual donors</th><td>$3.42M</td></tr>
+        <tr><th scope="row">Foundations</th><td>$1.53M</td></tr>
+        <tr><th scope="row">Government grants</th><td>$1.26M</td></tr>
+        <tr><th scope="row">Businesses</th><td>$1.08M</td></tr>
+        <tr><th scope="row">Events and other</th><td>$0.36M</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>$7.65M</td></tr></tfoot>
+    </table>
+    <table>
+      <caption>Money out</caption>
+      <tbody>
+        <tr><th scope="row">Warehouse and trucks</th><td>$3.06M</td></tr>
+        <tr><th scope="row">Programs and partner support</th><td>$2.43M</td></tr>
+        <tr><th scope="row">Food we bought</th><td>$1.02M</td></tr>
+        <tr><th scope="row">Fundraising</th><td>$0.52M</td></tr>
+        <tr><th scope="row">Administration</th><td>$0.37M</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>$7.40M</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="note">Cash only. The value of donated food is not included.</p>
+
+  <div class="next">
+    <h3>What we will do next year</h3>
+    <ul>
+      <li><b>Reach the last three ZIP codes</b>Add a mobile market stop in each area that has no site today.</li>
+      <li><b>Open in the evening</b>Help 15 pantries stay open until 8 p.m. at least one night a week.</li>
+      <li><b>Keep more food cold</b>Build a second cold room so we can accept more produce, milk, and meat.</li>
+    </ul>
+  </div>
+
+  <div class="close">
+    <h3>Help fill the next shelf</h3>
+    <p>To the donors, drivers, growers, grocers, and volunteers behind this report: thank you.</p>
+    <p><b>Give or volunteer:</b> [website]<br><b>Need food?</b> Call [phone number]<br><b>Visit:</b> [street address, city, state, ZIP]</p>
+    <svg viewBox="0 -43 64 43" aria-hidden="true">
+      <use href="#can" x="0" y="-3" style="--c:#EE4F2E"/><use href="#jar" x="22" y="-3" style="--c:#F8C3CB"/><use href="#apple" x="42" y="-3" style="--c:#6DBB6E"/>
+      <rect y="-3" width="64" height="3" fill="#754A6F"/>
+    </svg>
+    <div class="foot"><span>Tri-River Food Bank</span><span>4</span></div>
+  </div>
+</section>
+
+</body>
+</html>
