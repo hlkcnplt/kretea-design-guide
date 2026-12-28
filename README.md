@@ -50,7 +50,7 @@ The design with the link won 36 of 40 pairs and got 144 of 160 votes. Asked whic
 
 - It takes longer and costs more, because the AI reads first and then does more: 2 times as long and 2.3 times as much in our tests.
 - It doesn't always win. It lost 3 of 40 pairs and tied one, mostly because the smallest model broke something.
-- The AI has to open the link. It did in 40 of 40 runs of our test, which ran on our own computer. A service in the cloud can be stopped by bot protection on the way. Then give it https://kretea.com/llms.txt, or [paste the text](docs/usage.md#if-your-ai-cant-open-the-link).
+- The AI has to open the link. It did in 40 of 40 runs of our test. If yours can't, give it https://kretea.com/llms.txt, or [paste the text](docs/usage.md#if-your-ai-cant-open-the-link).
 - It makes better designs, not sharper reviews. Models found 11.7 of 12 planted mistakes without the guide and 11.9 with it.
 - It has a taste: large type, areas of color, a strong picture. If you want something quiet, say so in the prompt.
 - Only Claude models have been tested so far, and Claude models were the judges. No people have voted yet.
